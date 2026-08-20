@@ -1,0 +1,4 @@
+#!/bin/sh
+# Ilkkun — pre-commit: 메뉴 격리 자동 검증
+cd "$(git rev-parse --show-toplevel)" || exit 1
+node scripts/pre-commit-verify-menu-isolation.mjs

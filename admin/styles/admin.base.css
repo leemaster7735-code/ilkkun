@@ -1,0 +1,248 @@
+/* Admin Base CSS (scoped)
+   - 범위: #admin-scope 내부만
+   - 목적: 모바일 CSS와의 간섭 방지용 '컨테이너 스코프'
+   - ⚠️ 기존 디자인/기능 변형을 피하기 위해 현재는 최소 선언만 둡니다.
+*/
+
+/*
+  🔒 브라우저 간 폰트 크기 일관성 고정
+  ────────────────────────────────────────────────────────────────────
+  Chrome 과 Edge 가 같은 페이지를 다른 크기로 렌더하던 원인 3가지를
+  여기서 일괄 차단:
+
+  1) `html { font-size: 16px }` 강제 — 브라우저 기본값(보통 16px) 에 의존하면
+     Edge/Chrome 의 사용자 기본 글자 크기 설정 차이로 rem 스케일이 달라짐.
+     Tailwind 의 `text-sm` 등 모든 rem 기반 유틸이 *동일한 base* 위에서 계산.
+
+  2) `text-size-adjust: 100%` — Windows 의 *시스템 텍스트 크기* (디스플레이 →
+     배율 및 레이아웃 → "텍스트, 앱, 기타 항목 크기 변경") 와 모바일 자동
+     스케일링이 페이지 글자 크기를 *부풀리지* 못하도록 차단. Edge 는 이를
+     반영하지만 Chrome 은 무시하는 비대칭이 있어 이 한 줄로 동기화됨.
+
+  3) 명시적 fallback 글꼴 체인 — Edge 기본 fallback 은 `Segoe UI Variable`,
+     Chrome 은 `Segoe UI` 로 글자 폭이 달라 Gugi 웹폰트가 늦게 로드되는 동안
+     *FOUC* 시 다르게 보임. 동일 fallback (`Segoe UI` 우선) 으로 통일.
+*/
+html {
+  font-size: 16px !important;
+  -webkit-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  zoom: 1 !important;
+}
+
+/*
+ * 로그인 페이지 (#admin-login-scope): rem 상속·시스템 텍스트 스케일링이 끼어들 여지가
+ * 없도록 *고정 16px* 로 잠금. Windows 접근성 텍스트 크기 슬라이더가 100% 가 아닐 때
+ * Edge 가 자동 확대하는 마지막 경로 차단.
+ */
+#admin-login-scope {
+  font-size: 16px !important;
+  zoom: 1 !important;
+}
+
+html,
+body {
+  font-family:
+    'Gugi',
+    'Segoe UI',
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    'Noto Sans KR',
+    ui-sans-serif,
+    system-ui,
+    sans-serif;
+}
+
+/*
+  IMPORTANT
+  - "파일을 2개로 분리"만으로는 메뉴 간 디자인 간섭이 사라지지 않습니다.
+  - 반드시 "페이지(탭) 스코프"까지 함께 써야 합니다.
+
+  사용 방법(추천)
+  1) 공통(전체 관리자) 스타일
+     #admin-scope .admin-page ...
+
+  2) 메뉴(탭)별 스타일
+     #admin-scope .admin-dashboard ...
+     #admin-scope .admin-live_matching ...
+     #admin-scope .admin-new_members ...
+     #admin-scope .admin-all_members ...
+     #admin-scope .admin-env_settings ...
+     #admin-scope .admin-branch_mgmt ...
+     #admin-scope .admin-admin_settings ...
+
+  팁: 전역 셀렉터 금지
+  - button { } / .card { } / h1 { } 같은 규칙은 모든 메뉴에 퍼집니다.
+  - 반드시 #admin-scope + (가능하면) .admin-<tab> 까지 붙여 주세요.
+*/
+
+#admin-scope {
+  /* PC 관리자 전역 글꼴 한 단계 확대 */
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* 관리자 전역 폰트·배경: index.css(body) + styles/admin.theme.css 에서 Gugi·차콜 네오 톤 확정 */
+
+#admin-scope .admin-page {
+  /* admin global hooks (optional) */
+}
+
+/* Page scopes (empty by default) */
+#admin-scope .admin-dashboard {}
+#admin-scope .admin-live_matching {}
+#admin-scope .admin-new_members {}
+#admin-scope .admin-all_members {}
+#admin-scope .admin-env_settings {}
+#admin-scope .admin-branch_mgmt {}
+#admin-scope .admin-admin_settings {}
+
+/* 부동산등록정보: 날짜 select — 유형 버튼과 동일 높이·폰트(appearance만 보정) */
+#admin-scope .admin-real-estate .re-date-ymd-group {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+}
+#admin-scope .admin-real-estate select.re-date-select {
+  box-sizing: border-box;
+  margin: 0;
+  min-height: 2rem;
+  line-height: 1rem;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  background-position: right 0.45rem center;
+  background-size: 0.55rem 0.35rem;
+  /* 아래쪽 삼각 화살표(유형 박스와 톤 맞춤) */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none'%3E%3Cpath d='M2.5 4.25L6 7.75l3.5-3.5' stroke='rgba(255,255,255,0.55)' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  padding-right: 1.65rem;
+}
+#admin-scope .admin-real-estate select.re-date-select-year {
+  width: 5.5rem;
+  min-width: 5.5rem;
+}
+#admin-scope .admin-real-estate select.re-date-select-month,
+#admin-scope .admin-real-estate select.re-date-select-day {
+  width: 4.25rem;
+  min-width: 4.25rem;
+}
+#admin-scope .admin-real-estate select.re-date-select:focus {
+  outline: none;
+}
+
+/* 부동산등록·완료 — 제목·유형(전체)·날짜 한 줄 툴바 */
+#admin-scope .admin-real-estate .tac-hud-panel__head {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.9rem;
+  overflow-x: auto;
+}
+
+#admin-scope .admin-real-estate .tac-hud-panel__head-left,
+#admin-scope .admin-real-estate .tac-hud-panel__head-center {
+  display: none;
+}
+
+#admin-scope .admin-real-estate .tac-hud-panel__head-right {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  justify-content: flex-start;
+}
+
+#admin-scope .admin-real-estate .re-admin-toolbar-row {
+  width: 100%;
+  min-width: max-content;
+}
+
+#admin-scope .admin-real-estate .re-admin-toolbar-title__icon {
+  color: #67b8ff;
+  filter: drop-shadow(0 0 6px rgba(103, 184, 255, 0.35));
+}
+
+#admin-scope .admin-real-estate.admin-real_estate_completed .re-admin-toolbar-title__icon {
+  color: #c4a3f5;
+  filter: drop-shadow(0 0 6px rgba(196, 163, 245, 0.35));
+}
+
+#admin-scope .admin-real-estate .re-admin-toolbar-sep {
+  width: 1px;
+  height: 1.75rem;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+#admin-scope .admin-real-estate .re-admin-toolbar-actions {
+  padding-left: 0.25rem;
+}
+
+/* 실시간관제 지도 분리 창: 뷰포트 풀사이즈(스크롤·여백 제거, 지도 컨테이너 0px 방지) */
+html.monitor-map-popout,
+html.monitor-map-popout body {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+html.monitor-map-popout #root {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+html.monitor-map-popout #admin-scope.monitor-popout-fullbleed {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}
+
+/* 실시간매칭(개인/기업) 분리 창 — 뷰포트 풀사이즈 */
+html.live-matching-popout,
+html.live-matching-popout body {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+html.live-matching-popout #root {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box;
+}
+
+html.live-matching-popout #admin-scope {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+}

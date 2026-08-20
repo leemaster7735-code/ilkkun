@@ -1,0 +1,67 @@
+/**
+ * 디지털(7-세그먼트) 폰트 — 심부름 AI 자동배차 카운트다운 전용.
+ *
+ * DSEG7 Classic (SIL OFL 1.1, keshikan/DSEG). woff2 파일을 Vite 가 dist/assets 로
+ * 번들(핑거프린트)하므로 APK·오프라인 WebView 에서도 외부 CDN 없이 표시된다.
+ * 숫자·콜론 글리프만 포함되어 파일이 매우 작다(≈5KB).
+ */
+@font-face {
+  font-family: 'DSEG7 Classic';
+  src: url('./fonts/DSEG7Classic-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/**
+ * 카운트다운 숫자에만 적용 — 7세그먼트 LCD 느낌.
+ * `#mobile-scope *{ font-family: inherit !important }`(specificity 1,0,0)를 이기도록
+ * id 를 포함한 셀렉터(1,1,0)를 함께 둔다. 포털(#ilkkun-portal-root)로 렌더되어
+ * #mobile-scope 밖일 때를 위해 단독 클래스 셀렉터도 유지.
+ */
+.errand-digital-countdown,
+#mobile-scope .errand-digital-countdown,
+#ilkkun-portal-root .errand-digital-countdown {
+  font-family: 'DSEG7 Classic', 'Courier New', ui-monospace, monospace !important;
+  font-style: normal !important;
+}
+
+/** AI 자동배차 토글 라벨 — 미래 디지털 LED 타이포 (Gugi) */
+.errand-ai-digital-label,
+#mobile-scope .errand-ai-digital-label,
+#ilkkun-portal-root .errand-ai-digital-label {
+  font-family: 'Gugi', 'Courier New', ui-monospace, monospace !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  letter-spacing: 0.26em;
+  color: #eefcff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  /* LED 패널 느낌: 선명한 엣지 + 얇은 시안 글로우 */
+  text-shadow:
+    0 0 0.5px #ffffff,
+    0 1px 0 rgba(0, 0, 0, 0.35),
+    0 0 1px rgba(34, 211, 238, 1),
+    0 0 8px rgba(34, 211, 238, 0.32);
+}
+
+/**
+ * AI 자동배차 30초 — 링 + LCD 카운트다운.
+ * `filter: drop-shadow` 는 매초 dashoffset 이 바뀔 때마다 GPU 재합성을 유발해 제거했다.
+ */
+
+.errand-ai-countdown-ring__track {
+  stroke: rgba(255, 255, 255, 0.08);
+}
+
+.errand-ai-countdown-ring__progress {
+  stroke: url(#errandAiCountdownGrad);
+  transition: stroke-dashoffset 0.35s linear;
+}
+
+.errand-ai-countdown-lcd {
+  text-shadow:
+    0 0 8px rgba(248, 113, 113, 0.85),
+    0 0 22px rgba(239, 68, 68, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.9);
+}

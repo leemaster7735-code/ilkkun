@@ -1,0 +1,209 @@
+/*
+ * 로그인 타이포 최종 잠금 — index.css 맨 마지막 import.
+ * Chrome·Edge 동일 computed px (theme·Tailwind·OS 확대 간섭 차단).
+ */
+
+#admin-login-scope {
+  isolation: isolate;
+  contain: layout style;
+  font-family:
+    'Gugi',
+    'Segoe UI',
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    'Noto Sans KR',
+    sans-serif !important;
+  font-size: 16px !important;
+  line-height: 24px !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  text-rendering: geometricPrecision;
+  -webkit-text-size-adjust: 100% !important;
+  -ms-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  zoom: 1 !important;
+}
+
+#admin-login-scope *,
+#admin-login-scope *::before,
+#admin-login-scope *::after {
+  font-family: inherit !important;
+  font-weight: 400 !important;
+  font-synthesis: none !important;
+  font-variation-settings: normal !important;
+  -webkit-text-size-adjust: 100% !important;
+  -ms-text-size-adjust: 100% !important;
+  text-size-adjust: 100% !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+}
+
+#admin-login-scope .admin-login-hero-section {
+  margin-bottom: 24px !important;
+}
+
+#admin-login-scope .admin-login-title {
+  display: block;
+  font-size: 24px !important;
+  line-height: 32px !important;
+  min-height: 32px !important;
+  letter-spacing: 0 !important;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (min-width: 768px) {
+  #admin-login-scope .admin-login-title {
+    font-size: 30px !important;
+    line-height: 36px !important;
+    min-height: 36px !important;
+  }
+}
+
+#admin-login-scope .admin-login-subtitle {
+  margin-top: 8px !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  font-size: 11px !important;
+  line-height: 16px !important;
+  letter-spacing: 0 !important;
+}
+
+#admin-login-scope .admin-login-label {
+  margin-left: 4px !important;
+  font-size: 10px !important;
+  line-height: 14px !important;
+  letter-spacing: 0.05em !important;
+}
+
+#admin-login-scope .admin-login-link-row {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+#admin-login-scope .admin-login-btn-label {
+  font-size: 14px !important;
+  line-height: 20px !important;
+  letter-spacing: 0.08em !important;
+}
+
+#admin-login-scope .admin-login-footer {
+  margin-top: 32px !important;
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+@media (min-width: 768px) {
+  #admin-login-scope .admin-login-footer {
+    font-size: 15px !important;
+    line-height: 20px !important;
+  }
+}
+
+#admin-login-scope .admin-login-error {
+  gap: 8px !important;
+  padding: 12px !important;
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+#admin-login-scope input,
+#admin-login-scope button,
+#admin-login-scope select,
+#admin-login-scope textarea {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  font: 400 16px/48px 'Gugi', 'Segoe UI', 'Malgun Gothic', 'Noto Sans KR', sans-serif !important;
+}
+
+#admin-login-scope .admin-login-input {
+  font-size: 16px !important;
+  line-height: 48px !important;
+}
+
+#admin-login-scope .admin-login-input--icon {
+  padding-right: 16px !important;
+}
+
+#admin-login-scope .admin-login-input--otp {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+  font-size: 18px !important;
+  line-height: 48px !important;
+  letter-spacing: 0.35em !important;
+}
+
+#admin-login-scope .admin-login-btn-secondary {
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+
+#admin-login-scope .admin-login-field-icon {
+  padding-left: 16px !important;
+}
+
+#admin-login-scope .admin-login-btn-inner {
+  gap: 12px !important;
+}
+
+/* Tailwind rem 여백·유틸이 html 기준으로 달라지는 경로 차단 */
+#admin-login-scope .mt-2 {
+  margin-top: 8px !important;
+}
+#admin-login-scope .mt-2\.5 {
+  margin-top: 10px !important;
+}
+#admin-login-scope .mt-4 {
+  margin-top: 16px !important;
+}
+#admin-login-scope .mt-8 {
+  margin-top: 32px !important;
+}
+#admin-login-scope .px-1 {
+  padding-left: 4px !important;
+  padding-right: 4px !important;
+}
+#admin-login-scope .px-2 {
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+}
+#admin-login-scope .px-4 {
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+#admin-login-scope .pl-4 {
+  padding-left: 16px !important;
+}
+#admin-login-scope .pr-4 {
+  padding-right: 16px !important;
+}
+#admin-login-scope .p-3 {
+  padding: 12px !important;
+}
+#admin-login-scope .ml-1 {
+  margin-left: 4px !important;
+}
+#admin-login-scope .gap-2 {
+  gap: 8px !important;
+}
+#admin-login-scope .gap-3 {
+  gap: 12px !important;
+}
+
+/* Gugi 400만 존재 — Edge 합성 bold 로 글자가 커 보이는 현상 방지 */
+#admin-login-scope .font-bold,
+#admin-login-scope strong,
+#admin-login-scope b {
+  font-weight: 400 !important;
+}
+
+/* arbitrary font utility 가 sans-serif 만 쓰면 Edge fallback 폭이 달라짐 */
+#admin-login-scope [class*="font-['Gugi']"],
+#admin-login-scope [class*='font-\\[\\\'Gugi\\\'\\]'] {
+  font-family: inherit !important;
+}

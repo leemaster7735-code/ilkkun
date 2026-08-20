@@ -1,0 +1,10 @@
+/* Admin Base CSS (scoped)
+   - 범위: #admin-scope 내부만
+   - 목적: 모바일 CSS와의 간섭 방지용 '컨테이너 스코프'
+   - ⚠️ 기존 디자인/기능 변형을 피하기 위해 현재는 최소 선언만 둡니다.
+*/
+
+#admin-scope {
+  /* scope anchor */
+  display: contents;
+}

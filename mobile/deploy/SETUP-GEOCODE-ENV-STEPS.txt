@@ -1,0 +1,69 @@
+================================================================================
+GEOCODE .env SETUP — READ THIS IN NOTEPAD (not in PowerShell)
+================================================================================
+
+Run:
+  cd C:\ilkkun\mobile
+  npm run setup:geocode-env
+
+--------------------------------------------------------------------------------
+STEP 2 — SSH target (you entered wrong value before)
+--------------------------------------------------------------------------------
+
+  When asked "SSH target", type EXACTLY:
+
+    root@175.126.82.222
+
+  Or just press Enter (uses default above).
+
+  DO NOT type:
+    - DB password (e.g. A2f56808)
+    - NCP Client Secret
+    - Only "175.126.82.222" without "root@"
+
+  If ssh asks for password, that is your LINUX SERVER login password.
+
+--------------------------------------------------------------------------------
+STEP 2 — If SSH fails, paste DB URL manually
+--------------------------------------------------------------------------------
+
+  1) Open PuTTY or Windows Terminal, login to server:
+       ssh root@175.126.82.222
+
+  2) Run on server:
+       grep ILKKUN_DATABASE_URL /var/www/ilkkun-api/.env
+
+  3) Copy everything AFTER the = sign, example:
+       postgresql://ilkkun_config:XXXX@127.0.0.1:5432/ilkkun
+
+  4) Paste at prompt ILKKUN_DATABASE_URL=
+
+  5) From PC, open tunnel in ANOTHER window (keep open):
+       ssh -L 5433:127.0.0.1:5432 root@175.126.82.222
+
+  6) In .env change port 5432 to 5433:
+       ...@127.0.0.1:5433/ilkkun
+
+--------------------------------------------------------------------------------
+STEP 3 — NCP Client Secret
+--------------------------------------------------------------------------------
+
+  1) https://console.ncloud.com
+  2) Services -> AI·NAVER API -> Application
+  3) App with Client ID: b1vido22rz
+  4) Copy "Client Secret"
+  5) Paste at prompt NAVER_MAP_NCP_CLIENT_SECRET=
+
+--------------------------------------------------------------------------------
+AFTER SETUP
+--------------------------------------------------------------------------------
+
+  npm run migrate:geocode-cache
+  npm run server
+  npm run test:geocode-cache
+
+  Expect: 1st call cached:false, 2nd call cached:true
+
+================================================================================
+Korean version: deploy/WHERE-TO-FIND-ENV-VALUES-KO.txt (open with Notepad)
+================================================================================

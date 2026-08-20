@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="224" viewBox="0 0 224 224" role="img" aria-label="BBG">
+  <defs>
+    <linearGradient id="bbgBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="224" height="224" rx="20" fill="url(#bbgBg)"/>
+  <ellipse cx="112" cy="118" rx="72" ry="36" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="4"/>
+  <text x="112" y="130" text-anchor="middle" fill="#fff" font-family="system-ui,Segoe UI,sans-serif" font-size="52" font-weight="800" letter-spacing="-1">BBG</text>
+  <text x="112" y="168" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-family="system-ui,Segoe UI,sans-serif" font-size="12" font-weight="600" letter-spacing="0.15em">BURGER</text>
+</svg>

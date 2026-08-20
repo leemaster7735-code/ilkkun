@@ -1,0 +1,34 @@
+{
+  "name": "ilkkun-workspace",
+  "private": true,
+  "description": "admin·mobile·packages/ilkkun-api 모노레포. 각 앱에서 npm install (file: 링크). 루트 `.nvmrc`는 Node 22(CI와 동일). verify:nvmrc·verify:contracts·verify:all·build:all:verify — CI는 .github/workflows(reusable-verify-all, verify-all-dispatch 등). Dependabot(actions 주간, groups로 단일 PR).",
+  "scripts": {
+    "install:all": "npm install --prefix admin && npm install --prefix mobile",
+    "build:admin": "npm run build --prefix admin",
+    "build:mobile": "npm run build --prefix mobile",
+    "build:all": "npm run build:admin && npm run build:mobile",
+    "build:all:verify": "npm run verify:all && npm run build:all",
+    "verify:nvmrc": "node scripts/verify-nvmrc-align.mjs",
+    "verify:page-notice-contract": "node scripts/verify-page-notice-contract.mjs",
+    "verify:listing-category-contract": "node scripts/verify-listing-category-contract.mjs",
+    "verify:list-sig-contract": "node scripts/verify-list-sig-contract.mjs",
+    "verify:recruit-ui-contract": "node scripts/verify-recruit-ui-contract.mjs",
+    "verify:four-recruit-menu-isolation": "node scripts/verify-four-recruit-menu-isolation.mjs",
+    "verify:runtime-menu-isolation": "node scripts/verify-runtime-menu-isolation.mjs",
+    "verify:menu-isolation-extra": "npm run verify:menu-isolation --prefix mobile",
+    "verify:contracts": "npm run verify:nvmrc && npm run verify:page-notice-contract && npm run verify:listing-category-contract && npm run verify:list-sig-contract && npm run verify:recruit-ui-contract && npm run verify:four-recruit-menu-isolation && npm run verify:runtime-menu-isolation && npm run verify:menu-isolation-extra",
+    "test:errand": "npm run test --prefix mobile",
+    "verify:all": "npm run verify:contracts && npm run test:errand",
+    "install:git-hooks": "node scripts/install-git-hooks.mjs",
+    "ship:all": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/ship-all.ps1",
+    "ship:all:fast": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/ship-all.ps1 -SkipVerify",
+    "ship:mobile:web-apk": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/ship-all.ps1 -SkipAdmin -SkipDb -SkipHealth",
+    "ship:mobile:web-apk:fast": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/ship-all.ps1 -SkipVerify -SkipAdmin -SkipDb -SkipHealth",
+    "ship:all:sudo": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/ship-all.ps1 -Sudo",
+    "ship:stack": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/ship-full-stack-with-apk.ps1",
+    "ship:stack:fast": "powershell -NoProfile -ExecutionPolicy Bypass -File ./deploy/ship-full-stack-with-apk.ps1 -SkipVerify"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 앱 아이콘(원형 마스크) 배경 — 로고 외곽 네이비에 맞춤 -->
+    <color name="ic_launcher_background">#0C1929</color>
+</resources>

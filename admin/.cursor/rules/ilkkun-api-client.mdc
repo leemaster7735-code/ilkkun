@@ -1,0 +1,9 @@
+---
+description: 공용 REST 클라이언트는 @ilkkun/api 패키지에만 추가
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+- 새 Node REST 연동은 가능하면 모노레포 `packages/ilkkun-api/src/` 에 함수·경로를 두고, 앱에서는 `import { … } from '@ilkkun/api'` 만 사용합니다.
+- `fetch`/`getApiBaseUrl`/`axios` 를 화면·서비스 파일에 직접 늘리기 전에, `@ilkkun/api` 로 옮길 수 있는지 검토합니다.
+- `packages/ilkkun-api/src/contract/`·`mobile/server/index.mjs`(공지 키 등)·`mobile/services/errand/errandMatchHistoryRules.mjs`(및 배럴 `.ts`) 를 바꾼 뒤에는 **`npm run verify:all`**(계약 + 심부름 단위 테스트) 또는 최소 **`npm run verify:contracts`**(`verify:nvmrc` 포함)로 검증합니다(본 `package.json` 이 루트 스크립트로 위임). **`.nvmrc` / `admin/.nvmrc`** 만 손댔을 때는 **`npm run verify:nvmrc`** 로 빠르게 확인할 수 있습니다(동일 위임). 모노레포 루트 저장소에서는 GitHub Actions **`verify-all (dispatch)`**(`workflow_dispatch`)로 동일 검증을 수동 실행할 수 있습니다.

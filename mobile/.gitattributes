@@ -1,0 +1,2 @@
+# Bash on Linux fails on CRLF; keep shell scripts LF-only
+*.sh text eol=lf

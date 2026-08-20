@@ -1,0 +1,75 @@
+================================================================================
+.env 에 넣을 2개 값 — 어디서 구하나요?
+(메모장으로 열기: notepad deploy\WHERE-TO-FIND-ENV-VALUES-KO.txt)
+(PowerShell 한글 깨짐 → deploy\SETUP-GEOCODE-ENV-STEPS.txt 영문 안내)
+================================================================================
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ① ILKKUN_DATABASE_URL  (PostgreSQL 주소)                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  ★ 이미 ilkkun.store 운영 중이면 → 운영 서버 .env 에 이미 있습니다.
+
+  [방법 A] 자동 (PC PowerShell, SSH 가능할 때)
+    cd C:\ilkkun\mobile
+    npm run setup:geocode-env
+    → 스크립트가 서버에서 URL 읽어 .env 에 넣어 줍니다.
+
+  [방법 B] 수동 (서버에 SSH 접속)
+    ssh root@175.126.82.222
+    grep ILKKUN_DATABASE_URL /var/www/ilkkun-api/.env
+    # 또는
+    grep ILKKUN_DATABASE_URL /var/www/ilkkun-mobile/.env
+
+    나온 줄 예:
+      ILKKUN_DATABASE_URL=postgresql://ilkkun_config:****@127.0.0.1:5432/ilkkun
+
+    → PC .env 맨 위 ILKKUN_DATABASE_URL= 뒤에 붙여넣기
+
+  [PC에서 DB 붙을 때] SSH 터널 필요 (별도 PowerShell 창, 켜 둔 채):
+    ssh -L 5433:127.0.0.1:5432 root@175.126.82.222
+
+    .env 의 URL 에서 포트만 5432 → 5433 으로 바꿈:
+      ...@127.0.0.1:5433/ilkkun
+
+  ※ Git·채팅에 DB 비밀번호 올리지 마세요.
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ ② NAVER_MAP_NCP_CLIENT_SECRET  (네이버 지도 Geocoding Secret)                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+  ★ NCP(네이버 클라우드) 웹 콘솔에서만 확인 가능. 저장소에는 없습니다.
+
+  1) https://console.ncloud.com 로그인
+  2) Services → AI·NAVER API → Application
+  3) Client ID 가 b1vido22rz 인 Application 선택
+  4) 「인증 정보」→ Client Secret 복사
+  5) PC .env 맨 위 NAVER_MAP_NCP_CLIENT_SECRET= 뒤에 붙여넣기
+
+  npm run setup:geocode-env 실행 시 Secret 입력란에 붙여넣어도 됩니다.
+
+  ※ Geocoding API 「사용」 상태인지 같은 Application 화면에서 확인
+
+
+================================================================================
+한 번에 설정 (복붙 순서)
+================================================================================
+
+  cd C:\ilkkun\mobile
+  Copy-Item -Force ".env.local-dev-complete" ".env"
+  npm run setup:geocode-env
+
+  (터널 쓸 때) 새 창:
+  ssh -L 5433:127.0.0.1:5432 root@175.126.82.222
+
+  마이그레이션 (최초 1회):
+  npm run migrate:geocode-cache
+
+  서버 + 테스트:
+  npm run server
+  npm run test:geocode-cache
+
+  성공: 1회 cached:false → 2회 cached:true
+
+================================================================================

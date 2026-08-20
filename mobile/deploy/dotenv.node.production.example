@@ -1,0 +1,61 @@
+# Ubuntu 서버 — /var/www/ilkkun-mobile/.env 로 복사 후 값 수정
+# 비밀·토큰은 저장소에 커밋하지 마세요.
+
+NODE_ENV=production
+PORT=8888
+# 외부 직접 노출 금지 — Nginx만 앞에 둠
+HOST=127.0.0.1
+
+# PC 관리(배너·회원검수) API 보호. 비우면 누구나 호출 가능(비권장)
+ILKKUN_ADMIN_TOKEN=
+
+# 소유자 ID가 비어 있는 레거시 jobs·커뮤니티 글에 대해 수정·삭제를 허용(운영에서는 비우거나 0 권장).
+# 개발은 NODE_ENV=development 만으로도 동일 완화 적용.
+# ILKKUN_RELAX_OWNER_CHECK=1
+
+# jobs/커뮤니티 삭제 시 본인 검사 우회(임시). 콤마로 여러 로그인 아이디. ILKKUN_JOB_FULL_ACCESS_LOGIN_IDS 로도 인식
+# ILKKUN_FULL_OWNER_BYPASS_LOGIN_IDS=adminlogin,otherid
+
+# Bearer 비교 로그(타입·정규화) — `1` 일 때만 PATCH/DELETE 마다 상세 로그
+# ILKKUN_DEBUG_JOB_AUTH=1
+
+# GET /api/users/me — Spring이 HS256 JWT를 쓰는 경우, 서명 검증용(스프링 jwt.secret 과 동일 값)
+# RS256 전용이면 비우기 → Node가 Spring /api/users/me 로 프록시만 시도
+JWT_SECRET=
+
+# Spring 베이스(URL 끝 슬래시 없음). users/me 프록시 대상
+SPRING_API_UPSTREAM=http://127.0.0.1:9090
+
+# 메일/SMS 등 쓰는 경우 기존 .env.example 항목 동일하게 추가
+# 문자 본문 맨 앞 괄호 라벨 (기본 일꾼). 예: 일꾼시스템 → "[일꾼시스템] 인증번호 …"
+# ※ 수신 화면에 "이삼범" 등이 따로 보이면 알리고·통신사에 등록된 발신자/사업자명이며, 이 변수만으로는 바뀌지 않을 수 있음
+# ILKKUN_SMS_BRAND_IN_MESSAGE=일꾼시스템
+# 인증 문자 한도·브랜드: 루트 .env.sms 에만 두어도 됨(서버가 .env 다음에 로드·덮어씀).
+# ILKKUN_SMS_COOLDOWN_SEC=30
+# ILKKUN_SMS_MAX_PER_HOUR=12
+# ILKKUN_SMS_BRAND_IN_MESSAGE=일꾼시스템
+
+# --- 커뮤니티 신고(Node index.mjs) ---
+# 멀티 Node 인스턴스에서 분당 신고 제한을 공유하려면 Redis URL (미설정 시 프로세스 메모리만 사용)
+# ILKKUN_REDIS_URL=redis://127.0.0.1:6379
+# 또는 호환: REDIS_URL=
+# 회원당 60초 창 내 최대 신고 건수(기본 15, 범위 약 5~60)
+# ILKKUN_COMMUNITY_REPORT_MAX_PER_MIN=15
+# 누적 신고 표시 건수가 이 값 이상으로 처음 올라갈 때 관리자 계정에 인앱 알림(0·비우면 비활성)
+# ILKKUN_COMMUNITY_REPORT_NOTIFY_THRESHOLD=0
+# 알림 받을 관리자 로그인 id 목록 — 콤마·공백·세미콜론 구분(예: adminlogin,staff01)
+# ILKKUN_COMMUNITY_REPORT_NOTIFY_LOGIN_IDS=
+
+# --- 가입 통계(지역·월별 집계, signupRegionStats / signupMonthlyStats) ---
+# `1` 이면 승인 대기(Pending) 회원도 집계에 포함(기본은 Active 만)
+# ILKKUN_SIGNUP_REGION_STATS_PENDING=0
+
+# --- 네이티브 앱 업데이트 (GET /api/mobile/app-release) ---
+# 배포 시 `npm run sync:app-release` 또는 ship:production 이 build.gradle 과 자동 동기화
+ILKKUN_APP_VERSION_NAME=1.0.2
+ILKKUN_APP_VERSION_CODE=3
+# 이 code 미만 APK 는 필수 업데이트(스토어 이동). 신규 출시 시 선택적으로 올림
+ILKKUN_APP_MIN_VERSION_CODE=1
+# ILKKUN_PLAY_STORE_URL=https://play.google.com/store/apps/details?id=com.ilkkun.urban.connection
+# ILKKUN_APP_STORE_URL=
+# ILKKUN_APP_RELEASE_NOTES=

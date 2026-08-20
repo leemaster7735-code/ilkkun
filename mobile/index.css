@@ -1,0 +1,215 @@
+@import 'tailwindcss';
+
+@source "../packages/ilkkun-rocket-brand/src";
+
+/* Global base & 한글 폰트 통일 · 반응형 기준 */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overscroll-behavior: none;
+  /* WebView(viewport-fit=cover): 어떤 자식도 가로로 화면을 넘기지 못하게 루트에서 차단 */
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  /* 문서 루트 우측 OS/브라우저 스크롤바도 숨김 */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+html, body, #root { height: 100%; margin: 0; min-height: 0; }
+:root {
+  --ilkkun-mobile-max-width: 768px;
+}
+body {
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* 모바일에서 100vh·내용 초과로 문서 전체가 스크롤되는 것 방지 — 앱 내부 영역만 스크롤 */
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+/* 100vw는 모바일에서 세로 스크롤바/주소창과 맞물려 가로 오버플로(옆 ‘빈 줄’)를 만들 수 있음 */
+#root { overflow: hidden; width: 100%; max-width: 100%; }
+#mobile-scope {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#mobile-scope::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 모바일/태블릿 공통 반응형: 루트 폭을 제한해 UI 비율이 과도하게 퍼지지 않게 유지.
+   100vw 는 WebView(viewport-fit=cover)에서 컷아웃/시스템바 영역까지 포함해
+   보이는 폭보다 넓게 잡혀 가로 쏠림을 만들 수 있어 사용하지 않는다. */
+@media (min-width: 768px) {
+  #mobile-scope {
+    max-width: var(--ilkkun-mobile-max-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* 소형 기기 가독성: 전체 기준 폰트만 약간 축소(개별 컴포넌트 리레이아웃 최소화) */
+@media (max-width: 360px) {
+  html { font-size: 15px; }
+}
+
+/* 대형 기기 가독성 보완 */
+@media (min-width: 1024px) {
+  html { font-size: 17px; }
+}
+/* 스크롤바 숨김: overflow 유틸(#mobile-scope)·.scrollbar-hide(포털 모달 포함 전역) */
+#mobile-scope [class*='overflow'] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#mobile-scope [class*='overflow']::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.scrollbar-hide {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+/* 포털(모달·상세 오버레이) 루트는 #mobile-scope 밖이라 위 overflow 숨김이 안 먹음.
+   포털 루트와 그 안의 모든 스크롤 컨테이너에서 우측 스크롤바를 전역 숨김. */
+#ilkkun-portal-root,
+#ilkkun-portal-root [class*='overflow'] {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#ilkkun-portal-root::-webkit-scrollbar,
+#ilkkun-portal-root [class*='overflow']::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* 부동산 등록 모달 — 부모(#ilkkun-portal-root) 폭을 넘지 않게만 보정 (max-w-none 사용 금지) */
+#ilkkun-portal-root [data-ilkkun-store-register-modal],
+#ilkkun-portal-root [data-ilkkun-store-register-modal] .ilk-register-form,
+#ilkkun-portal-root [data-ilkkun-store-register-modal] .store-reg-form-sections,
+#ilkkun-portal-root [data-ilkkun-store-register-modal] .store-reg-member-info {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select, label {
+  font-family: inherit;
+}
+
+/**
+ * PC 관리자 로그인 상단 브랜드와 동일: Google Fonts **Gugi**
+ * - 본문은 Pretendard라 Tailwind `font-['Gugi']`만으로는 WebView·CDN에서 누락되기 쉬움
+ * - 그라데이션 타이틀(h2 등)에 이 클래스를 함께 지정
+ */
+.ilkkun-brand-gugi {
+  font-family: 'Gugi', sans-serif !important;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* 맛대맛 헤더 타이틀 — #mobile-scope * 의 `font-family: inherit !important`(Pretendard)를
+   이기도록 클래스 포함 셀렉터로 일꾼 브랜드 폰트(Gugi) 강제. */
+#mobile-scope .mdm-brand-gugi {
+  font-family: 'Gugi', sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+}
+
+/* 맛대맛 배달주문 등 portal 오버레이 — #mobile-scope 밖 */
+#ilkkun-portal-root .mdm-brand-gugi,
+#ilkkun-portal-root .ilkkun-brand-gugi,
+#ilkkun-portal-root [data-mdm-delivery-title],
+div[role='dialog'] .mdm-brand-gugi,
+div[role='dialog'] .ilkkun-brand-gugi,
+div[role='dialog'] [data-mdm-delivery-title] {
+  font-family: 'Gugi', sans-serif !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+}
+
+/* TradeChatView 등 컴포넌트 인라인 <style> 백업 — index.css 에도 동일 정의 */
+.gugi-font-force {
+  font-family: 'Gugi', sans-serif !important;
+}
+
+/**
+ * 회원 유형 선택: MobileApp 루트의 Tailwind `font-sans`가 자손 font-family를 덮어씀.
+ * 모든 자손에 Gugi 강제 (아이콘 SVG는 표시에 영향 없음).
+ */
+.mil-role-page.ilkkun-brand-gugi,
+.mil-role-page.ilkkun-brand-gugi * {
+  font-family: 'Gugi', sans-serif !important;
+}
+
+/** 
+ * 전역 제목 폰트 강제 적용 (메뉴 등록 페이지, 상세 페이지, 화면 상단 타이틀 등)
+ * Tailwind 기본 설정 및 부모의 Pretendard 상속을 이기고 일꾼 Gugi 폰트를 강제합니다.
+ * 포털(모달) 루트(#ilkkun-portal-root, [role="dialog"])에 대해서도 동일하게 적용.
+ */
+#mobile-scope h1, #mobile-scope h1 *,
+#mobile-scope h2, #mobile-scope h2 *,
+#mobile-scope h3, #mobile-scope h3 *,
+#ilkkun-portal-root h1, #ilkkun-portal-root h1 *,
+#ilkkun-portal-root h2, #ilkkun-portal-root h2 *,
+#ilkkun-portal-root h3, #ilkkun-portal-root h3 *,
+div[role="dialog"] h1, div[role="dialog"] h1 *,
+div[role="dialog"] h2, div[role="dialog"] h2 *,
+div[role="dialog"] h3, div[role="dialog"] h3 * {
+  font-family: 'Gugi', sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.01em;
+}
+
+/* public/styles/mobile.theme.css 의 #mobile-scope Pretendard·inherit 보다 우선 (로드 순서 백업) */
+#mobile-scope[data-active-view='MOBILE_ROLE_SELECT'],
+#mobile-scope[data-active-view='MOBILE_ROLE_SELECT'] *,
+#mobile-scope[data-active-view='MOBILE_ROLE_SELECT'] *::before,
+#mobile-scope[data-active-view='MOBILE_ROLE_SELECT'] *::after {
+  font-family: 'Gugi', sans-serif !important;
+}
+
+#mobile-scope [data-ilkkun-gugi-role-select],
+#mobile-scope [data-ilkkun-gugi-role-select] *,
+#mobile-scope [data-ilkkun-gugi-role-select] *::before,
+#mobile-scope [data-ilkkun-gugi-role-select] *::after {
+  font-family: 'Gugi', sans-serif !important;
+}
+
+/** 일꾼 브랜드 워드마크 — Gugi 20px / 400 (상단·로그인·상세·팝업 공통) */
+[data-ilkkun-brand-wordmark],
+#mobile-scope [data-ilkkun-brand-wordmark] {
+  font-family: 'Gugi', sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 20px !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.02em !important;
+}

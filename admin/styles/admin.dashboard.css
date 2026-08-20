@@ -1,0 +1,13 @@
+/*
+ * Dashboard-only font scaling
+ * - Scope: only main content area when active tab is dashboard
+ * - Goal: avoid cross-page conflicts from global text utility overrides
+ */
+
+#admin-scope main[data-admin-tab='dashboard'] {
+  /* Global 21px baseline only: disable dashboard-only extra scaling */
+  zoom: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}

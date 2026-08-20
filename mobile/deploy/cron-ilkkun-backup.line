@@ -1,0 +1,1 @@
+15 3 * * * cd /var/www/ilkkun-api && /usr/bin/env APP_ROOT=/var/www/ilkkun-api PGDATABASE=ilkkun /bin/bash deploy/backup-ilkkun.sh >>/var/log/ilkkun-pg-backup.log 2>&1

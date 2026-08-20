@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "image": "/banners/mobile-home-top-01.png",
+    "title": "강북구 & 성북구 열정 가득 배달!",
+    "subtitle": "열정국밥 성북구월곡점 · 배달 어플에서 주문하세요!",
+    "imageObjectPosition": "center",
+    "linkUrl": "https://s.baemin.com/4i000fmQoToZi",
+    "startDate": "2024-05-01",
+    "endDate": "2099-12-31",
+    "cost": "5,000,000",
+    "position": "top",
+    "order": 1
+  },
+  {
+    "id": 2,
+    "image": "/banners/samsung-card-id.png",
+    "title": "SAMSUNG CARD",
+    "subtitle": "진짜 나를 담은 iD",
+    "linkUrl": "https://www.samsungcard.com/",
+    "startDate": "2024-05-10",
+    "endDate": "2099-12-31",
+    "cost": "3,500,000",
+    "position": "top",
+    "order": 2
+  },
+  {
+    "id": 101,
+    "image": "/banners/mobile-home-bottom-01.png",
+    "title": "BHC 미아송중점",
+    "subtitle": "환상의 맛의 조화, 배달 어플에서 만나요!",
+    "imageObjectPosition": "center",
+    "linkUrl": "https://s.baemin.com/XQ000ihdSQtMd",
+    "startDate": "2024-01-01",
+    "endDate": "2099-12-31",
+    "cost": "2,000,000",
+    "position": "bottom",
+    "order": 1
+  },
+  {
+    "id": 102,
+    "image": "/banners/lotte-loca-card.png",
+    "title": "롯데카드",
+    "subtitle": "LOCA 카드 · 선 넘은 카드",
+    "linkUrl": "https://www.lottecard.co.kr/",
+    "startDate": "2024-01-01",
+    "endDate": "2099-12-31",
+    "cost": "1,500,000",
+    "position": "bottom",
+    "order": 2
+  }
+]

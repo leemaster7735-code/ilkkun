@@ -1,0 +1,13 @@
+# GitHub Actions 버전(checkout, setup-node 등) 주간 점검 — 보안·호환 패치 PR 자동 생성
+# `groups` 로 액션 의존성을 한 PR에 묶어 노이즈를 줄입니다.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      actions:
+        patterns:
+          - '*'

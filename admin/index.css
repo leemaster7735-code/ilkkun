@@ -1,0 +1,28 @@
+/*
+ * Admin CSS entrypoint — Vite 가 *한 번에* 번들링 (Chrome/Edge 동일 파일 로드).
+ */
+@import '@ilkkun/rocket-brand/ilkkunRocketRing.css';
+
+@import 'tailwindcss';
+
+@source "../packages/ilkkun-rocket-brand/src";
+
+@import '@fontsource/gugi/korean-400.css';
+@import '@fontsource/gugi/latin-400.css';
+
+@theme {
+  --font-sans:
+    'Gugi', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', ui-sans-serif,
+    system-ui, sans-serif;
+}
+
+@import './styles/admin.login-scale.css';
+@import './styles/admin.global-layout.css';
+@import './styles/admin.base.css';
+@import './styles/admin.typography-clarity.css';
+@import './styles/admin.theme.css';
+@import './styles/admin.effects.css';
+@import './styles/admin.monitoring.css';
+@import './styles/admin.post-login-typography.css';
+@import './styles/admin.live-match-detail.css';
+@import './styles/admin.edge-only.css';

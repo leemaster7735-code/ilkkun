@@ -1,0 +1,117 @@
+apply plugin: 'com.android.application'
+apply plugin: 'kotlin-android'
+
+def ilkkunReleaseKeystoreConfigured() {
+    def path = project.findProperty('ILKKUN_RELEASE_STORE_FILE') ?: System.getenv('ILKKUN_RELEASE_STORE_FILE')
+    def storePwd = project.findProperty('ILKKUN_RELEASE_STORE_PASSWORD') ?: System.getenv('ILKKUN_RELEASE_STORE_PASSWORD')
+    def alias = project.findProperty('ILKKUN_RELEASE_KEY_ALIAS') ?: System.getenv('ILKKUN_RELEASE_KEY_ALIAS')
+    def keyPwd = project.findProperty('ILKKUN_RELEASE_KEY_PASSWORD') ?: System.getenv('ILKKUN_RELEASE_KEY_PASSWORD')
+    if (path == null || !path.toString().trim() || storePwd == null || alias == null || keyPwd == null) {
+        return false
+    }
+    return file(path.toString()).isFile()
+}
+
+android {
+    namespace = "com.ilkkun.urban.connection"
+    compileSdk = rootProject.ext.compileSdkVersion
+    defaultConfig {
+        applicationId = "com.ilkkun.urban.connection"
+        minSdkVersion = rootProject.ext.minSdkVersion
+        targetSdkVersion = rootProject.ext.targetSdkVersion
+        versionCode = 21
+        versionName = "1.0.20"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        aaptOptions {
+             // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
+             // Default: https://android.googlesource.com/platform/frameworks/base/+/282e181b58cf72b6ca770dc7ca5f91f135444502/tools/aapt/AaptAssets.cpp#61
+            ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
+            // native-audio(@capacitor-community/native-audio)는 AssetManager.openFd() 로 assets 를 연다.
+            // openFd 는 "압축된" 에셋을 열 수 없어(IOException) mp3 가 압축되면 효과음(ilkkun3.mp3 등)이
+            // 무음이 된다. 오디오 확장자는 무압축으로 패키징해 openFd 가 항상 성공하도록 한다.
+            noCompress 'mp3', 'wav', 'ogg', 'm4a', 'aac'
+        }
+    }
+    signingConfigs {
+        release {
+            if (ilkkunReleaseKeystoreConfigured()) {
+                def path = (project.findProperty('ILKKUN_RELEASE_STORE_FILE') ?: System.getenv('ILKKUN_RELEASE_STORE_FILE')).toString()
+                storeFile = file(path)
+                storePassword = ((project.findProperty('ILKKUN_RELEASE_STORE_PASSWORD') ?: System.getenv('ILKKUN_RELEASE_STORE_PASSWORD')).toString())
+                keyAlias = ((project.findProperty('ILKKUN_RELEASE_KEY_ALIAS') ?: System.getenv('ILKKUN_RELEASE_KEY_ALIAS')).toString())
+                keyPassword = ((project.findProperty('ILKKUN_RELEASE_KEY_PASSWORD') ?: System.getenv('ILKKUN_RELEASE_KEY_PASSWORD')).toString())
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // Unsigned app-release-unsigned.apk cannot be installed on normal devices.
+            // Without ILKKUN_RELEASE_* keystore, sign with debug key for sideload testing only.
+            signingConfig = ilkkunReleaseKeystoreConfigured() ? signingConfigs.release : signingConfigs.debug
+            if (!ilkkunReleaseKeystoreConfigured()) {
+                logger.lifecycle('[ilkkun] Release uses debug signing (set ILKKUN_RELEASE_* or gradle.properties for store upload key).')
+            }
+        }
+    }
+    kotlinOptions {
+        jvmTarget = '21'
+    }
+}
+
+repositories {
+    flatDir{
+        dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
+    }
+}
+
+dependencies {
+    implementation fileTree(include: ['*.jar'], dir: 'libs')
+    implementation "androidx.appcompat:appcompat:$androidxAppCompatVersion"
+    implementation "androidx.coordinatorlayout:coordinatorlayout:$androidxCoordinatorLayoutVersion"
+    implementation "androidx.core:core-splashscreen:$coreSplashScreenVersion"
+    /** IlkkunFirebaseMessagingService — Data-only AI FCM Native 처리 */
+    implementation 'com.google.firebase:firebase-messaging:24.1.0'
+    /** Phase 3+ — Native Rider FGS (Fused Location + OkHttp, JS 브릿지 없이 위치 POST) */
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.21'
+    implementation 'com.google.android.gms:play-services-location:21.3.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    /** Phase 3 — Native Map PoC (OSMDroid, WebView Naver JS SDK 회피) */
+    implementation 'org.osmdroid:osmdroid-android:6.1.18'
+    implementation project(':capacitor-android')
+    testImplementation "junit:junit:$junitVersion"
+    androidTestImplementation "androidx.test.ext:junit:$androidxJunitVersion"
+    androidTestImplementation "androidx.test.espresso:espresso-core:$androidxEspressoCoreVersion"
+    implementation project(':capacitor-cordova-android-plugins')
+}
+
+apply from: 'capacitor.build.gradle'
+
+/** 잠금 화면 알림 채널 — res/raw/ilkkun3 (Capacitor·Native FCM 공용) */
+def errandAiNotifSoundSrc = file('../../public/audio/tts/ilkkun3.mp3')
+def errandAiRawDir = file('src/main/res/raw')
+
+tasks.register('syncErrandAiNotificationSound') {
+    onlyIf { errandAiNotifSoundSrc.isFile() }
+    doLast {
+        errandAiRawDir.mkdirs()
+        copy {
+            from errandAiNotifSoundSrc
+            into errandAiRawDir
+            rename { 'ilkkun3.mp3' }
+        }
+        logger.lifecycle('[ilkkun] synced errand AI notification sound to res/raw/ilkkun3.mp3')
+    }
+}
+
+preBuild.dependsOn syncErrandAiNotificationSound
+
+try {
+    def servicesJSON = file('google-services.json')
+    if (servicesJSON.text) {
+        apply plugin: 'com.google.gms.google-services'
+    }
+} catch(Exception e) {
+    logger.info("google-services.json not found, google-services plugin not applied. Push Notifications won't work")
+}

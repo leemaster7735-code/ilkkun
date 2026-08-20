@@ -1,0 +1,36 @@
+# HTTPS /api/guin 404 — Node 200 인데 Nginx 만 404 일 때
+
+## 원인
+- 서버 `/var/www/ilkkun-mobile/deploy/nginx-ilkkun-site.conf` 가 PC 최신본이 아님 (api/guin 블록 없음)
+- `cp` 해도 서버에 있는 옛 파일을 복사한 것과 동일
+
+## 확인 (서버)
+  grep -c 'api/guin' /var/www/ilkkun-mobile/deploy/nginx-ilkkun-site.conf
+  grep -c 'api/guin' /etc/nginx/sites-available/ilkkun
+  sudo nginx -T 2>/dev/null | grep 'api/guin' | head
+
+0 이면 아래 A 또는 B 실행.
+
+## A) PC에서 최신 전체 conf 올리기 (권장)
+PowerShell:
+  scp C:\ilkkun\mobile\deploy\nginx-ilkkun-site.conf root@175.126.82.222:/tmp/ilkkun-nginx.conf
+
+서버:
+  grep -c 'api/guin' /tmp/ilkkun-nginx.conf
+  sudo cp /tmp/ilkkun-nginx.conf /etc/nginx/sites-available/ilkkun
+  sudo ln -sf /etc/nginx/sites-available/ilkkun /etc/nginx/sites-enabled/ilkkun
+  sudo nginx -t && sudo systemctl reload nginx
+  curl -sS -o /dev/null -w '%{http_code}\n' https://ilkkun.store/api/guin
+
+## B) 스니펫만 끼워 넣기 (기존 ilkkun conf 유지)
+PowerShell:
+  scp C:\ilkkun\mobile\deploy\snippets\ilkkun-five-menu-api.conf root@175.126.82.222:/var/www/ilkkun-mobile/deploy/snippets/
+  scp C:\ilkkun\mobile\deploy\install-five-menu-nginx-snippet.sh root@175.126.82.222:/var/www/ilkkun-mobile/deploy/
+
+서버:
+  sudo sed -i 's/\r$//' /var/www/ilkkun-mobile/deploy/install-five-menu-nginx-snippet.sh
+  sudo sh /var/www/ilkkun-mobile/deploy/install-five-menu-nginx-snippet.sh
+
+## deploy:node 후
+  npm run deploy:node 가 deploy/ 폴더를 zip 에 포함합니다.
+  그래도 nginx 는 자동 적용되지 않음 — 위 A 또는 B 를 한 번 더 실행하세요.

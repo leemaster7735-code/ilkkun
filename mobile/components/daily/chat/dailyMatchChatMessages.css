@@ -1,0 +1,46 @@
+/** 매칭 채팅 메시지 — Tailwind·SW 캐시와 무관하게 적용 */
+.ilkkun-match-chat-scroll {
+  background-color: #1a1c1e !important;
+}
+
+.ilkkun-match-chat-scroll .ilkkun-match-msg-row {
+  margin-bottom: 1rem;
+}
+
+.ilkkun-match-chat-scroll .ilkkun-match-msg-row:last-child {
+  margin-bottom: 0.25rem;
+}
+
+.ilkkun-match-chat-scroll .ilkkun-match-bubble {
+  border-radius: 16px !important;
+  max-width: 78%;
+  padding: 0.625rem 0.875rem;
+  font-size: 14.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.ilkkun-match-chat-scroll .ilkkun-match-bubble--me {
+  margin-left: auto;
+  background: #ffeb33 !important;
+  color: #191919 !important;
+  border-top-right-radius: 4px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.ilkkun-match-chat-scroll .ilkkun-match-bubble--peer {
+  background: #2a2c2e !important;
+  color: #e6e6e6 !important;
+  border: none;
+  border-top-left-radius: 4px !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.ilkkun-match-chat-scroll .ilkkun-match-bubble--admin {
+  color: #B8860B !important;
+}
+
+.ilkkun-match-chat-shell {
+  background-color: #1a1c1e !important;
+}

@@ -1,0 +1,14 @@
+/** 가로 칩 필터 — Capacitor WebView: pan-x·pan-y + 관성 스크롤 */
+.ilkkun-horizontal-drag-scroll {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y pinch-zoom !important;
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+  scroll-behavior: auto;
+  width: 100%;
+  max-width: 100%;
+}
+.ilkkun-horizontal-drag-scroll > * {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-x pan-y pinch-zoom;
+}

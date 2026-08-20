@@ -1,0 +1,67 @@
+# Ilkkun Node SMS(Aligo / NCP SENS) — 운영 서버 설정
+
+로그인 OTP·회원가입 인증 시
+  "SMS 발송 설정이 없습니다. (ALIGO_... 또는 NCP SENS ...)"
+  → Node 프로세스(ilkkun-node)에 SMS 환경변수가 없을 때입니다.
+  (PC 관리자 프론트 빌드와 무관)
+
+## 1) 서버 앱 루트 확인
+
+  systemctl show ilkkun-node -p WorkingDirectory --value
+  # 보통: /var/www/ilkkun-mobile
+
+  해당 경로에 server/index.mjs 와 .env 가 있어야 합니다.
+
+## 2) Aligo 사용 시 (.env 또는 .env.aligo)
+
+  PC: mobile/.env.OVERWRITE-copy-to-dot-env 의 SMS 블록을 서버 .env 에 붙여넣기.
+  (로컬은 Copy-Item 로 .env 덮어쓰기 — 파일 상단 주석 참고)
+
+  ALIGO_USER_ID=leemaster7749
+  ALIGO_API_KEY=(.env.aligo 와 동일)
+  ALIGO_SENDER=01077356899
+
+  발신번호는 Aligo에 등록·승인된 번호만 가능(숫자만, 하이픈 없음).
+
+  분리 파일로 넣을 경우:
+    /var/www/ilkkun-mobile/.env.aligo  (내용 동일 3줄)
+
+## 3) NCP SENS 사용 시 (Aligo 대신)
+
+  NCP_ACCESS_KEY=...
+  NCP_SECRET_KEY=...
+  SENS_SERVICE_ID=ncp:sms:kr:...:...
+  SENS_FROM_NUMBER=01012345678
+
+  위 4개가 모두 채워져야 SENS 로 발송됩니다. Aligo 3개와 둘 중 하나만 설정하면 됩니다.
+
+## 4) systemd가 .env 를 읽도록 (선택·권장)
+
+  /etc/systemd/system/ilkkun-node.service 에 다음이 있는지 확인:
+
+  WorkingDirectory=/var/www/ilkkun-mobile
+  EnvironmentFile=-/var/www/ilkkun-mobile/.env
+
+  없으면:
+    sudo bash /var/www/ilkkun-mobile/deploy/fix-ilkkun-node-service-path.sh
+
+## 5) 적용
+
+  sudo systemctl daemon-reload
+  sudo systemctl restart ilkkun-node
+
+## 6) 확인 (서버 SSH)
+
+  curl -sS http://127.0.0.1:8888/api/auth/status
+
+  기대:
+    "aligoConfigured": true   (Aligo 3개 설정 시)
+    또는 "sensConfigured": true (SENS 4개 설정 시)
+
+  그 다음 PC 관리자에서 로그인 OTP 다시 시도.
+
+## 7) 로컬 개발
+
+  C:\ilkkun\mobile\.env 또는 .env.aligo 에 동일 키 후
+  node server/index.mjs  (또는 PORT=8888)
+  admin 은 npm run dev (vite /api → 8888 프록시)

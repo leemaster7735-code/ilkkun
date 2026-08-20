@@ -1,0 +1,62 @@
+/* Leaflet OSM 관제: 커스텀 HTML 뱃지 배경 제거 */
+.osm-monitor-badge-wrap {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* 실시간관제 Leaflet 팝업 — 다크 글래스 패널용(기본 흰 배경 제거) */
+.leaflet-popup.monitor-map-premium-popup {
+  /* HTML 말꼬리 끝과 뱃지 상단 — 네이버와 유사한 소간격 */
+  margin-bottom: 4px;
+}
+
+.leaflet-popup.monitor-map-premium-popup .leaflet-popup-content-wrapper {
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+}
+
+.leaflet-popup.monitor-map-premium-popup .leaflet-popup-content {
+  margin: 0;
+  min-width: 0;
+}
+
+/* 출발/도착 묶음 팝업 — 내용 너비에 맞춤(Leaflet maxWidth 인라인 상쇄) */
+.leaflet-popup.monitor-map-match-endpoint-popup {
+  width: max-content !important;
+  max-width: min(98vw, 1100px) !important;
+}
+
+.leaflet-popup.monitor-map-match-endpoint-popup .leaflet-popup-content-wrapper {
+  width: max-content !important;
+  max-width: min(98vw, 1100px) !important;
+}
+
+.leaflet-popup.monitor-map-match-endpoint-popup .leaflet-popup-content {
+  width: max-content !important;
+  max-width: min(98vw, 1100px) !important;
+  min-width: 0 !important;
+}
+
+/* HTML 말꼬리(tacticalPopupWithTail)만 사용 — Leaflet 기본 삼각형 숨김(이중·밀림 방지) */
+.leaflet-popup.monitor-map-premium-popup .leaflet-popup-tip-container,
+.leaflet-popup.monitor-map-premium-popup .leaflet-popup-tip {
+  display: none;
+}
+
+/* 분리 지도·관제 새로고침: Tailwind `animate-spin` 미적용 환경 대비(RefreshCw 회전 보장) */
+@keyframes ilk-monitor-refresh-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ilk-monitor-refresh-spin {
+  transform-origin: center;
+  animation: ilk-monitor-refresh-spin 0.85s linear infinite;
+}

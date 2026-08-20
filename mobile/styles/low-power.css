@@ -1,0 +1,125 @@
+/**
+ * 저전력(실기기·APK WebView) 모드 — 발열·GPU 절감.
+ * 장식용 무한 애니메이션은 전부 정지. 화면은 서버 스냅샷을 그대로 표시.
+ * #mobile-scope[data-low-power] 하위에만 적용 — PC 시뮬레이터·웹 미리보기는 영향 없음.
+ */
+
+/* 경매 기어 등 장식용 무한 회전 정지 */
+[data-low-power] [style*="ilkkun-auction-gear-spin"] {
+  animation: none !important;
+}
+[data-low-power] [style*="ilkkun-auction-live-hue"] {
+  animation: none !important;
+  filter: none !important;
+}
+
+/* APK — 무한 장식 애니 전부 정지(목록 카드 수십 장 GPU 합성 금지) */
+[data-low-power] .animate-spin,
+[data-low-power] .animate-pulse {
+  animation: none !important;
+  animation-play-state: paused !important;
+}
+
+/* 대기중·매칭중 상태 글자 — 정적 (색·굵기만) */
+[data-low-power] [class*="listing-status-pill-waiting"],
+[data-low-power] [class*="listing-status-pill-matching"],
+[data-low-power] [class*="listing-status-text-waiting"],
+[data-low-power] [class*="listing-status-text-matching"] {
+  animation: none !important;
+}
+
+/* 구인·구직·일당·아르바이트 매칭/진행 애니메이션 */
+[data-low-power] [class*="match-border-blink"],
+[data-low-power] [class*="recruit-match-gold-border"] {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* 상세 화살표·소프트 보더 무한 애니 중지 */
+[data-low-power] [class*="recruit-detail-match-chevron-l"],
+[data-low-power] [class*="recruit-detail-match-chevron-r"],
+[data-low-power] [class*="recruit-detail-match-border-soft"] {
+  animation: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+[data-low-power] [class*="recruit-progress-accent-blink"],
+[data-low-power] [class*="recruit-match-btn-sparkle"],
+[data-low-power] [class*="recruit-status-confirm-blink"],
+[data-low-power] [class*="recruit-progress-now-dot"],
+[data-low-power] [class*="recruit-detail-match-border-soft"],
+[data-low-power] [class*="recruit-progress-shimmer-bar"] {
+  animation: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* recruit-progress-track-fill shimmer (pseudo-element) */
+[data-low-power] [class*="recruit-progress-track-fill"]::after {
+  animation: none !important;
+}
+
+/* recruit-progress-connector */
+[data-low-power] [class*="recruit-progress-connector-fill"] {
+  animation: none !important;
+}
+
+/* 심부름 애니메이션 중지 */
+[data-low-power] [class*="errand-mine-border-shimmer"] {
+  animation: none !important;
+  box-shadow: none !important;
+}
+
+/* 경매 애니메이션 중지 */
+[data-low-power] [class*="auction-current-price-border-blink"],
+[data-low-power] [class*="auction-delta-flicker"] {
+  animation: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* common.css 레이더·펄스 애니메이션 중지 — 대기중·매칭중 화살표는 정적 점등 */
+[data-low-power] [class*="radar-spin"],
+[data-low-power] [class*="radar-scan"],
+[data-low-power] [class*="blip-flash"],
+[data-low-power] [class*="pulse-slow"],
+[data-low-power] [class*="spin-flow"],
+[data-low-power] [class*="arrowFlash"] {
+  animation: none !important;
+  filter: none !important;
+  transform: none !important;
+}
+
+/* AI 파동 포함 — APK 에서 무한 스케일 애니 정지 */
+[data-low-power] [class*="errand-ai-wave"] {
+  animation: none !important;
+}
+
+/* 로그인 스캔·지도 dash·인라인 infinite — 설치 직후 GPU 합성 금지 */
+[data-low-power] .mil-login-submit-scan,
+[data-low-power] [class*="mil-login-scan"],
+[data-low-power] [class*="dashFlow"],
+[data-low-power] [class*="scan-vertical"],
+[data-low-power] [style*="infinite"] {
+  animation: none !important;
+  animation-play-state: paused !important;
+}
+
+/* APK WebView — backdrop-filter 는 매 프레임 전체 레이어 재합성 (발열 주범) */
+[data-low-power],
+[data-low-power] *,
+[data-low-power] *::before,
+[data-low-power] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-low-power] .glass-panel {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+[data-low-power] .ilkkun-rocket-logo__ring-spin {
+  animation: none !important;
+  will-change: auto !important;
+}

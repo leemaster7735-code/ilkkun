@@ -1,0 +1,1 @@
+{ "project_info": { "project_number": "123456789012", "project_id": "ilkkun-urban", "storage_bucket": "ilkkun-urban.appspot.com" }, "client": [ { "client_info": { "mobilesdk_app_id": "1:123456789012:android:abcdef123456", "android_client_info": { "package_name": "com.ilkkun.urban.connection" } }, "api_key": [{ "current_key": "AIzaSyDummyKeyForBuild123456" }] } ] }

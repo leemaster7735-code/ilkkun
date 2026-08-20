@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>모바일 광고 관리 (PC)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 0 auto; padding: 16px; background: #0f172a; color: #e2e8f0; }
+    h1 { font-size: 1.25rem; }
+    h2 { font-size: 1rem; margin: 1.25rem 0 0.5rem; color: #94a3b8; }
+    p, li { font-size: 0.875rem; color: #94a3b8; line-height: 1.5; }
+    textarea { width: 100%; min-height: 220px; font-family: ui-monospace, monospace; font-size: 12px; background: #020617; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 12px; box-sizing: border-box; }
+    button { margin-right: 8px; margin-top: 8px; padding: 10px 16px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; }
+    .primary { background: #22d3ee; color: #0f172a; }
+    .secondary { background: #334155; color: #e2e8f0; }
+    #msg { margin-top: 12px; font-size: 0.875rem; }
+    .ok { color: #4ade80; }
+    .err { color: #f87171; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>모바일 상·하단 광고 (PC 관리)</h1>
+  <p>상단·하단을 <strong>각각</strong> 파일로 저장합니다: <code>server/data/mobile-banners-top.json</code>, <code>mobile-banners-bottom.json</code>. 한쪽만 수정해도 다른 쪽 JSON은 그대로입니다.</p>
+  <ul>
+    <li><code>position</code>: 상단은 <code>"top"</code>, 하단은 <code>"bottom"</code> (각 칸에 맞게 자동 보정됩니다)</li>
+    <li><code>startDate</code> / <code>endDate</code>: <code>YYYY-MM-DD</code></li>
+    <li><code>image</code>: URL 또는 <code>/banners/파일명.png</code> (<code>public/banners/</code>)</li>
+  </ul>
+
+  <h2>상단 배너</h2>
+  <textarea id="jsonTop" spellcheck="false" aria-label="상단 배너 JSON"></textarea>
+  <div>
+    <button type="button" class="secondary" id="btnLoadTop">상단 불러오기</button>
+    <button type="button" class="primary" id="btnSaveTop">상단 저장</button>
+  </div>
+
+  <h2>하단 배너</h2>
+  <textarea id="jsonBottom" spellcheck="false" aria-label="하단 배너 JSON"></textarea>
+  <div>
+    <button type="button" class="secondary" id="btnLoadBottom">하단 불러오기</button>
+    <button type="button" class="primary" id="btnSaveBottom">하단 저장</button>
+  </div>
+
+  <p style="font-size:12px;color:#64748b">저장(PUT) 시 서버에 <code>ILKKUN_ADMIN_TOKEN</code> 이 있으면 브라우저에 토큰을 한 번 입력합니다.</p>
+  <div id="msg"></div>
+  <script>
+    const TOKEN_KEY = 'ilkkun_admin_api_token';
+    const apiTop = '/api/mobile-banners/top';
+    const apiBottom = '/api/mobile-banners/bottom';
+    const taTop = document.getElementById('jsonTop');
+    const taBottom = document.getElementById('jsonBottom');
+    const msg = document.getElementById('msg');
+    function setMsg(text, ok) {
+      msg.textContent = text;
+      msg.className = ok ? 'ok' : 'err';
+    }
+    function authHeadersJson() {
+      const t = localStorage.getItem(TOKEN_KEY) || '';
+      const h = { 'Content-Type': 'application/json' };
+      if (t) {
+        h['Authorization'] = 'Bearer ' + t;
+        h['X-Ilkkun-Admin-Token'] = t;
+      }
+      return h;
+    }
+    function authHeadersGet() {
+      const t = localStorage.getItem(TOKEN_KEY) || '';
+      const h = { Accept: 'application/json' };
+      if (t) {
+        h['Authorization'] = 'Bearer ' + t;
+        h['X-Ilkkun-Admin-Token'] = t;
+      }
+      return h;
+    }
+    async function putWithAuth(url, body) {
+      let r = await fetch(url, { method: 'PUT', headers: authHeadersJson(), body });
+      if (r.status === 401) {
+        const t = prompt('관리자 API 토큰(ILKKUN_ADMIN_TOKEN)을 입력하세요. 서버에 미설정이면 취소.') || '';
+        if (t) localStorage.setItem(TOKEN_KEY, t);
+        r = await fetch(url, { method: 'PUT', headers: authHeadersJson(), body });
+      }
+      return r;
+    }
+    async function getWithAuth(url) {
+      let r = await fetch(url, { headers: authHeadersGet() });
+      if (r.status === 401) {
+        const t = prompt('관리자 API 토큰(ILKKUN_ADMIN_TOKEN)을 입력하세요. 서버에 미설정이면 취소.') || '';
+        if (t) localStorage.setItem(TOKEN_KEY, t);
+        r = await fetch(url, { headers: authHeadersGet() });
+      }
+      return r;
+    }
+    async function loadSlot(url, ta) {
+      const r = await getWithAuth(url);
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.message || r.statusText);
+      ta.value = JSON.stringify(data.banners || [], null, 2);
+    }
+    async function saveSlot(url, ta) {
+      const banners = JSON.parse(ta.value);
+      if (!Array.isArray(banners)) throw new Error('최상위는 배열이어야 합니다.');
+      const r = await putWithAuth(url, JSON.stringify({ banners }));
+      const data = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(data.message || r.statusText);
+      ta.value = JSON.stringify(data.banners || banners, null, 2);
+    }
+    document.getElementById('btnLoadTop').onclick = async () => {
+      try {
+        await loadSlot(apiTop, taTop);
+        setMsg('상단 불러오기 완료', true);
+      } catch (e) {
+        setMsg('상단 불러오기 실패: ' + (e && e.message ? e.message : e), false);
+      }
+    };
+    document.getElementById('btnSaveTop').onclick = async () => {
+      try {
+        await saveSlot(apiTop, taTop);
+        setMsg('상단 저장 완료. 모바일은 대시보드 진입 시 자동 반영.', true);
+      } catch (e) {
+        setMsg('상단 저장 실패: ' + (e && e.message ? e.message : e), false);
+      }
+    };
+    document.getElementById('btnLoadBottom').onclick = async () => {
+      try {
+        await loadSlot(apiBottom, taBottom);
+        setMsg('하단 불러오기 완료', true);
+      } catch (e) {
+        setMsg('하단 불러오기 실패: ' + (e && e.message ? e.message : e), false);
+      }
+    };
+    document.getElementById('btnSaveBottom').onclick = async () => {
+      try {
+        await saveSlot(apiBottom, taBottom);
+        setMsg('하단 저장 완료. 모바일은 대시보드 진입 시 자동 반영.', true);
+      } catch (e) {
+        setMsg('하단 저장 실패: ' + (e && e.message ? e.message : e), false);
+      }
+    };
+    document.getElementById('btnLoadTop').click();
+    document.getElementById('btnLoadBottom').click();
+  </script>
+</body>
+</html>

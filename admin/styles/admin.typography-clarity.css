@@ -1,0 +1,177 @@
+/*
+ * PC 관리자 전체: 글자 선명도 + Chrome/Edge 일관성 보정.
+ *
+ *   ⚠️ Windows 의 Chrome 과 Edge 는 둘 다 *DirectWrite* 로 텍스트를 렌더하지만,
+ *      기본 *text-rendering·font-feature-settings·font-synthesis* 가 다르게
+ *      동작합니다. 아래 5종이 그 차이를 모두 해소합니다:
+ *
+ *   1) text-rendering: geometricPrecision
+ *      - Edge·Chrome 둘 다 자동 hinting 을 끄고 *동일한 sub-pixel 위치 계산* 사용.
+ *      - "글자가 번진다" 는 가장 큰 원인이 hinting 단계에서의 픽셀 스냅 차이.
+ *
+ *   2) -webkit-font-smoothing: subpixel-antialiased
+ *      - Windows DirectWrite 의 ClearType subpixel rendering 을 *항상* 사용.
+ *      - Chrome 에서 antialiased 였다면 grayscale 로 떨어져 가늘어 보일 수 있음.
+ *      - subpixel 로 통일하면 두 브라우저 모두 동일한 두께·선명도.
+ *
+ *   3) font-synthesis: none
+ *      - 브라우저가 *가짜 bold/italic* 을 합성하지 못하도록 차단.
+ *      - Edge 가 Gugi 의 일부 weight 를 자동 합성해 두껍게 그리는 케이스 차단.
+ *
+ *   4) font-feature-settings: "kern" 1
+ *      - 자간 (커닝) 을 *항상* 활성화해 두 브라우저 자간 차이 제거.
+ *
+ *   5) font-kerning: normal + letter-spacing: 0
+ *      - Edge 의 사용자 환경에 따라 letter-spacing 이 다르게 보이는 것 차단.
+ */
+.admin-page,
+.admin-view,
+.admin-page *,
+.admin-view *,
+#admin-login-scope,
+#admin-login-scope *,
+#admin-scope,
+#admin-scope * {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+  font-synthesis: none;
+  font-feature-settings: 'kern' 1;
+  font-kerning: normal;
+  letter-spacing: 0;
+}
+
+/**
+ * PC 관리자 앱 전체(#root: 로그인·대시보드·팝업) 본문 기준 글꼴 크기.
+ *
+ * ⚠️ 주의: `html { font-size: 16px }` 가 admin.base.css 에서 *고정* 됩니다.
+ *     #root 에서 다시 font-size 를 설정하면 그 자식인 #admin-scope 의 17px
+ *     override 와 우선순위가 꼬여 Chrome/Edge 가 cascade 를 다르게 풀어
+ *     글자 크기가 비균일하게 보이는 원인이 됩니다.
+ *     본 파일에서는 *과소 글자(text-sm·text-xs·text-[10px] 등) 보정* 만
+ *     담당하고, base font-size 는 html/admin-scope 한 곳에 위임합니다.
+ */
+#root .text-sm,
+#root .text-xs {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+#root [class*='text-[10px]'],
+#root [class*='text-[11px]'] {
+  font-size: 1rem !important;
+  line-height: 1.5rem !important;
+}
+
+/*
+ * 🔒 LOGIN PAGE ABSOLUTE PX LOCK 🔒
+ * ─────────────────────────────────────────────────────────────────────────
+ * Chrome ↔ Edge 의 *완전한 픽셀 일치* 를 위한 절대값 잠금.
+ *
+ *   - 모든 텍스트 크기를 *px 절대값* 으로 명시 → rem 상속·시스템 스케일
+ *     영향 0.
+ *   - font-family 도 'Segoe UI' 를 *최우선* 으로 두어 Gugi 웹폰트 로드 타이밍
+ *     차이를 제거 (브랜드 폰트 영역은 별도 .font-['Gugi'] 클래스로 유지).
+ *   - !important 로 Tailwind utility 와 우선순위 다툼 차단.
+ *
+ *   ⚠️ 본 블록은 *#admin-login-scope* 한정 — 대시보드·다른 페이지에는 영향 없음.
+ */
+#admin-login-scope {
+  font-size: 16px !important;
+  line-height: 1.5 !important;
+}
+
+#admin-login-scope * {
+  /* 기본 텍스트는 16px 로 고정 (개별 utility 가 아래에서 별도 override) */
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Tailwind utility 별 *절대 px* 매핑 (rem 의존성 제거) */
+#admin-login-scope .text-xs {
+  font-size: 12px !important;
+  line-height: 16px !important;
+}
+#admin-login-scope .text-sm {
+  font-size: 14px !important;
+  line-height: 20px !important;
+}
+#admin-login-scope .text-base {
+  font-size: 16px !important;
+  line-height: 24px !important;
+}
+#admin-login-scope .text-lg {
+  font-size: 18px !important;
+  line-height: 28px !important;
+}
+#admin-login-scope .text-xl {
+  font-size: 20px !important;
+  line-height: 28px !important;
+}
+#admin-login-scope .text-2xl {
+  font-size: 24px !important;
+  line-height: 32px !important;
+}
+#admin-login-scope .text-3xl {
+  font-size: 30px !important;
+  line-height: 36px !important;
+}
+#admin-login-scope .text-4xl {
+  font-size: 36px !important;
+  line-height: 40px !important;
+}
+
+/* arbitrary text-[Npx] 도 명시 px 로 받아서 그대로 적용 */
+#admin-login-scope [class*='text-[10px]'] {
+  font-size: 10px !important;
+  line-height: 14px !important;
+}
+#admin-login-scope [class*='text-[11px]'] {
+  font-size: 11px !important;
+  line-height: 16px !important;
+}
+#admin-login-scope [class*='text-[15px]'] {
+  font-size: 15px !important;
+  line-height: 20px !important;
+}
+
+/*
+ * 폰트 매칭 시 *항상 동일한 글리프* 보장:
+ *   - Gugi (브랜드, font-['Gugi'] 명시 클래스만) → 1순위
+ *   - Segoe UI (Edge·Chrome 둘 다 보유, 동일 metric) → 2순위
+ *   - 이 외에는 시스템 기본을 따라가지 못하도록 명시
+ */
+#admin-login-scope:not(.font-\[\'Gugi\'\]) {
+  font-family:
+    'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', ui-sans-serif, system-ui,
+    sans-serif !important;
+}
+
+/* 입력/표/버튼 텍스트도 동일 선명도 정책 적용 (Chrome=Edge 일관성) */
+.admin-page input,
+.admin-page textarea,
+.admin-page select,
+.admin-page button,
+.admin-page th,
+.admin-page td,
+.admin-view input,
+.admin-view textarea,
+.admin-view select,
+.admin-view button,
+.admin-view th,
+.admin-view td,
+#admin-login-scope input,
+#admin-login-scope textarea,
+#admin-login-scope select,
+#admin-login-scope button,
+#admin-scope input,
+#admin-scope textarea,
+#admin-scope select,
+#admin-scope button {
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: subpixel-antialiased;
+  -moz-osx-font-smoothing: auto;
+  font-synthesis: none;
+  font-feature-settings: 'kern' 1;
+  font-kerning: normal;
+}

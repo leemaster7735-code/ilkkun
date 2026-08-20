@@ -1,0 +1,178 @@
+/* Scoped clone of mobile.theme.css — 회원가입 (#member-signup-preview) · 부동산 부동산/점포임대 (:is(#store-transfer-signup-preview, .re-store-listing-preview)) */
+
+#member-signup-preview,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) {
+  background:
+    linear-gradient(195deg, transparent 36%, rgba(255, 255, 255, 0.06) 49.6%, rgba(140, 148, 160, 0.18) 50%, rgba(255, 255, 255, 0.04) 50.4%, transparent 60%),
+    radial-gradient(ellipse 95% 70% at 50% 40%, rgba(248, 250, 252, 0.55) 0%, rgba(200, 206, 216, 0.75) 45%, rgba(90, 96, 108, 0.92) 100%),
+    radial-gradient(ellipse 130% 100% at 50% 50%, transparent 38%, rgba(45, 48, 56, 0.75) 100%),
+    linear-gradient(168deg, #b8bdc8 0%, #dce0e8 38%, #8e95a3 72%, #4a4f5a 100%);
+  color: rgba(255, 255, 255, 0.94);
+  letter-spacing: 0.012em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#member-signup-preview .bg-white,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-white,
+#member-signup-preview .bg-slate-900,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-slate-900,
+#member-signup-preview .bg-slate-900\/50,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-slate-900\/50,
+#member-signup-preview .bg-slate-800\/40,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-slate-800\/40 {
+  background: linear-gradient(165deg, rgba(42, 44, 54, 0.9) 0%, rgba(18, 20, 28, 0.93) 100%) !important;
+  border-color: rgba(175, 182, 195, 0.28) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 0 0 1px rgba(255, 255, 255, 0.05),
+    0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+#member-signup-preview input,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) input,
+#member-signup-preview select,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) select,
+#member-signup-preview textarea,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) textarea {
+  background-color: rgba(12, 14, 20, 0.55) !important;
+  border-color: rgba(160, 170, 186, 0.35) !important;
+  color: rgba(255, 255, 255, 0.94) !important;
+}
+#member-signup-preview input::placeholder,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) input::placeholder,
+#member-signup-preview textarea::placeholder,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) textarea::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+#member-signup-preview input:focus,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) input:focus,
+#member-signup-preview select:focus,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) select:focus,
+#member-signup-preview textarea:focus,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) textarea:focus {
+  outline: none;
+  border-color: rgba(230, 235, 245, 0.55) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+}
+
+#member-signup-preview .text-white\/10,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-white\/10 {
+  color: rgba(255, 255, 255, 0.24) !important;
+}
+#member-signup-preview .text-white\/20,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-white\/20 {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+#member-signup-preview .text-white\/30,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-white\/30 {
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+#member-signup-preview .text-white\/40,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-white\/40 {
+  color: rgba(255, 255, 255, 0.68) !important;
+}
+#member-signup-preview .text-white\/50,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-white\/50 {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+#member-signup-preview .text-white\/60,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-white\/60 {
+  color: rgba(255, 255, 255, 0.86) !important;
+}
+
+#member-signup-preview .text-slate-300,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-slate-300 {
+  color: rgba(226, 232, 240, 0.92) !important;
+}
+#member-signup-preview .text-slate-400,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-slate-400 {
+  color: rgba(203, 213, 225, 0.86) !important;
+}
+#member-signup-preview .text-slate-500,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .text-slate-500 {
+  color: rgba(148, 163, 184, 0.86) !important;
+}
+
+#member-signup-preview .drop-shadow,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .drop-shadow,
+#member-signup-preview .drop-shadow-md,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .drop-shadow-md,
+#member-signup-preview .drop-shadow-lg,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .drop-shadow-lg {
+  filter: none !important;
+}
+
+#member-signup-preview input,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) input,
+#member-signup-preview select,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) select,
+#member-signup-preview textarea,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) textarea {
+  background-color: rgba(0, 0, 0, 0.42) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+}
+#member-signup-preview input::placeholder,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) input::placeholder,
+#member-signup-preview textarea::placeholder,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) textarea::placeholder {
+  color: rgba(255, 255, 255, 0.48) !important;
+}
+
+#member-signup-preview .bg-black\/20,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-black\/20 {
+  background-color: rgba(0, 0, 0, 0.28) !important;
+}
+#member-signup-preview .bg-black\/30,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-black\/30 {
+  background-color: rgba(0, 0, 0, 0.4) !important;
+}
+#member-signup-preview .bg-black\/40,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-black\/40 {
+  background-color: rgba(0, 0, 0, 0.52) !important;
+}
+#member-signup-preview .bg-black\/50,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-black\/50 {
+  background-color: rgba(0, 0, 0, 0.62) !important;
+}
+
+#member-signup-preview .border-white\/5,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .border-white\/5 {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+#member-signup-preview .border-white\/10,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+#member-signup-preview .backdrop-blur-sm,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .backdrop-blur-sm {
+  backdrop-filter: blur(4px) !important;
+}
+#member-signup-preview .backdrop-blur-md,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .backdrop-blur-md {
+  backdrop-filter: blur(6px) !important;
+}
+#member-signup-preview .backdrop-blur-xl,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .backdrop-blur-xl {
+  backdrop-filter: blur(8px) !important;
+}
+
+#member-signup-preview .bg-slate-900\/50,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-slate-900\/50,
+#member-signup-preview .bg-slate-900\/40,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-slate-900\/40,
+#member-signup-preview .bg-slate-800\/40,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) .bg-slate-800\/40 {
+  background: linear-gradient(165deg, rgba(42, 44, 54, 0.92) 0%, rgba(18, 20, 28, 0.94) 100%) !important;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 12px 36px rgba(0, 0, 0, 0.32) !important;
+}
+
+#member-signup-preview button,
+:is(#store-transfer-signup-preview, .re-store-listing-preview) button {
+  text-shadow: none !important;
+}
+

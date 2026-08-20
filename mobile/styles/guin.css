@@ -1,0 +1,7 @@
+/* DO NOT EDIT — Capacitor update 가 재생성. accent 는 [data-recruit-menu] (guin/gujik/daily/alba.css) */
+
+[data-recruit-menu='구인'] {
+  --recruit-accent: #3b82f6;
+  --recruit-menu-glow: rgba(59, 130, 246, 0.35);
+  --recruit-menu-glow-strong: rgba(59, 130, 246, 0.55);
+}

@@ -1,0 +1,765 @@
+/* 커뮤니티 전용 — #community-scope 내부만 (다른 메뉴·맛대맛과 CSS 공유 없음) */
+
+#community-scope {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  flex: 1 1 0%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #020617 0%, #0b1220 50%, #020617 100%);
+  color: rgba(248, 250, 252, 0.95);
+}
+
+#community-scope.mil-community-page {
+  min-height: 0;
+}
+
+#community-scope ::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+#community-scope * {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+.community-card {
+  background-color: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.community-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.community-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.community-title {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f766e;
+  line-height: 1.35;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.community-title-wrap {
+  flex: 1;
+  min-width: 0;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid #a7f3d0;
+  border-left-width: 3px;
+  border-left-color: #10b981;
+  background: linear-gradient(90deg, #ecfdf5 0%, #ffffff 100%);
+  box-shadow: 0 1px 2px rgba(15, 118, 110, 0.08);
+}
+
+.community-preview {
+  margin: 8px 0 0;
+  padding: 0 2px 0 4px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: #64748b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.community-rocket-box {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #fdf4ff, #fae8ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f5d0fe;
+  overflow: hidden;
+}
+
+.community-rocket-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.community-rocket-icon {
+  color: #c026d3;
+  width: 24px;
+  height: 24px;
+}
+
+.community-content {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.community-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px dashed #e2e8f0;
+}
+
+.community-like {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f43f5e;
+}
+
+.community-comment {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #0ea5e9;
+}
+
+.community-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #94a3b8;
+  margin-left: auto;
+}
+
+/* 커뮤니티 메인 목록 — 다크 카드 (CommunityView) */
+#community-scope .community-list-stack {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding-left: 0;
+  padding-right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#community-scope .community-list-card {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border-left: 1px solid rgba(100, 116, 139, 0.55);
+  border-right: 1px solid rgba(100, 116, 139, 0.55);
+}
+
+#community-scope .community-list-card-head {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#community-scope .community-list-title-block {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#community-scope .community-list-title {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 0;
+  padding: 11px 14px;
+  border-radius: 12px 12px 0 0;
+  border: none;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.38);
+  background: linear-gradient(
+    180deg,
+    #f8fafc 0%,
+    #eef2f7 48%,
+    #e2e8f0 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 rgba(148, 163, 184, 0.12);
+}
+
+#community-scope .community-list-title-text {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#community-scope .community-list-preview-row {
+  display: flex;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 8px 12px 0;
+  min-width: 0;
+}
+
+#community-scope .community-list-preview-thumb {
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+  border: 1px solid rgba(71, 85, 105, 0.85);
+  background: rgba(2, 6, 23, 0.8);
+}
+
+#community-scope .community-list-preview {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: rgba(148, 163, 184, 0.96);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#community-scope .community-list-card-meta {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#community-scope .community-detail-title {
+  margin-top: 12px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+  word-break: break-word;
+  white-space: normal;
+}
+
+/* 커뮤니티 제목바 — 배너광고와 동일 풀폭 */
+#community-scope .community-title-bar-rounded {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+#community-scope .community-title-bar-rounded > div {
+  border-radius: 12px;
+}
+
+#community-scope .community-title-bar-rounded [class*='rounded-sm'] {
+  border-radius: 10px;
+}
+
+#community-scope .community-list-strip {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#community-scope .community-search-shell {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* 공지 — 매너광고와 동일 풀폭 */
+#community-scope .community-notice-shell {
+  box-sizing: border-box;
+  overflow: hidden;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(69, 26, 3, 0.92) 0%,
+    rgba(15, 23, 42, 0.95) 55%,
+    rgba(30, 27, 75, 0.9) 100%
+  );
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(251, 191, 36, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#community-scope .community-notice-shell button {
+  border-radius: 0;
+}
+
+#community-scope .community-notice-shell button:first-child {
+  border-top-left-radius: 11px;
+  border-top-right-radius: 11px;
+}
+
+#community-scope .community-notice-shell button:last-child {
+  border-bottom-left-radius: 11px;
+  border-bottom-right-radius: 11px;
+}
+
+#community-scope .community-notice-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.95) 0%, rgba(245, 158, 11, 0.88) 100%);
+  padding: 0.2rem 0.55rem;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #451a03;
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+}
+
+/* 상세 페이지 */
+#community-scope .community-detail-page {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+}
+
+#community-scope .community-detail-card {
+  border-radius: 16px;
+  border: 1px solid rgba(100, 116, 139, 0.45);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96) 0%, rgba(2, 6, 23, 0.98) 100%);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+#community-scope .community-detail-card-head {
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+}
+
+#community-scope .community-detail-heading {
+  margin: 0.75rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.025em;
+  color: #f8fafc;
+  word-break: break-word;
+  white-space: normal;
+}
+
+#community-scope .community-detail-author-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.55);
+  padding: 0.75rem 1rem;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+#community-scope .community-detail-icon-btn {
+  display: flex;
+  height: 2.25rem;
+  width: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  color: rgb(148 163 184);
+  transition: all 0.15s ease;
+}
+
+#community-scope .community-detail-icon-btn:hover,
+#community-scope .community-detail-icon-btn:active {
+  background: rgba(99, 102, 241, 0.14);
+  color: rgb(196 181 253);
+}
+
+#community-scope .community-detail-icon-btn--danger:active {
+  background: rgba(244, 63, 94, 0.14);
+  color: rgb(251 113 133);
+}
+
+#community-scope .community-detail-figure {
+  margin: 0;
+  padding: 0 1rem 1rem;
+}
+
+#community-scope .community-detail-figure--in-body {
+  padding: 0 0 0.85rem;
+  margin: 0 0 0.35rem;
+}
+
+#community-scope .community-detail-image {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+  border-radius: 12px;
+  border: 1px solid rgba(71, 85, 105, 0.85);
+  object-fit: contain;
+  background: rgba(2, 6, 23, 0.75);
+}
+
+#community-scope .community-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-top: 1px solid rgba(51, 65, 85, 0.55);
+  padding: 0.75rem 1rem 1rem;
+}
+
+#community-scope .community-detail-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(71, 85, 105, 0.75);
+  background: rgba(15, 23, 42, 0.75);
+  padding: 0.5rem 0.875rem;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(203 213 225);
+  transition: all 0.15s ease;
+}
+
+#community-scope .community-detail-action-btn--liked {
+  border-color: rgba(244, 63, 94, 0.45);
+  background: rgba(244, 63, 94, 0.12);
+  color: rgb(251 113 133);
+}
+
+#community-scope .community-detail-action-btn--comment {
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(14, 165, 233, 0.1);
+  color: rgb(125 211 252);
+}
+
+#community-scope .community-detail-action-btn--muted {
+  cursor: default;
+}
+
+#community-scope .community-detail-comments-empty {
+  border-radius: 14px;
+  border: 1px dashed rgba(71, 85, 105, 0.75);
+  background: rgba(15, 23, 42, 0.55);
+  padding: 2.75rem 1rem;
+  text-align: center;
+  font-size: 13px;
+  color: rgb(148 163 184);
+}
+
+/* 글쓰기 */
+#community-scope .community-write-label {
+  margin: 0 0 0.5rem 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(148 163 184);
+}
+
+#community-scope .community-write-title-field {
+  box-sizing: border-box;
+  width: 100%;
+  height: 3rem;
+  border-radius: 14px;
+  border: 1px solid rgb(51 65 85);
+  background: rgba(15, 23, 42, 0.92);
+  padding: 0 1rem;
+  font-size: 15px;
+  font-weight: 600;
+  color: rgb(248 250 252);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#community-scope .community-write-title-field::placeholder {
+  color: rgb(100 116 139);
+}
+
+#community-scope .community-write-title-field:focus {
+  border-color: rgb(139 92 246);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.22);
+}
+
+#community-scope .community-write-compose-attach {
+  flex: 0 0 auto;
+  border: 0;
+  padding: 0.75rem 0.75rem 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#community-scope .community-write-attach-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 0;
+  background: rgba(2, 6, 23, 0.45);
+}
+
+#community-scope .community-write-attach-preview {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 10rem;
+  border-radius: 10px;
+  border: 0;
+  object-fit: contain;
+  background: rgba(2, 6, 23, 0.45);
+}
+
+#community-scope .community-write-attach-remove {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  display: flex;
+  height: 1.75rem;
+  width: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgb(71 85 105);
+  background: rgba(2, 6, 23, 0.94);
+  color: white;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+#community-scope .community-write-compose-attach--loading {
+  min-height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+
+#community-scope .community-detail-body {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* 글쓰기 — 키보드 올릴 때 페이지 전체 상·하 스크롤 */
+#community-scope .community-write-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+
+#community-scope .community-write-section {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+#community-scope .community-write-shell {
+  position: relative;
+  display: flex;
+  flex: 1 1 0%;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#community-scope .community-write-page {
+  flex: 1 1 0%;
+  min-height: 0;
+  max-height: 100%;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: calc(3.25rem + env(safe-area-inset-bottom, 0px));
+}
+
+#community-scope .community-write-scroll-spacer {
+  height: 0.75rem;
+  flex-shrink: 0;
+}
+
+#community-scope .community-write-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(71, 85, 105, 0.65);
+  background: rgba(2, 6, 23, 0.98);
+  backdrop-filter: blur(10px);
+  padding-bottom: max(0px, env(safe-area-inset-bottom));
+}
+
+#community-scope .community-write-footer-emoji {
+  max-height: min(38vh, 220px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.65);
+  padding: 0.35rem 0.5rem 0.5rem;
+}
+
+#community-scope .community-write-footer-row {
+  display: flex;
+  height: 52px;
+  align-items: center;
+  gap: 0.5rem;
+  box-sizing: border-box;
+  padding: 0 0.5rem;
+}
+
+#community-scope .community-write-compose {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid rgb(51 65 85);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(2, 6, 23, 0.95) 100%);
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#community-scope .community-write-compose:focus-within {
+  border-color: rgb(139 92 246);
+  box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+}
+
+#community-scope .community-write-compose-field {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 6.5rem;
+  max-height: 12rem;
+  resize: none;
+  border: 0;
+  background: transparent;
+  padding: 1rem;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.75;
+  color: rgb(226 232 240);
+  outline: none;
+  overflow-y: auto;
+}
+
+#community-scope .community-write-compose--has-attach .community-write-compose-field {
+  min-height: 4.5rem;
+  max-height: 9rem;
+  padding-top: 0.5rem;
+}
+
+#community-scope .community-write-compose-field::placeholder {
+  color: rgb(100 116 139);
+}
+
+#community-scope .community-write-toolbar-btn {
+  display: flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(51 65 85);
+  background: rgb(15 23 42);
+  color: rgb(203 213 225);
+  transition: all 0.15s ease;
+}
+
+#community-scope .community-write-toolbar-btn:active {
+  transform: scale(0.98);
+}
+
+#community-scope .community-write-toolbar-btn--active {
+  border-color: rgba(167, 139, 250, 0.55);
+  background: rgba(139, 92, 246, 0.16);
+  color: rgb(196 181 253);
+}
+
+#community-scope .community-write-submit-btn {
+  display: flex;
+  height: 2.75rem;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: all 0.15s ease;
+}
+
+#community-scope .community-write-submit-btn:active {
+  transform: scale(0.98);
+}
+
+#community-scope .community-write-keyboard-spacer {
+  width: 100%;
+  flex-shrink: 0;
+}
+
+/* legacy notice shell duplicate removed — styles merged above */

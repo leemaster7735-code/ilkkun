@@ -1,0 +1,5 @@
+[data-recruit-menu='구직'] {
+  --recruit-accent: #22d3ee;
+  --recruit-menu-glow: rgba(34, 211, 238, 0.35);
+  --recruit-menu-glow-strong: rgba(34, 211, 238, 0.55);
+}

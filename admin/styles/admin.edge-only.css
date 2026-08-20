@@ -1,0 +1,5 @@
+/*
+ * Microsoft Edge 전용 오버라이드 (html.is-edge).
+ * 로그인 화면 레이아웃·타이포는 이전 Tailwind 디자인으로 복구 — 여기서 건드리지 않음.
+ * 로그인 후 −2px: admin.post-login-typography.css
+ */

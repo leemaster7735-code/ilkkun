@@ -1,0 +1,57 @@
+/**
+ * 앱 유휴(data-app-idle) — 실시간 수요 없을 때 장식용 무한 애니메이션 정지.
+ * APK(data-low-power)·탭 숨김에서는 로켓 링도 정지.
+ */
+html[data-low-power] .ilkkun-rocket-logo__ring-spin,
+html[data-doc-hidden] .ilkkun-rocket-logo__ring-spin {
+  animation: none !important;
+  animation-play-state: paused !important;
+  will-change: auto !important;
+  transform: rotate(-135deg) !important;
+}
+
+html[data-app-idle] .animate-spin,
+html[data-app-idle] .animate-pulse,
+html[data-doc-hidden] .animate-spin,
+html[data-doc-hidden] .animate-pulse {
+  animation: none !important;
+  animation-play-state: paused !important;
+}
+
+/** 목록 카드·화살표·매칭 테두리 무한 애니 — 유휴·백그라운드에서 GPU 정지 */
+html[data-app-idle] .match-border-blink,
+html[data-app-idle] .listing-status-pill-waiting,
+html[data-app-idle] .listing-status-pill-matching,
+html[data-app-idle] .listing-status-text-waiting,
+html[data-app-idle] .listing-status-text-matching,
+html[data-app-idle] .recruit-match-gold-border,
+html[data-app-idle] .recruit-detail-match-chevron-l,
+html[data-app-idle] .recruit-detail-match-chevron-r,
+html[data-app-idle] .recruit-match-btn-sparkle,
+html[data-app-idle] .recruit-progress-accent-blink,
+html[data-app-idle] .recruit-progress-shimmer-bar,
+html[data-app-idle] .recruit-detail-match-border-soft,
+html[data-app-idle] .recruit-status-confirm-blink,
+html[data-app-idle] .recruit-progress-station-glow,
+html[data-app-idle] .recruit-progress-now-dot,
+html[data-app-idle] .errand-mine-border-shimmer,
+html[data-doc-hidden] .match-border-blink,
+html[data-doc-hidden] .listing-status-pill-waiting,
+html[data-doc-hidden] .listing-status-pill-matching,
+html[data-doc-hidden] .listing-status-text-waiting,
+html[data-doc-hidden] .listing-status-text-matching,
+html[data-doc-hidden] .recruit-match-gold-border,
+html[data-doc-hidden] .recruit-detail-match-chevron-l,
+html[data-doc-hidden] .recruit-detail-match-chevron-r,
+html[data-doc-hidden] .recruit-match-btn-sparkle,
+html[data-doc-hidden] .recruit-progress-accent-blink,
+html[data-doc-hidden] .recruit-progress-shimmer-bar,
+html[data-doc-hidden] .recruit-detail-match-border-soft,
+html[data-doc-hidden] .recruit-status-confirm-blink,
+html[data-doc-hidden] .recruit-progress-station-glow,
+html[data-doc-hidden] .recruit-progress-now-dot,
+html[data-doc-hidden] .errand-mine-border-shimmer {
+  animation: none !important;
+  animation-play-state: paused !important;
+  will-change: auto !important;
+}

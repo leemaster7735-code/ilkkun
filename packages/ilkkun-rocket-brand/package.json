@@ -1,0 +1,24 @@
+{
+  "name": "@ilkkun/rocket-brand",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "PC 관리자·모바일 공통 — 로켓 4색 유동 회전 링 브랜드 마크",
+  "exports": {
+    ".": "./src/index.ts",
+    "./ilkkunRocketRing.css": "./src/ilkkunRocketRing.css",
+    "./styles.css": "./src/ilkkunRocketRing.css"
+  },
+  "types": "./src/index.ts",
+  "sideEffects": [
+    "./src/ilkkunRocketRing.css"
+  ],
+  "peerDependencies": {
+    "lucide-react": ">=0.400.0",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.3"
+  }
+}

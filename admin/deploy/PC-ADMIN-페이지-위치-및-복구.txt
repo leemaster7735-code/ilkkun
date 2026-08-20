@@ -1,0 +1,64 @@
+================================================================================
+PC 통합 관리자 — 어디 있나요? / https://admin.ilkkun.store/ 복구
+================================================================================
+
+■ 소스 코드(개발·빌드하는 곳)
+  PC 경로:  C:\ilkkun\admin
+  엔트리:   index.html  → 빌드 후 dist\index.html
+  탭 제목:   «ilkkun - admin»  (모바일 «ilkkun - mobile» 과 다름)
+  마커:     HTML 주석에 ILKKUN_ADMIN_REACT_DIST
+
+■ 운영에서 브라우저가 여는 주소
+  https://admin.ilkkun.store/
+
+■ 서버에 올라가는 정적 파일(React 빌드 산출물)
+  디렉터리:  /var/www/ilkkun-admin/
+  필수 파일: /var/www/ilkkun-admin/index.html  (+ assets/, styles/ 등 dist 전체)
+
+  ※ 모바일 웹 루트 /var/www/ilkkun-mobile/ 안의 admin.html 은
+     «PC 보조 도구» 정적 페이지이며, 통합 관리자와 다른 파일입니다.
+
+■ Nginx(서브도메인 전용)
+  레포 파일:  C:\ilkkun\admin\deploy\nginx-ilkkun-admin-subdomain-full-replace.conf
+  서버 경로:  /etc/nginx/sites-available/ilkkun-admin
+  링크:       /etc/nginx/sites-enabled/ilkkun-admin  → sites-available/ilkkun-admin
+  내용 요지:  server_name admin.ilkkun.store;
+              root /var/www/ilkkun-admin;
+              /mobile/ 요청 → 301 https://ilkkun.store/mobile/... (관리자 호스트에 모바일 복제 금지)
+              location / → SPA (index.html)
+              location /api/ → 127.0.0.1:8888 (Node)
+
+================================================================================
+복구 순서 (요약)
+================================================================================
+
+[1] PC PowerShell — 빌드 후 dist 업로드
+
+  cd C:\ilkkun\admin
+  npm run build
+  scp -r dist\* root@175.126.82.222:/var/www/ilkkun-admin/
+
+  (또는)  .\scripts\upload-admin-dist-to-server.ps1
+
+[2] PC PowerShell — admin 전용 Nginx 올리기
+
+  scp C:\ilkkun\admin\deploy\nginx-ilkkun-admin-subdomain-full-replace.conf root@175.126.82.222:/tmp/ilkkun-admin.conf
+
+[3] 서버 SSH
+
+  sudo cp /tmp/ilkkun-admin.conf /etc/nginx/sites-available/ilkkun-admin
+  sudo ln -sf /etc/nginx/sites-available/ilkkun-admin /etc/nginx/sites-enabled/ilkkun-admin
+  sudo nginx -t && sudo systemctl reload nginx
+
+[4] 서버에서 확인
+
+  head -n 22 /var/www/ilkkun-admin/index.html | grep -E "title|ILKKUN_ADMIN"
+  sudo nginx -T 2>/dev/null | grep -A3 "server_name admin.ilkkun.store"
+
+[5] 브라우저 시크릿 창으로  https://admin.ilkkun.store/  접속
+
+================================================================================
+인증서 오류 시
+================================================================================
+  /etc/letsencrypt/live/admin.ilkkun.store/ 가 없으면 certbot 으로 발급 후
+  ilkkun-admin.conf 의 ssl_certificate 경로를 맞춘 뒤 다시 nginx -t

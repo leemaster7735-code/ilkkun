@@ -1,0 +1,17 @@
+# PR `paths` 필터 밖만 바뀌었거나, 릴리스 전에 계약+심부름 테스트를 한 번 더 돌릴 때 사용합니다.
+# (로컬 `npm run verify:all` 과 동일 — `reusable-verify-all.yml` 호출)
+name: verify-all (dispatch)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    uses: ./.github/workflows/reusable-verify-all.yml

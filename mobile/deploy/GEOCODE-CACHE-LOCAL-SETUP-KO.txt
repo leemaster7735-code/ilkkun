@@ -1,0 +1,21 @@
+================================================================================
+Geocoding 캐시 — PC 로컬 설정
+================================================================================
+
+  ★ 가장 쉬운 방법 (메모장):
+
+    cd C:\ilkkun\mobile
+    npm run apply:dot-env
+
+    메모장 맨 위 2줄만 수정:
+      여기에DB비밀번호        → 서버 grep 으로 확인한 DB 비밀번호
+      여기에NCP_Client_Secret → NCP 콘솔 Client Secret
+
+    자세한 설명: notepad deploy\DOT-ENV-붙여넣기-방법.txt
+
+  그 다음:
+    npm run migrate:geocode-cache
+    npm run server
+    npm run test:geocode-cache
+
+================================================================================

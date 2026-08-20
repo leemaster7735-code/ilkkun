@@ -1,0 +1,46 @@
+---
+description: 모바일 메뉴 100% 격리 — CSS·API·services·components 독립 (플랫폼 인프라만 공용)
+globs: mobile/**/*.{ts,tsx,mjs,css}
+alwaysApply: true
+---
+
+# 모바일 메뉴 100% 격리
+
+구인·구직·일당·아르바이트·**심부름**·상품판매·부동산·커뮤니티·맛대맛은 **서로 import·공유 필드·공유 UI·공유 목록 핸들러를 쓰지 않는다.**
+
+## 허용 (플랫폼 인프라만)
+
+- `services/api/httpClient`, `authToken`, `getApiBaseUrl`
+- `@ilkkun/api` 계약·`@ilkkun/errand-rules` 등 **메뉴 중립** 표준 문자열
+- `services/menuIsolation/createMenu*.ts` 팩토리로 **메뉴별 키·스토리지 분리**된 어댑터
+- 경계 파일: `*RepoAccess`, `*ChatStore`, `*ChatService`, `*Platform`, `*MatchHttp`
+- Node **메뉴 전용 라우터** (`/api/errand`, `/api/guin` …) + **해당 메뉴 server/lib/<menu>/** 핸들러
+
+## 금지
+
+- 메뉴 A `components`/`services` → 메뉴 B `components`/`services` **cross-import**
+- `services/repositories` barrel, `jobsRepo`, `services/jobs/*`, `recruit/shared`, `SubPageView*`, `GuinStyle*TitleBar`(구인 외)
+- 다른 메뉴의 **handlePublicJobsListRoute**·공유 CSS·공유 카드 컴포넌트 재사용
+- 메뉴별로 피할 수 있는 **공동 JSON 필드 스키마** (불가피한 `id`·`createdAt`·Bearer 세션 제외)
+
+## 서버 API
+
+- 각 메뉴: **전용 Express router** + **`server/lib/<menu>/`** 목록·필터·CRUD
+- 심부름 목록: `handleErrandPublicListGet` (`server/lib/errand/`) — `jobsRoutes` 공용 목록 핸들러 사용 금지
+- 구인·구직·일당·아르바이트 목록: 각 `handle*PublicListGet` (`server/lib/<menu>/`) — `handlePublicJobsListRoute` · 4메뉴 live SSOT 스캔 금지
+- DB 격리 테이블: `mobile_jobs_<menuKey>` — 타 메뉴 테이블·UNION 스캔을 목록 GET에 끌어오지 않음
+
+## 메뉴 전용 고속도로 (SSOT)
+
+A 메뉴 버그를 A 메뉴 폴더(`components/<menu>` · `services/<menu>` · `server/lib/<menu>` · DB 테이블)에서만 고친다. B/C 메뉴를 같이 뜯지 않는다.
+
+상세 구조·삭제된 레거시 목록은 `docs/menu-isolation-architecture.md` 한 곳만 본다. 이 규칙 파일과 AGENTS.md 에 같은 내용을 다시 적지 않는다.
+
+## 검증
+
+```bash
+npm run verify:contracts   # verify:four-recruit-menu-isolation 포함
+cd mobile && npm run verify:menu-isolation
+```
+
+새 코드·리팩터 후 **반드시** 위 검증 통과.

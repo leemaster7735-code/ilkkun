@@ -1,0 +1,105 @@
+/*
+ * 로그인 후 관리자 UI (#admin-scope, body 포털 모달) — 현재 출력 대비 글자 −2px.
+ * 로그인(#admin-login-scope) 은 제외. admin.login-typography / Edge 로그인 규칙과 분리.
+ */
+
+#admin-scope,
+.admin-scope-body-portal {
+  font-size: 14px !important;
+  line-height: 22px;
+}
+
+/* typography-clarity: .text-sm/.text-xs → 1rem(16px) 보정분을 14px 로 */
+#admin-scope .text-sm,
+#admin-scope .text-xs,
+.admin-scope-body-portal .text-sm,
+.admin-scope-body-portal .text-xs {
+  font-size: 14px !important;
+  line-height: 22px !important;
+}
+
+#admin-scope [class*='text-[10px]'],
+#admin-scope [class*='text-[11px]'],
+.admin-scope-body-portal [class*='text-[10px]'],
+.admin-scope-body-portal [class*='text-[11px]'] {
+  font-size: 14px !important;
+  line-height: 22px !important;
+}
+
+/* Tailwind 임의 px (−2px) */
+/* text-[10px]/[11px] 는 typography-clarity 로 16px 출력 → 위에서 14px 처리 */
+#admin-scope [class*='text-[9px]'],
+.admin-scope-body-portal [class*='text-[9px]'] {
+  font-size: 7px !important;
+}
+#admin-scope [class*='text-[12px]'],
+.admin-scope-body-portal [class*='text-[12px]'] {
+  font-size: 10px !important;
+}
+#admin-scope [class*='text-[14px]'],
+.admin-scope-body-portal [class*='text-[14px]'] {
+  font-size: 12px !important;
+}
+#admin-scope [class*='text-[15px]'],
+.admin-scope-body-portal [class*='text-[15px]'] {
+  font-size: 13px !important;
+}
+#admin-scope [class*='text-[17px]'],
+.admin-scope-body-portal [class*='text-[17px]'] {
+  font-size: 15px !important;
+}
+#admin-scope [class*='text-[18px]'],
+.admin-scope-body-portal [class*='text-[18px]'] {
+  font-size: 16px !important;
+}
+
+/* rem 유틸 (16px 기준값 −2px) */
+#admin-scope .text-xs,
+.admin-scope-body-portal .text-xs {
+  font-size: 10px !important;
+}
+#admin-scope .text-sm,
+.admin-scope-body-portal .text-sm {
+  font-size: 12px !important;
+}
+#admin-scope .text-base,
+.admin-scope-body-portal .text-base {
+  font-size: 14px !important;
+}
+#admin-scope .text-lg,
+.admin-scope-body-portal .text-lg {
+  font-size: 16px !important;
+}
+#admin-scope .text-xl,
+.admin-scope-body-portal .text-xl {
+  font-size: 18px !important;
+}
+#admin-scope .text-2xl,
+.admin-scope-body-portal .text-2xl {
+  font-size: 22px !important;
+}
+#admin-scope .text-3xl,
+.admin-scope-body-portal .text-3xl {
+  font-size: 28px !important;
+}
+
+/* theme.css rem 타이틀 등 (1rem=16px 가정 → 14px) */
+#admin-scope .tac-hud-panel__title {
+  font-size: 0.9375rem !important;
+}
+#admin-scope .topbar-ilkun-stat__num {
+  font-size: 1.21875rem !important;
+}
+@media (min-width: 640px) {
+  #admin-scope .topbar-ilkun-stat__num {
+    font-size: 1.40625rem !important;
+  }
+}
+#admin-scope .topbar-ilkun-stat__label {
+  font-size: 0.625rem !important;
+}
+@media (min-width: 640px) {
+  #admin-scope .topbar-ilkun-stat__label {
+    font-size: 0.6875rem !important;
+  }
+}

@@ -1,0 +1,33 @@
+/* 관리자 상단바: 진행중 매칭 테두리 강조 */
+@keyframes admin-shimmer-cyan {
+  0%,
+  100% {
+    border-color: rgba(34, 211, 238, 0.55);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.28);
+  }
+  50% {
+    border-color: rgba(165, 243, 252, 0.95);
+    box-shadow: 0 0 26px rgba(34, 211, 238, 0.55);
+  }
+}
+
+/* 금일 등록 있는 항목(부동산·심부름·커뮤니티) */
+@keyframes admin-shimmer-mint {
+  0%,
+  100% {
+    border-color: rgba(52, 211, 153, 0.45);
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.22);
+  }
+  50% {
+    border-color: rgba(167, 243, 208, 0.9);
+    box-shadow: 0 0 24px rgba(52, 211, 153, 0.45);
+  }
+}
+
+.admin-shimmer-match {
+  animation: admin-shimmer-cyan 2s ease-in-out infinite;
+}
+
+.admin-shimmer-day {
+  animation: admin-shimmer-mint 2.2s ease-in-out infinite;
+}

@@ -1,0 +1,26 @@
+/* 매칭 지도: 등록자→매칭신청자 흐르는 화살표 (polyline) */
+@keyframes dashFlow {
+  0% { stroke-dashoffset: 24; }
+  100% { stroke-dashoffset: 0; }
+}
+.match-route-flow-line {
+  animation: dashFlow 2s linear infinite;
+}
+
+/* 지도 경로 위 chevron 화살표 - 물 흐르는 듯한 글로우 (지도 박스 안 Leaflet 마커에도 적용) */
+.leaflet-marker-icon .match-route-arrow-marker,
+.match-route-arrow-marker-wrap .match-route-arrow-marker,
+.match-route-arrow-marker {
+  opacity: 0.9;
+}
+
+/* 네이버 지도 — 페이지 스크롤과 wheel 충돌 완화( SDK Violation 은 별도 필터 ) */
+.ilkkun-naver-map-root,
+.ilkkun-map-slot-ui {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+@keyframes routeArrowFlow {
+  0%, 100% { opacity: 0.6 !important; filter: brightness(0.9); }
+  50% { opacity: 1 !important; filter: brightness(1.2); }
+}

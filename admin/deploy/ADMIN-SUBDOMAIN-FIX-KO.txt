@@ -1,0 +1,64 @@
+================================================================================
+admin.ilkkun.store 가 «ilkkun - mobile» 로 열릴 때 (PC 관리자 대신 모바일)
+================================================================================
+
+원인 요약
+  - 브라우저 탭 제목이 «ilkkun - mobile» 이면 모바일 프로젝트 index.html 과 동일함.
+  - 통합 PC 관리자(ilkkun/admin) 빌드 제목은 «ilkkun - admin» (index.html).
+
+증상: curl -sSI https://admin.ilkkun.store/ → Location: https://admin.ilkkun.store/mobile/
+  → admin 전용 server 블록이 로드되지 않아, 메인 ilkkun.store 블록의 «루트 → /mobile/» 가 적용된 것.
+  nginx -T | grep admin.ilkkun.store 가 비어 있으면 동일.
+
+서버에서 먼저 확인 (SSH)
+
+  0) admin 설정이 테스트에 포함되는지 (실패 시 이 파일 전체가 무시됨)
+       sudo nginx -t
+     SSL 경로 오류면: certbot 으로 admin.ilkkun.store 인증서 발급 후 ilkkun-admin.conf 의 ssl_certificate 경로 맞춤.
+
+  0b) sites-enabled 링크
+       ls -la /etc/nginx/sites-enabled/ | grep -i admin
+       없으면:
+       sudo ln -sf /etc/nginx/sites-available/ilkkun-admin /etc/nginx/sites-enabled/ilkkun-admin
+       sudo nginx -t && sudo systemctl reload nginx
+
+  1) 관리자 전용 Nginx 블록이 있는지
+       sudo nginx -T 2>/dev/null | grep -E "server_name|ilkkun-admin"
+     기대: server_name admin.ilkkun.store; 과 root /var/www/ilkkun-admin;
+
+  2) 실제로 어떤 index 를 주는지
+       head -n 25 /var/www/ilkkun-admin/index.html
+     기대: <title>ilkkun - admin</title> 및 ILKKUN_ADMIN_REACT_DIST 주석
+     만약 «ilkkun - mobile» 이면 → 이 디렉터리에 모바일 dist 를 잘못 올린 것.
+       올바른 배포: PC 에서 cd C:\ilkkun\admin && npm run build
+       scp -r dist\* root@175.126.82.222:/var/www/ilkkun-admin/
+
+  3) admin 호스트가 다른 server 블록으로 가지 않는지
+       sudo nginx -T 2>/dev/null | grep -B1 -A15 "server_name admin.ilkkun.store"
+     admin 블록이 없으면 → 아래 Nginx 파일 적용.
+
+Nginx 적용 (PC PowerShell)
+
+  scp C:\ilkkun\admin\deploy\nginx-ilkkun-admin-subdomain-full-replace.conf root@175.126.82.222:/tmp/ilkkun-admin.conf
+
+서버에서
+
+  sudo mkdir -p /var/www/ilkkun-admin
+  sudo cp /tmp/ilkkun-admin.conf /etc/nginx/sites-available/ilkkun-admin
+  sudo ln -sf /etc/nginx/sites-available/ilkkun-admin /etc/nginx/sites-enabled/ilkkun-admin
+  sudo nginx -t && sudo systemctl reload nginx
+
+PC 에서 결과 확인
+
+  curl.exe -sS https://admin.ilkkun.store/ | findstr /i title
+  기대: ilkkun - admin
+
+  curl.exe -sSI https://admin.ilkkun.store/ | findstr /i "x-ilkkun location HTTP/"
+  기대: 헤더에 X-Ilkkun-Admin-Vhost: ilkkun-admin-root (최신 nginx-ilkkun-admin-subdomain-full-replace.conf 적용 시)
+  이 헤더가 전혀 없으면 → DNS 가 가리키는 IP 의 Nginx 가 아니거나, admin server 블록이 적용 안 됨.
+
+  nslookup admin.ilkkun.store
+  SSH 로 파일을 고친 서버(예: qm211-0282)의 공인 IP 와 위 DNS 결과가 같은지 확인.
+  다르면 → 지금 고친 서버가 아닌 다른 머신으로 접속 중이라 모바일만 보일 수 있음.
+
+브라우저는 시크릿 창으로 다시 열기(캐시).

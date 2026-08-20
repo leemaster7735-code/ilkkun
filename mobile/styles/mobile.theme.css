@@ -1,0 +1,210 @@
+/* Mobile Theme CSS (scoped)
+   - #mobile-scope 내부만 적용
+   - 회원가입/기본폼을 '미래 카드형(soft tech)'으로: 과한 오버레이 없이 가독성 유지
+*/
+
+#mobile-scope{
+  background:
+    radial-gradient(900px 520px at 20% 10%, rgba(59,130,246,0.10), transparent 60%),
+    radial-gradient(800px 520px at 80% 20%, rgba(34,211,238,0.08), transparent 55%),
+    linear-gradient(180deg, #05070c 0%, #060f1f 55%, #05070c 100%);
+  color: rgba(255,255,255,0.92);
+}
+
+/* 공통 카드 느낌 (기존 rounded/spacing 유지, 색만 정리) */
+#mobile-scope .bg-white,
+#mobile-scope .bg-slate-900,
+#mobile-scope .bg-slate-900\/50,
+#mobile-scope .bg-slate-800\/40{
+  background: rgba(7,14,26,0.72) !important;
+  border-width: 2px !important;
+  border-color: rgba(59,130,246,0.35) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 20px rgba(59,130,246,0.08);
+}
+
+#mobile-scope input,
+#mobile-scope select,
+#mobile-scope textarea{
+  background-color: rgba(0,0,0,0.30) !important;
+  border-width: 2px !important;
+  border-color: rgba(148,163,184,0.45) !important;
+  color: rgba(255,255,255,0.92) !important;
+}
+#mobile-scope input::placeholder,
+#mobile-scope textarea::placeholder{ color: rgba(255,255,255,0.35); }
+
+#mobile-scope input:focus,
+#mobile-scope select:focus,
+#mobile-scope textarea:focus{
+  outline: none;
+  border-color: rgba(59,130,246,0.75) !important;
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.22);
+}
+
+/* -------------------------------------------------------------
+   Readability Tuning Pack (Mobile only)
+   - 대상: 회원가입(SignUpView) / 지도(JobLocationMap, 주소 모달) / 매칭(SubPageView: 진행내역)
+   - 원칙: 레이아웃/기능/로직 무변형 (색/대비/블러/텍스트 선명도만 조정)
+-------------------------------------------------------------- */
+
+/* 0) 한글 폰트·크기 통일 (일정하고 깔끔한 타이포그래피) */
+#mobile-scope{
+  font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif !important;
+  font-size: 15px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+#mobile-scope *,
+#mobile-scope *::before,
+#mobile-scope *::after{
+  font-family: inherit !important;
+}
+#mobile-scope .font-mono{
+  font-family: 'Pretendard Variable', Pretendard, ui-monospace, monospace !important;
+}
+
+/* 폰트 크기: 불규칙한 px/클래스 → 5단계 고정 (12/14/16/18/20px) */
+#mobile-scope .text-\[8px\],
+#mobile-scope .text-\[9px\],
+#mobile-scope .text-\[10px\]{ font-size: 12px !important; }
+#mobile-scope .text-\[11px\],
+#mobile-scope .text-\[12px\],
+#mobile-scope .text-\[13px\],
+#mobile-scope .text-xs{ font-size: 14px !important; }
+#mobile-scope .text-\[14px\],
+#mobile-scope .text-\[15px\],
+#mobile-scope .text-\[16px\],
+#mobile-scope .text-sm,
+#mobile-scope .text-base{ font-size: 16px !important; }
+#mobile-scope .text-lg{ font-size: 18px !important; }
+#mobile-scope .text-xl,
+#mobile-scope .text-2xl{ font-size: 20px !important; }
+#mobile-scope .text-3xl{ font-size: 22px !important; }
+
+/* 1) 너무 낮은 투명도의 텍스트를 조금 올려서 '또렷하게' */
+#mobile-scope .text-white\/10{ color: rgba(255,255,255,0.24) !important; }
+#mobile-scope .text-white\/20{ color: rgba(255,255,255,0.40) !important; }
+#mobile-scope .text-white\/30{ color: rgba(255,255,255,0.58) !important; }
+#mobile-scope .text-white\/40{ color: rgba(255,255,255,0.68) !important; }
+#mobile-scope .text-white\/50{ color: rgba(255,255,255,0.78) !important; }
+#mobile-scope .text-white\/60{ color: rgba(255,255,255,0.86) !important; }
+
+/* slate 계열도 모바일에선 살짝 밝게(가독성 중심) */
+#mobile-scope .text-slate-300{ color: rgba(226,232,240,0.92) !important; }
+#mobile-scope .text-slate-400{ color: rgba(203,213,225,0.86) !important; }
+#mobile-scope .text-slate-500{ color: rgba(148,163,184,0.86) !important; }
+
+/* 2) 글자 번짐 주원인: 과한 글로우/필터/블렌드 → 모바일에서만 최소화 */
+#mobile-scope .drop-shadow,
+#mobile-scope .drop-shadow-md,
+#mobile-scope .drop-shadow-lg{
+  filter: none !important;
+}
+
+/* 3) 회원가입(폼) 입력/라벨/패널 대비 강화 (레이아웃 무변형) */
+#mobile-scope input,
+#mobile-scope select,
+#mobile-scope textarea{
+  background-color: rgba(0,0,0,0.42) !important;
+  border-width: 2px !important;
+  border-color: rgba(148,163,184,0.50) !important;
+}
+#mobile-scope input::placeholder,
+#mobile-scope textarea::placeholder{
+  color: rgba(255,255,255,0.48) !important;
+}
+
+/* 등록·수정 모달 — 입력 높이·폰트 균형, 주소란 리사이즈 금지 */
+#mobile-scope [role="dialog"] input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+#mobile-scope [role="dialog"] select,
+#mobile-scope [role="dialog"] textarea{
+  border-radius: 0.5rem !important;
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+}
+#mobile-scope [role="dialog"] input.ilk-register-addr-road,
+#mobile-scope [role="dialog"] input.ilk-register-addr-detail,
+#mobile-scope [role="dialog"] textarea.ilk-register-addr-road,
+#mobile-scope [role="dialog"] textarea.ilk-register-addr-detail,
+#mobile-scope .mil-signup-page .ilk-signup-addr-road,
+#mobile-scope .mil-signup-page .ilk-signup-addr-detail{
+  resize: none !important;
+  overflow: hidden !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+#mobile-scope .mil-signup-page .ilk-signup-addr-road{
+  min-height: 3rem !important;
+  max-height: 3rem !important;
+}
+#mobile-scope .mil-signup-page .ilk-signup-addr-detail{
+  min-height: 3rem !important;
+  max-height: 3rem !important;
+}
+#mobile-scope [role="dialog"] input.ilk-register-addr-road,
+#mobile-scope [role="dialog"] input.ilk-register-addr-detail{
+  height: 2.5rem !important;
+  min-height: 2.5rem !important;
+  max-height: 2.5rem !important;
+}
+#mobile-scope [role="dialog"] textarea.ilk-register-addr-road{
+  min-height: 2.5rem !important;
+  max-height: 2.5rem !important;
+}
+#mobile-scope [role="dialog"] textarea.ilk-register-addr-detail{
+  min-height: 2.5rem !important;
+  max-height: 2.5rem !important;
+}
+
+/* 회원가입 화면에서 사용되는 반투명 패널들을 살짝 더 불투명하게 */
+#mobile-scope .bg-black\/20{ background-color: rgba(0,0,0,0.28) !important; }
+#mobile-scope .bg-black\/30{ background-color: rgba(0,0,0,0.40) !important; }
+#mobile-scope .bg-black\/40{ background-color: rgba(0,0,0,0.52) !important; }
+#mobile-scope .bg-black\/50{ background-color: rgba(0,0,0,0.62) !important; }
+
+/* 회원가입 카드에서 자주 쓰는 border-white/10, /5 대비 약간 강화 */
+#mobile-scope .border-white\/5{ border-width: 2px !important; border-color: rgba(255,255,255,0.20) !important; }
+#mobile-scope .border-white\/10{ border-width: 2px !important; border-color: rgba(255,255,255,0.28) !important; }
+
+/* 4) 지도(JobLocationMap) 오버레이/배지의 선명도(번짐 방지) */
+#mobile-scope .backdrop-blur-sm{
+  backdrop-filter: blur(4px) !important;
+}
+#mobile-scope .backdrop-blur-md{
+  backdrop-filter: blur(6px) !important;
+}
+#mobile-scope .backdrop-blur-xl{
+  backdrop-filter: blur(8px) !important;
+}
+
+/* 5) 매칭(진행내역) 카드의 본문 대비 강화 (작은 글자 잘 보이게) */
+#mobile-scope .bg-slate-900\/50,
+#mobile-scope .bg-slate-900\/40,
+#mobile-scope .bg-slate-800\/40{
+  background: rgba(7,14,26,0.78) !important;
+  border-width: 2px !important;
+  border-color: rgba(59,130,246,0.30) !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 0 16px rgba(59,130,246,0.08) !important;
+}
+
+/* 6) '강한 글로우 버튼'은 모바일에서만 살짝 절제하여 글자 번짐 방지 */
+#mobile-scope button{
+  text-shadow: none !important;
+}
+
+/* 7) 맛대맛 샘플: 앱 캔버스 그레이 + 카드 화이트 — .bg-white 다크 오버라이드 무력화 */
+#mobile-scope #matdaemat-sample-root{
+  background: #f4f6f8 !important;
+  color: #171717 !important;
+  box-shadow: none !important;
+}
+#mobile-scope #matdaemat-sample-root .bg-white,
+#mobile-scope #matdaemat-sample-root .bg-white\/95,
+#mobile-scope #matdaemat-sample-root .bg-white\/90,
+#mobile-scope #matdaemat-sample-root .bg-white\/80,
+#mobile-scope #matdaemat-sample-root .bg-white\/20{
+  background-color: #ffffff !important;
+}

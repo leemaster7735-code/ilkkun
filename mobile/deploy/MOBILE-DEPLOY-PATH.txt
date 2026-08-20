@@ -1,0 +1,67 @@
+ilkkun.store mobile — deploy path must match nginx (why "changes never show")
+================================================================================
+
+FIX (2026-04): push-web-zip-to-server.ps1 DEFAULT now unzips the SAME zip to BOTH:
+  /var/www/ilkkun-mobile
+  /var/www/ilkkun-web/mobile
+So whether nginx uses (A) alias layout or (B) try_files under ilkkun-web, the
+live /mobile/ site picks up the new build.
+
+Optional: single path only (advanced):
+  npm run ship:web -- -SinglePathOnly -RemotePath /var/www/ilkkun-mobile -Target ...
+
+Older issue: push used "exit 0" after unzip so nginx reload never ran — if you
+deployed long ago, once run: sudo systemctl reload nginx
+
+================================================================================
+
+There are TWO common nginx layouts — you do NOT need to guess which one if you
+use default ship:web / ship:web:ilkkun (dual deploy).
+
+(A) Repo template: deploy/nginx-ilkkun-site.conf
+    https://ilkkun.store/mobile/  ->  alias /var/www/ilkkun-mobile/
+
+(B) root + try_files:
+    root /var/www/ilkkun-web;
+    location /mobile/ { try_files $uri $uri/ /mobile/index.html; }
+    => static files: /var/www/ilkkun-web/mobile/
+
+Wrong path examples (when using -SinglePathOnly or manual unzip):
+  - Unzip to /var/www/ilkkun-web only (no /mobile/) while nginx expects .../mobile/
+  - Unzip to ilkkun-mobile only while nginx reads ilkkun-web/mobile
+
+Verify on Linux server (paste one line):
+
+  grep -R -n -E 'root |location /mobile' /etc/nginx/sites-enabled/; echo '---'; for p in /var/www/ilkkun-web/mobile/index.html /var/www/ilkkun-mobile/index.html; do test -f "$p" && echo "$p" && stat -c '  %y' "$p" || echo "$p missing"; done
+
+From Windows PC:
+
+  .\deploy\verify-mobile-path-from-pc.ps1 -Target root@175.126.82.222
+
+zip deploy does not upload deploy/*.sh — use verify script from PC or paste the one-liner above.
+
+Native APK: ship:web does not update installed apps — npm run mobile:sync and rebuild.
+
+--------------------------------------------------------------------------------
+모바일에서 "배포했는데 화면이 안 바뀜" — 점검 순서
+--------------------------------------------------------------------------------
+
+1) 서버에 올바른 디렉터리에 풀렸는지
+   - 기본 ship:web / ship:web:ilkkun 은 ilkkun-mobile 과 ilkkun-web/mobile 둘 다 갱신함.
+   - 수동 unzip 이나 -SinglePathOnly 만 쓴 경우에만 nginx 가 가리키는 쪽과 불일치할 수 있음.
+
+2) 브라우저가 새 index.html 을 받는지
+   - 주소창에서 https://도메인/mobile/ 열고 강력 새로고침(시크릿 탭 권장).
+   - 페이지 소스에서 window.__ILKKUN_BUILD__ 타임스탬프가 방금 배포와 같은지 확인.
+
+3) 네이티브 앱(Capacitor)
+   - 서버 배포만으로 APK 안의 WebView 번들은 안 바뀜.
+   - PC: npm run mobile:sync (또는 android:sync / ios:sync) 후 앱 재빌드·재설치.
+
+4) Service Worker
+   - 빌드 시 dist/sw.js 의 CACHE_VERSION 이 매번 바뀌도록 stamp-sw-cache.mjs 가 돈다(postbuild).
+   - 여전히 이전 화면이면: 사이트 설정에서 저장 데이터 삭제 또는 앱 데이터 삭제.
+
+5) 서버에서 경로 확인(한 줄)
+   grep -R -n -E 'root |location /mobile' /etc/nginx/sites-enabled/
+   test -f /var/www/ilkkun-mobile/index.html && stat /var/www/ilkkun-mobile/index.html

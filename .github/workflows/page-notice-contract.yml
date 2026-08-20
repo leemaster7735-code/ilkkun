@@ -1,0 +1,64 @@
+# 모노레포 루트(ilkkun)가 GitHub 저장소일 때: 페이지 공지·등록 카테고리 계약 + 심부름 `node:test` — 트리거만 본 파일; 검증은 `reusable-verify-all.yml` → 루트 `npm run verify:all`
+# `npm ci` 없이 스크립트·`node --test` 만 사용합니다(의존 패키지 설치 불필요).
+# PR·아래 `push` 브랜치는 paths 필터가 걸린 변경에만 반응함 — 필터 밖만 바뀐 PR/푸시에서는 workflow_dispatch·`verify-all-dispatch`·로컬 `verify:all` 로 보완.
+name: page-notice-contract
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+on:
+  pull_request:
+    paths:
+      - 'packages/ilkkun-api/src/contract/**'
+      - 'mobile/server/index.mjs'
+      - 'mobile/services/errand/errandMatchHistoryRules.mjs'
+      - 'mobile/services/errand/errandMatchHistoryRules.ts'
+      - 'mobile/services/errand/errandMatchHistoryRules.test.mjs'
+      - '.github/workflows/page-notice-contract.yml'
+      - '.github/workflows/reusable-verify-all.yml'
+      - '.github/workflows/verify-all-dispatch.yml'
+      - '.github/dependabot.yml'
+      - 'scripts/verify-nvmrc-align.mjs'
+      - 'scripts/verify-page-notice-contract.mjs'
+      - 'scripts/verify-listing-category-contract.mjs'
+      - 'scripts/lib/**'
+      - 'package.json'
+      - 'mobile/package.json'
+      - 'admin/package.json'
+      - 'packages/ilkkun-api/package.json'
+      - 'README.md'
+      - '.nvmrc'
+      - 'admin/.nvmrc'
+      - 'deploy/build-all.ps1'
+      - 'deploy/build-all.sh'
+  push:
+    branches: [main, master, develop]
+    paths:
+      - 'packages/ilkkun-api/src/contract/**'
+      - 'mobile/server/index.mjs'
+      - 'mobile/services/errand/errandMatchHistoryRules.mjs'
+      - 'mobile/services/errand/errandMatchHistoryRules.ts'
+      - 'mobile/services/errand/errandMatchHistoryRules.test.mjs'
+      - '.github/workflows/page-notice-contract.yml'
+      - '.github/workflows/reusable-verify-all.yml'
+      - '.github/workflows/verify-all-dispatch.yml'
+      - '.github/dependabot.yml'
+      - 'scripts/verify-nvmrc-align.mjs'
+      - 'scripts/verify-page-notice-contract.mjs'
+      - 'scripts/verify-listing-category-contract.mjs'
+      - 'scripts/lib/**'
+      - 'package.json'
+      - 'mobile/package.json'
+      - 'admin/package.json'
+      - 'packages/ilkkun-api/package.json'
+      - 'README.md'
+      - '.nvmrc'
+      - 'admin/.nvmrc'
+      - 'deploy/build-all.ps1'
+      - 'deploy/build-all.sh'
+  workflow_dispatch:
+
+jobs:
+  verify:
+    uses: ./.github/workflows/reusable-verify-all.yml

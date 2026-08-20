@@ -1,0 +1,72 @@
+================================================================================
+Node API 의존성 변경 후 (예: server 에 redis 등 package.json 추가)
+================================================================================
+
+  관리자 레포에서 한 번에(관리자 빌드 + server/*.mjs + package.json·lock 원격 npm ci + 재시작):
+
+    cd C:\ilkkun\admin
+    $env:DEPLOY_SSH_TARGET = "root@서버"
+    npm run deploy:admin-node:deps
+
+  관리자 + 모바일 웹 zip 까지 전체:
+
+    npm run ship:full:deps
+
+  또는 환경 변수만:  $env:ILKKUN_REMOTE_NPM_INSTALL = "1"  후 기존 npm run deploy:admin-node
+
+================================================================================
+웹 프론트 배포 (매번)
+================================================================================
+
+  단계별 1~5 (빌드 → zip → scp → unzip → 확인): deploy/BUILD-AND-DEPLOY-WEB-KO.txt
+
+  한 번에 (1~4 자동):
+
+    cd C:\ilkkun\mobile
+    npm run deploy:web -- -Target root@175.126.82.222
+
+================================================================================
+처음 서버 세팅·DB·Node·Spring·zip 패키지
+================================================================================
+
+  처음부터 끝까지 칸만 옮겨 붙이려면 → deploy/STEP-BY-STEP-복붙.md
+  Ubuntu 전체 순서 참고 → deploy/00-SERVER-WORK-ORDER.md
+
+  통짜 서버 업로드용(zip): npm run pack:server (초기·백엔드 동봉 패키지용, 웹 단독 배포와 별개)
+
+  ilkkun_config DB 비밀번호·ILKKUN_DATABASE_URL (API /var/www/ilkkun-api, index.mjs 와 같은 server/ 아래):
+    cd /var/www/ilkkun-api && node server/print-ilkkun-config-url.mjs
+    (PC에서 파일만 올릴 때: 로컬 PowerShell에서 scp "C:\ilkkun\mobile\server\print-ilkkun-config-url.mjs" root@175.126.82.222:/var/www/ilkkun-api/server/
+    Node 없으면: sh deploy/print-ilkkun-config-url.sh)
+
+  운영 DB/Node/백업 점검 한 번에:
+    cd /var/www/ilkkun-api && sudo APP_ROOT=/var/www/ilkkun-api BACKUP_ROOT=/var/backups/ilkkun bash deploy/db-ops-check.sh
+
+================================================================================
+Nginx(ilkkun.store /mobile/) · SSL
+================================================================================
+
+  deploy/nginx-ilkkun-site.conf → /etc/nginx/sites-available/ilkkun
+  복사·SSH 파이프 방법: deploy/NGINX-서버에-올리기.txt
+
+Spring JAR 은 웹 zip 에 없음. 따로 올림.
+
+================================================================================
+폰에서 도메인 접속이 갑자기 안 될 때 — 코드와 무관한 경우 많음
+================================================================================
+
+- Wi-Fi 는 되고 LTE 만 안 되면: DNS/통신사 또는 도메인 연결(가비아·카페24) 확인
+- 사이트는 HTTPS 인데 예전에 개발용으로 넣은 localStorage "ilkkun_api_base"(http://127.0.0.1·192.168…) 가 남아 있으면 모바일에서 혼합 콘텐츠로 막힐 수 있음 → 브라우저에서 해당 사이트 데이터 삭제
+- 카카오맵: 카카오 콘솔 Web 플랫폼에 "지금 주소창과 동일한" https 도메인(www 유무 포함) 등록
+- 폰에서 페이지가 안 뜨면 https://(도메인)/ping.txt (텍스트 ok) 또는 /wifi-check.html (연결 확인 문구) — 둘 중 하나라도 보이면 서버·SSL은 통함. 둘 다 안 되면 도메인·SSL·방화벽·호스팅(카페24) 문의
+- 서버 Nginx에 deploy/nginx-site-full.example.conf 의 /assets/ Cache-Control no-cache 블록을 실제 설정에 반영했는지 확인
+- 배포 후에도 예전 화면이면: 빌드에 VITE_ENABLE_SW 를 넣지 않음(기본) → 앱이 구 Service Worker·캐시를 지우고 시작함. 오프라인 PWA가 꼭 필요할 때만 .env 에 VITE_ENABLE_SW=true
+
+================================================================================
+APK / Android 앱에서만 "예전 지도(OSM)"가 보일 때 — 서버 dist 와 별개
+================================================================================
+
+- capacitor.config.ts 에서 CAPACITOR_SERVER_URL 이 비어 있으면 WebView는 https://ilkkun.store 가 아니라 앱에 복사된 dist(android/app/src/main/assets/public) 를 씁니다.
+- 서버에 최신 dist 를 올려도 APK 는 예전 번들이면 옛 지도 코드가 그대로입니다.
+- 해결: PC 에서 npm run android:sync (또는 npm run build 후 npx cap sync android) → Android Studio 에서 APK 다시 빌드·설치.
+- 또는 개발용으로 CAPACITOR_SERVER_URL=https://ilkkun.store 로 두고 sync 하면 WebView가 웹과 동일 번들을 로드합니다(배포 정책에 맞게 사용).

@@ -1,0 +1,72 @@
+================================================================================
+  내 PC에 PostgreSQL 설치해서 geocode 캐시 테스트하기
+  (서버 비밀번호·NCP 키 없이 동작 확인 — 임시 목 좌표 모드)
+================================================================================
+
+■ 1단계 — PostgreSQL 설치
+--------------------------------------------------------------------------------
+
+  [방법 A] winget (Windows 10/11, 가장 간단)
+    PowerShell(관리자) 에서:
+      winget install -e --id PostgreSQL.PostgreSQL.16
+
+  [방법 B] 설치 파일 다운로드
+    https://www.postgresql.org/download/windows/
+    → "Download the installer" → EnterpriseDB 설치 파일 실행
+    → 설치 중 "Password" 화면에서 정한 비밀번호를 꼭 기억하세요.
+      (이게 postgres 슈퍼유저 비밀번호 = .env 에 넣을 값)
+    → 포트는 5432 기본값 그대로.
+
+  설치 후 새 PowerShell 창을 열어야 psql 명령이 인식됩니다.
+  안 되면 psql 경로 예: "C:\Program Files\PostgreSQL\16\bin"
+
+
+■ 2단계 — .env 비밀번호 한 줄 수정
+--------------------------------------------------------------------------------
+
+    cd C:\ilkkun\mobile
+    npm run apply:dot-env          ← 메모장 열림
+
+  메모장에서 이 줄의 "postgres비밀번호" 만 교체:
+
+    ILKKUN_DATABASE_URL=postgresql://postgres:실제비밀번호@127.0.0.1:5432/postgres
+
+  저장 후 닫기.
+  (GEOCODE_DEV_MOCK=1 은 그대로 — NCP 키 없이 테스트용)
+
+
+■ 3단계 — 테이블 만들기 (최초 1회)
+--------------------------------------------------------------------------------
+
+    npm run migrate:geocode-cache
+
+  "CREATE TABLE" 또는 오류 없이 끝나면 성공.
+  (psql 명령을 못 찾으면 1단계 끝의 bin 경로를 PATH 에 추가 후 새 창)
+
+
+■ 4단계 — 서버 실행 + 테스트
+--------------------------------------------------------------------------------
+
+  [터미널 A]
+    npm run server
+    → 로그에 "ILKKUN_DATABASE_URL/DATABASE_URL 없음" 이 안 나와야 정상
+
+  [터미널 B]
+    npm run test:geocode-cache
+
+  기대 결과:
+    1번째 호출: cached: false   (목 좌표 생성 후 DB 저장)
+    2번째 호출: cached: true    (DB 캐시 히트)
+    "mock": true  ← NCP 키 없이 임시 좌표라는 표시
+
+
+■ 나중에 진짜 네이버 좌표로 바꾸기
+--------------------------------------------------------------------------------
+
+  NCP 콘솔에서 Client Secret 발급 후 .env:
+    GEOCODE_DEV_MOCK=0
+    NAVER_MAP_NCP_CLIENT_SECRET=발급받은시크릿
+
+  서버 재시작하면 실제 네이버 좌표로 캐싱됩니다.
+
+================================================================================

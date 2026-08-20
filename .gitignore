@@ -1,0 +1,72 @@
+# Dependencies
+node_modules/
+
+# Build / packaging
+dist/
+dist-ssr/
+build/
+coverage/
+target/
+*.zip
+*.tar.gz
+*.tgz
+*.apk
+*.aab
+*.war
+*.jar
+
+# Logs / ship traces
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+ship-latest*.log
+
+# Local temp / scratch
+.tmp-*
+**/.tmp-*
+*.tmp
+*.bak
+*.orig
+mobile/test-db*.mjs
+mobile/test10.mjs
+
+# Secrets (keep *.example)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Android / Gradle local
+**/local.properties
+**/.gradle/
+**/captures/
+
+# Windows reserved device filenames (cannot be indexed)
+NUL.css
+**/NUL.css
+CON
+PRN
+AUX
+
+# Local ad dump folder (not app source)
+/광고/
+
+# Generated assessment dumps
+.github/modernize/assessment/reports/

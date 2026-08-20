@@ -1,0 +1,169 @@
+/* Daily Register Modal 전용 독립 스타일시트 */
+
+.daily-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.daily-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px;
+  background-color: white;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.daily-header-title {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.daily-close-btn {
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.daily-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  background-color: #f9fafb;
+}
+
+.daily-section {
+  background-color: white;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.daily-section-title {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.daily-field {
+  margin-bottom: 16px;
+}
+
+.daily-field-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+.daily-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+  box-sizing: border-box;
+}
+
+.daily-input:focus {
+  outline: none;
+  border-color: #f59e0b; /* 일당 특화 색상 (오렌지/앰버) */
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.2);
+}
+
+.daily-row {
+  display: flex;
+  gap: 12px;
+}
+
+.daily-flex-1 {
+  flex: 1;
+}
+
+.daily-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.daily-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 15px;
+  background-color: white;
+}
+
+.daily-footer {
+  padding: 16px;
+  background-color: white;
+  border-top: 1px solid #e5e7eb;
+  position: sticky;
+  bottom: 0;
+}
+
+.daily-submit-btn {
+  width: 100%;
+  padding: 16px;
+  background-color: #f59e0b;
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.daily-submit-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.daily-toggle-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.daily-toggle-btn {
+  padding: 8px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 9999px;
+  background: white;
+  color: #4b5563;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.daily-toggle-btn.active {
+  background-color: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+  font-weight: 500;
+}
+
+.daily-map-container {
+  height: 200px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 12px;
+  background-color: #e5e7eb;
+}

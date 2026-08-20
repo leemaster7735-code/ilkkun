@@ -1,0 +1,60 @@
+ilkkun.store Nginx 완성본 덮어쓰기 (서버: /etc/nginx/sites-available/ilkkun)
+================================================================================
+
+완성본 파일 (PC):
+  C:\ilkkun\admin\deploy\nginx-ilkkun-store-full-replace.conf
+
+※ location { } 를 SSH 셸에 붙여넣지 마세요. 반드시 이 파일 통째로 교체합니다.
+
+--------------------------------------------------------------------------------
+1) PC PowerShell — 서버로 업로드
+--------------------------------------------------------------------------------
+
+scp C:\ilkkun\admin\deploy\nginx-ilkkun-store-full-replace.conf root@175.126.82.222:/tmp/ilkkun.conf
+
+--------------------------------------------------------------------------------
+2) 서버 SSH — 백업 후 덮어쓰기
+--------------------------------------------------------------------------------
+
+sudo cp /etc/nginx/sites-available/ilkkun /etc/nginx/sites-available/ilkkun.bak.$(date +%Y%m%d%H%M)
+sudo cp /tmp/ilkkun.conf /etc/nginx/sites-available/ilkkun
+sudo ln -sf /etc/nginx/sites-available/ilkkun /etc/nginx/sites-enabled/ilkkun
+sudo nginx -t && sudo systemctl reload nginx
+
+sites-available 파일명이 ilkkun 이 아니면:
+  ls -la /etc/nginx/sites-enabled/
+  위 cp·ln 경로만 실제 이름에 맞게 바꿉니다.
+
+SSL 인증서 경로가 다르면 완성본 안의 ssl_certificate 두 줄만 수정합니다.
+
+--------------------------------------------------------------------------------
+3) 서버에서 확인 (Linux curl)
+--------------------------------------------------------------------------------
+
+curl -sS -o /dev/null -w "%{http_code}\n" "https://ilkkun.store/mobile/favicon.svg"
+curl -sS -o /dev/null -w "%{http_code}\n" "https://ilkkun.store/mobile/assets/favicon.svg"
+curl -sS -o /dev/null -w "%{http_code}\n" "https://ilkkun.store/icons/icon-192.png"
+
+목표: 세 줄 모두 200
+
+icons 가 404 이면 정적 파일 없음 — PC에서 모바일 빌드·배포 후:
+
+  ls -la /var/www/ilkkun-mobile/icons/
+  ls -la /var/www/ilkkun-mobile/favicon.svg
+
+없으면:
+  cd C:\ilkkun\mobile
+  npm run build
+  cd C:\ilkkun\admin
+  npm run ship:full:reload
+
+--------------------------------------------------------------------------------
+4) Node API 동작 확인
+--------------------------------------------------------------------------------
+
+curl -sS -o /dev/null -w "%{http_code}\n" "https://ilkkun.store/api/mobile/listing-category-rules"
+curl -sS -G -o /dev/null -w "%{http_code}\n" \
+  "https://ilkkun.store/api/mobile/me/listing-payment-preview" \
+  --data-urlencode "categoryKey=구인"
+
+목표: 200 (payment-preview 는 categoryKey URL 인코딩 필요 시 --data-urlencode 사용)

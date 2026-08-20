@@ -1,0 +1,1641 @@
+/* Admin Theme — Dark Neomorphic Dashboard (차콜 베이스 + 일렉트릭 블루 액센트)
+   - #admin-scope 내부 패널·카드
+   - 네오모피즘: 좌상 연한 하이라이트 + 우하 짙은 그림자
+   ⚠️ public/styles/admin.theme.css 와 동기화 유지 (index.html 이 /styles/ 경로로 로드)
+*/
+
+/* 로그인 전체 화면 — 본문과 동일 차콜 배경(바깥 여백·해시 라우팅 공백 포함) */
+#admin-login-scope {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: linear-gradient(168deg, #15171c 0%, #1b1f24 42%, #12141a 100%);
+  color: rgba(232, 236, 241, 0.96);
+}
+
+/* 전체화면 포털(실시간 관제 등) */
+.admin-scope-body-portal {
+  background: linear-gradient(168deg, #15171c 0%, #1b1f24 42%, #12141a 100%) !important;
+  color: rgba(232, 236, 241, 0.96) !important;
+}
+
+#admin-scope {
+  --neo-bg0: #15171c;
+  --neo-bg1: #1b1f24;
+  --neo-surface: #23272e;
+  --neo-fg: rgba(232, 236, 241, 0.96);
+  --neo-muted: rgba(154, 164, 178, 0.9);
+  --neo-accent: #2d8cf0;
+  --neo-accent-dim: rgba(45, 140, 240, 0.45);
+  --neo-raised:
+    8px 8px 20px rgba(0, 0, 0, 0.55),
+    -6px -6px 18px rgba(255, 255, 255, 0.045);
+  --neo-inset:
+    inset 3px 3px 10px rgba(0, 0, 0, 0.48),
+    inset -2px -2px 8px rgba(255, 255, 255, 0.035);
+
+  /* 기존 --tac-* 이름 유지(하위 규칙 호환) */
+  --tac-fg: var(--neo-fg);
+  --tac-muted: var(--neo-muted);
+  --tac-neon: var(--neo-accent);
+  --tac-neon-dim: var(--neo-accent-dim);
+  --tac-amber: #e8a04c;
+  --tac-panel: linear-gradient(155deg, rgba(46, 52, 62, 0.96) 0%, rgba(30, 34, 40, 0.99) 100%);
+  --tac-panel-border: rgba(120, 150, 190, 0.48);
+  --tac-edge: rgba(100, 150, 210, 0.45);
+  --neo-container-border: rgba(120, 150, 190, 0.46);
+  --neo-container-border-strong: rgba(100, 150, 210, 0.62);
+  --neo-divider-border: rgba(255, 255, 255, 0.22);
+  --tac-plaque-shadow: var(--neo-raised);
+
+  color: var(--neo-fg);
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background:
+    linear-gradient(180deg, rgba(55, 70, 90, 0.18) 0%, transparent 40%),
+    radial-gradient(ellipse 100% 55% at 50% 0%, rgba(59, 140, 255, 0.09), transparent 52%),
+    linear-gradient(168deg, var(--neo-bg0) 0%, var(--neo-bg1) 45%, #12141a 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+#admin-scope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(120, 150, 190, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 150, 190, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.4;
+  mix-blend-mode: normal;
+}
+
+#admin-scope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(30, 80, 140, 0.14), transparent 58%),
+    radial-gradient(720px 380px at 50% -10%, rgba(59, 140, 255, 0.08), transparent 55%);
+  opacity: 0.9;
+}
+
+#admin-scope > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 상단바 / 사이드 — 다크 네오 글래스 */
+#admin-scope .bg-slate-900\/60 {
+  background: rgba(24, 28, 34, 0.82) !important;
+  backdrop-filter: blur(22px) saturate(130%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(130%) !important;
+  border-color: var(--tac-edge) !important;
+  box-shadow: var(--tac-plaque-shadow) !important;
+}
+
+/* 패널 / 카드 */
+#admin-scope .bg-slate-900\/50,
+#admin-scope .bg-slate-800\/40,
+#admin-scope .bg-slate-900\/40,
+#admin-scope .bg-slate-900\/30,
+#admin-scope .bg-slate-900\/80 {
+  background: var(--tac-panel) !important;
+  border-color: var(--tac-panel-border) !important;
+  box-shadow: var(--tac-plaque-shadow) !important;
+}
+
+#admin-scope .border-white\/5 {
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+#admin-scope .border-white\/10 {
+  border-color: rgba(255, 255, 255, 0.26) !important;
+}
+#admin-scope .border-white\/12 {
+  border-color: rgba(255, 255, 255, 0.3) !important;
+}
+#admin-scope .border-white\/15 {
+  border-color: rgba(255, 255, 255, 0.34) !important;
+}
+#admin-scope .border-white\/20 {
+  border-color: rgba(255, 255, 255, 0.4) !important;
+}
+#admin-scope .border-white\/\[0\.06\] {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+#admin-scope .border-white\/\[0\.08\] {
+  border-color: rgba(255, 255, 255, 0.22) !important;
+}
+
+#admin-scope .border-t.border-white\/10,
+#admin-scope .border-b.border-white\/10,
+#admin-scope .border-l.border-white\/10,
+#admin-scope .border-r.border-white\/10 {
+  border-color: var(--neo-divider-border) !important;
+}
+
+#admin-scope .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) {
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* 컨테이너 박스 — 페이지·상세·모달 공통 2px 테두리 */
+#admin-scope section.rounded-2xl.border,
+#admin-scope section.rounded-xl.border,
+#admin-scope .admin-page > div.rounded-2xl.border,
+#admin-scope .admin-page > header.rounded-2xl.border,
+#admin-scope div.rounded-2xl.border[class*='overflow-hidden']:not(.tac-hud-panel),
+#admin-scope div.rounded-2xl.border[class*='bg-slate']:not(button):not([role='button']),
+#admin-scope div.rounded-2xl.border[class*='bg-black']:not(button):not([role='button']),
+#admin-scope div.rounded-2xl.border[class*='bg-gradient']:not(button):not([role='button']),
+#admin-scope [role='dialog'].rounded-2xl,
+#admin-scope [role='dialog'].rounded-3xl,
+#admin-scope .mil-mil-section-root {
+  border-width: 2px !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08),
+    var(--neo-raised) !important;
+}
+
+#admin-scope section.rounded-2xl.border:not([class*='border-cyan']):not([class*='border-amber']):not([class*='border-violet']):not([class*='border-purple']):not([class*='border-rose']):not([class*='border-red']):not([class*='border-emerald']):not([class*='border-green']),
+#admin-scope div.rounded-2xl.border[class*='border-white']:not(button):not([role='button']),
+#admin-scope div.rounded-2xl.border[class*='bg-slate']:not([class*='border-cyan']):not([class*='border-amber']):not([class*='border-violet']):not([class*='border-purple']):not([class*='border-rose']):not([class*='border-red']):not([class*='border-emerald']):not([class*='border-green']) {
+  border-color: var(--neo-container-border) !important;
+}
+
+#admin-scope div.rounded-xl.border[class*='bg-slate']:not(button):not([role='button']),
+#admin-scope div.rounded-xl.border[class*='bg-black']:not(button):not([role='button']),
+#admin-scope div.rounded-xl.border[class*='bg-white/']:not(button):not([role='button']) {
+  border-width: 2px !important;
+  border-color: var(--neo-container-border) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+}
+
+/* 기본 UI 포인트: 시안 계열 → 대시보드 블루 */
+#admin-scope .text-cyan-200,
+#admin-scope .text-cyan-300,
+#admin-scope .text-cyan-400 {
+  color: rgba(165, 205, 255, 0.96) !important;
+}
+
+/* 고용주/구분용 퍼플은 유지 (가독) */
+#admin-scope .text-purple-300,
+#admin-scope .text-purple-400 {
+  color: rgba(210, 195, 250, 0.92) !important;
+}
+
+#admin-scope .text-emerald-300,
+#admin-scope .text-emerald-400 {
+  color: rgba(110, 210, 170, 0.92) !important;
+}
+
+#admin-scope .border-cyan-500\/20,
+#admin-scope .border-cyan-500\/25,
+#admin-scope .border-cyan-500\/30,
+#admin-scope .border-cyan-500\/35,
+#admin-scope .border-cyan-500\/40,
+#admin-scope .border-cyan-500\/50,
+#admin-scope .border-cyan-500\/55,
+#admin-scope .border-cyan-500\/60,
+#admin-scope .border-emerald-500\/30,
+#admin-scope .border-emerald-500\/50 {
+  border-color: rgba(90, 165, 235, 0.58) !important;
+}
+
+#admin-scope .border-purple-500\/30,
+#admin-scope .border-purple-500\/50,
+#admin-scope .border-violet-400\/25,
+#admin-scope .border-violet-500\/30,
+#admin-scope .border-violet-500\/50,
+#admin-scope .border-violet-500\/60 {
+  border-color: rgba(168, 140, 210, 0.58) !important;
+}
+
+#admin-scope .border-amber-500\/20,
+#admin-scope .border-amber-500\/25,
+#admin-scope .border-amber-500\/30,
+#admin-scope .border-amber-500\/35,
+#admin-scope .border-amber-500\/40,
+#admin-scope .border-amber-500\/55,
+#admin-scope .border-amber-500\/60 {
+  border-color: rgba(245, 158, 11, 0.62) !important;
+}
+
+#admin-scope .border-rose-500\/20,
+#admin-scope .border-red-500\/30 {
+  border-color: rgba(244, 63, 94, 0.52) !important;
+}
+
+#admin-scope .border-green-500\/30 {
+  border-color: rgba(74, 222, 128, 0.48) !important;
+}
+
+#admin-scope .bg-cyan-500\/10,
+#admin-scope .bg-cyan-500\/20,
+#admin-scope .bg-emerald-500\/20 {
+  background-color: rgba(59, 140, 255, 0.12) !important;
+}
+
+#admin-scope .bg-purple-500\/20 {
+  background-color: rgba(140, 100, 180, 0.12) !important;
+}
+
+#admin-scope .hover\:border-cyan-500\/50:hover,
+#admin-scope .hover\:border-emerald-500\/50:hover {
+  border-color: rgba(100, 170, 255, 0.55) !important;
+}
+
+#admin-scope .hover\:border-purple-500\/50:hover {
+  border-color: rgba(190, 160, 230, 0.5) !important;
+}
+
+#admin-scope .border-l-cyan-500 {
+  border-left-color: rgba(100, 170, 255, 0.85) !important;
+}
+
+/* 입력 — 네오 인셋 필드 (type=file 제외) */
+#admin-scope input:not([type='file']),
+#admin-scope select,
+#admin-scope textarea {
+  background-color: rgba(22, 26, 32, 0.72) !important;
+  border-color: rgba(100, 130, 165, 0.35) !important;
+  color: var(--tac-fg) !important;
+  box-shadow: var(--neo-inset) !important;
+}
+#admin-scope input:not([type='file'])::placeholder,
+#admin-scope textarea::placeholder {
+  color: rgba(154, 164, 178, 0.45);
+}
+
+#admin-scope input:not([type='file']):focus,
+#admin-scope select:focus,
+#admin-scope textarea:focus {
+  outline: none;
+  border-color: rgba(100, 170, 255, 0.55) !important;
+  box-shadow: 0 0 0 2px rgba(59, 140, 255, 0.2), var(--neo-inset) !important;
+}
+
+/* 그림자 유틸 — 블루 소프트 글로우 */
+#admin-scope [class*="shadow-cyan"],
+#admin-scope [class*="shadow-emerald"] {
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.38), 0 0 22px rgba(59, 140, 255, 0.12) !important;
+}
+
+#admin-scope [class*="shadow-purple"] {
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.35), 0 0 20px rgba(140, 100, 180, 0.1) !important;
+}
+
+#admin-scope .drop-shadow,
+#admin-scope .drop-shadow-md,
+#admin-scope .drop-shadow-lg {
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.5)) !important;
+}
+
+/* 스크롤바 숨김 */
+#admin-scope .custom-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#admin-scope .custom-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* body 포털 모달(#admin-scope 밖) — 부동산·실시간매칭 상세 등 동일 스크롤바 숨김 */
+.live-match-detail-modal .custom-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.live-match-detail-modal .custom-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* -------------------------------------------------------------------------- */
+/* 대시보드 패널 카드 — 네오모픽 서피스 (실시간 매칭 등)                        */
+/* -------------------------------------------------------------------------- */
+
+#admin-scope .tac-hud-panel {
+  --tac-hud-accent: #3b8cff;
+  --tac-hud-accent-dim: rgba(59, 140, 255, 0.38);
+  --tac-hud-title: rgba(230, 236, 245, 0.98);
+  --tac-hud-head-bg1: rgba(42, 48, 58, 0.88);
+  --tac-hud-head-bg2: rgba(24, 28, 34, 0.95);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(165deg, rgba(44, 50, 60, 0.95) 0%, rgba(26, 30, 36, 0.99) 100%);
+  border: 2px solid rgba(120, 150, 190, 0.52);
+  border-radius: 16px;
+  box-shadow: var(--neo-raised), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+#admin-scope .tac-hud-panel--employer {
+  --tac-hud-accent: #c4a3f5;
+  --tac-hud-accent-dim: rgba(196, 163, 245, 0.38);
+  --tac-hud-title: rgba(230, 215, 255, 0.98);
+  --tac-hud-head-bg1: rgba(38, 28, 52, 0.72);
+  --tac-hud-head-bg2: rgba(14, 10, 22, 0.92);
+}
+
+#admin-scope .tac-hud-panel--completed {
+  --tac-hud-accent: #5ee9a8;
+  --tac-hud-accent-dim: rgba(94, 233, 168, 0.35);
+  --tac-hud-title: rgba(210, 250, 230, 0.98);
+  --tac-hud-head-bg1: rgba(28, 52, 42, 0.82);
+  --tac-hud-head-bg2: rgba(14, 28, 22, 0.94);
+}
+
+#admin-scope .tac-hud-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  z-index: 5;
+  pointer-events: none;
+  border-color: var(--tac-hud-accent);
+  border-style: solid;
+  border-width: 0;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 5px var(--tac-hud-accent-dim));
+}
+
+#admin-scope .tac-hud-corner--tl {
+  top: 0;
+  left: 0;
+  border-top-width: 2px;
+  border-left-width: 2px;
+  border-top-left-radius: 1px;
+}
+
+#admin-scope .tac-hud-corner--tr {
+  top: 0;
+  right: 0;
+  border-top-width: 2px;
+  border-right-width: 2px;
+}
+
+#admin-scope .tac-hud-corner--bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 2px;
+  border-left-width: 2px;
+}
+
+#admin-scope .tac-hud-corner--br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 2px;
+  border-right-width: 2px;
+}
+
+#admin-scope .tac-hud-panel__head {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.55rem 0.9rem;
+  min-height: 3.1rem;
+  background:
+    repeating-linear-gradient(90deg, rgba(140, 170, 210, 0.05) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, rgba(140, 170, 210, 0.04) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, var(--tac-hud-head-bg1) 0%, var(--tac-hud-head-bg2) 100%);
+  border-bottom: 2px solid rgba(120, 150, 190, 0.38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+#admin-scope .tac-hud-panel--employer .tac-hud-panel__head {
+  border-bottom-color: rgba(160, 130, 200, 0.48);
+  box-shadow: inset 0 1px 0 rgba(196, 163, 245, 0.12);
+}
+
+#admin-scope .tac-hud-panel__head-left {
+  justify-self: start;
+  min-width: 0;
+}
+
+#admin-scope .tac-hud-panel__head-center {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  grid-column: 2;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#admin-scope .tac-hud-panel__head-right {
+  justify-self: end;
+  grid-column: 3;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem 0.5rem;
+}
+
+#admin-scope .tac-hud-panel__glyph {
+  width: 11px;
+  height: 15px;
+  flex-shrink: 0;
+  background-image: radial-gradient(circle, var(--tac-hud-accent) 1.1px, transparent 1.2px);
+  background-size: 4px 4px;
+  opacity: 0.75;
+}
+
+#admin-scope .tac-hud-panel__title-ic {
+  display: inline-flex;
+  color: var(--tac-hud-accent);
+  filter: drop-shadow(0 0 6px var(--tac-hud-accent-dim));
+}
+
+#admin-scope .tac-hud-panel__title {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.55rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--tac-hud-title);
+  text-shadow: 0 0 14px var(--tac-hud-accent-dim);
+}
+
+#admin-scope .tac-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  border: 1px solid var(--tac-hud-accent-dim);
+  color: var(--tac-hud-accent);
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 0 12px var(--tac-hud-accent-dim);
+}
+
+#admin-scope .tac-hud-badge--pulse {
+  animation: tac-hud-pulse 2s ease-in-out infinite;
+}
+
+@keyframes tac-hud-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 10px var(--tac-hud-accent-dim);
+  }
+  50% {
+    opacity: 0.88;
+    box-shadow: 0 0 18px var(--tac-hud-accent-dim);
+  }
+}
+
+/* Live: 황금 윤곽 톱니(회전) + 빨간 Live */
+@keyframes tac-hud-cog-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+#admin-scope .tac-hud-live-gear-wrap {
+  align-items: center;
+}
+
+#admin-scope .tac-hud-live-gear {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex-shrink: 0;
+}
+
+#admin-scope .tac-hud-live-gear__cog {
+  width: 2.1rem;
+  height: 2.1rem;
+  color: transparent;
+  stroke: #e8c547;
+  fill: none;
+  filter: drop-shadow(0 0 5px rgba(232, 197, 71, 0.5));
+  transform-origin: 50% 50%;
+  animation: tac-hud-cog-spin 2.8s linear infinite;
+  will-change: transform;
+}
+
+#admin-scope .tac-hud-live-gear__live {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #ef4444;
+  text-shadow:
+    0 0 6px rgba(239, 68, 68, 0.85),
+    0 0 1px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+}
+
+#admin-scope .tac-hud-panel__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  position: relative;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(20, 24, 30, 0.5) 0%, rgba(14, 16, 20, 0.88) 100%);
+}
+
+#admin-scope .tac-hud-panel__footer {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(120, 140, 170, 0.22);
+  background: linear-gradient(180deg, rgba(18, 20, 26, 0.96) 0%, rgba(10, 12, 16, 0.99) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  padding: 0.45rem 0.85rem 0.65rem;
+  position: relative;
+  z-index: 2;
+}
+
+#admin-scope .tac-hud-panel--employer .tac-hud-panel__footer {
+  border-top-color: rgba(160, 130, 200, 0.22);
+}
+
+#admin-scope .tac-hud-panel--completed .tac-hud-panel__footer {
+  border-top-color: rgba(80, 160, 130, 0.28);
+}
+
+/* 리스트 행 — 패널 내부 카드 */
+#admin-scope .tac-hud-inner-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid rgba(120, 140, 170, 0.18);
+  background: linear-gradient(145deg, rgba(36, 40, 48, 0.9) 0%, rgba(22, 26, 32, 0.95) 100%);
+  box-shadow: var(--neo-inset);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* 실시간매칭 행(.tac-hud-inner-row 기본은 flex) — 좌·중·우 1:1:1 그리드가 적용되도록 강제 */
+#admin-scope .tac-hud-inner-row.tac-hud-inner-row--worker,
+#admin-scope .tac-hud-inner-row.tac-hud-inner-row--employer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(min-content, 2.6fr) minmax(0, 1fr);
+  align-items: stretch;
+  justify-content: normal;
+  overflow: visible;
+}
+
+/* 실시간매칭 접수 시각 — 한 줄 전체 표시(가로 스크롤바 없음) */
+#admin-scope .admin-live-match-receipt-time {
+  width: max-content;
+  max-width: none;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+#admin-scope .admin-live-match-row-center {
+  min-width: max-content;
+  overflow: visible;
+}
+
+#admin-scope .admin-live-match-employment-type {
+  max-width: none;
+  overflow: visible;
+  text-overflow: clip;
+  white-space: nowrap;
+}
+
+#admin-scope .tac-hud-inner-row--worker:hover {
+  border-color: rgba(100, 170, 255, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 18px rgba(59, 140, 255, 0.12);
+}
+
+#admin-scope .tac-hud-inner-row--employer {
+  border-color: rgba(120, 90, 150, 0.28);
+}
+
+#admin-scope .tac-hud-inner-row--employer:hover {
+  border-color: rgba(196, 163, 245, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(196, 163, 245, 0.08),
+    0 0 20px rgba(140, 100, 180, 0.12);
+}
+
+#admin-scope .tac-hud-inner-row--completed {
+  border-color: rgba(80, 160, 130, 0.28);
+}
+
+#admin-scope .tac-hud-inner-row--completed:hover {
+  border-color: rgba(94, 233, 168, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(94, 233, 168, 0.08),
+    0 0 18px rgba(60, 180, 140, 0.14);
+}
+
+#admin-scope .admin-live_matching {
+  position: relative;
+}
+
+/* 상단바 — 일꾼 합계 스트립 & 메트릭 카드 내부 제목 박스 */
+#admin-scope .topbar-tac-glyph {
+  width: 11px;
+  height: 15px;
+  flex-shrink: 0;
+  background-image: radial-gradient(circle, #3b8cff 1.1px, transparent 1.2px);
+  background-size: 4px 4px;
+  opacity: 0.85;
+}
+
+#admin-scope .topbar-ilkun-strip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid rgba(120, 140, 170, 0.22);
+  background: linear-gradient(165deg, rgba(40, 46, 56, 0.94) 0%, rgba(24, 28, 34, 0.98) 100%);
+  box-shadow: var(--neo-raised), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+#admin-scope .topbar-ilkun-strip__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding: 0.65rem 1rem;
+  border-bottom: 1px solid rgba(120, 140, 170, 0.2);
+  background:
+    repeating-linear-gradient(90deg, rgba(140, 170, 210, 0.06) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, rgba(140, 170, 210, 0.05) 0 1px, transparent 1px 5px),
+    linear-gradient(180deg, rgba(38, 44, 54, 0.9) 0%, rgba(22, 26, 32, 0.95) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+#admin-scope .topbar-ilkun-strip__title-block {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+#admin-scope .topbar-ilkun-strip__stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.75rem 1.25rem;
+}
+
+#admin-scope .topbar-ilkun-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  min-width: 3.25rem;
+}
+
+#admin-scope .topbar-ilkun-stat__label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: rgba(170, 190, 220, 0.88);
+}
+
+@media (min-width: 768px) {
+  #admin-scope .topbar-ilkun-stat__label {
+    font-size: 0.75rem;
+  }
+}
+
+#admin-scope .topbar-ilkun-stat__num {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: rgba(240, 244, 250, 0.98);
+  text-shadow: 0 0 14px rgba(59, 140, 255, 0.25);
+}
+
+@media (min-width: 768px) {
+  #admin-scope .topbar-ilkun-stat__num {
+    font-size: 1.55rem;
+  }
+}
+
+#admin-scope .topbar-ilkun-stat--total {
+  padding-left: 0.75rem;
+  margin-left: 0.25rem;
+  border-left: 1px solid rgba(120, 140, 170, 0.28);
+}
+
+#admin-scope .topbar-metric-card__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid rgba(120, 140, 170, 0.18);
+  background:
+    repeating-linear-gradient(90deg, rgba(140, 170, 210, 0.05) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, rgba(36, 42, 52, 0.82) 0%, rgba(22, 26, 32, 0.92) 100%);
+}
+
+#admin-scope .topbar-metric-card__head--amber {
+  border-bottom-color: rgba(245, 180, 80, 0.28);
+  background: linear-gradient(180deg, rgba(40, 32, 14, 0.75) 0%, rgba(18, 14, 8, 0.9) 100%);
+}
+
+#admin-scope .topbar-metric-card__head--lime {
+  border-bottom-color: rgba(163, 230, 53, 0.28);
+  background: linear-gradient(180deg, rgba(24, 40, 14, 0.75) 0%, rgba(10, 22, 8, 0.9) 100%);
+}
+
+#admin-scope .topbar-metric-card__head--emerald {
+  border-bottom-color: rgba(52, 211, 153, 0.28);
+  background: linear-gradient(180deg, rgba(14, 36, 26, 0.75) 0%, rgba(6, 18, 12, 0.9) 100%);
+}
+
+#admin-scope .topbar-metric-card__head--rose {
+  border-bottom-color: rgba(251, 113, 133, 0.28);
+  background: linear-gradient(180deg, rgba(40, 18, 22, 0.75) 0%, rgba(18, 8, 10, 0.9) 100%);
+}
+
+#admin-scope .topbar-metric-card__head--orange {
+  border-bottom-color: rgba(251, 146, 60, 0.28);
+  background: linear-gradient(180deg, rgba(40, 26, 12, 0.75) 0%, rgba(22, 12, 6, 0.9) 100%);
+}
+
+#admin-scope .topbar-metric-card__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1;
+  min-height: 0;
+  padding: 0.55rem 0.75rem 0.75rem;
+}
+
+/* 상단 메트릭: 좌·우 이중 수치(누적 / 금일) */
+#admin-scope .topbar-metric-card__body.topbar-metric-card__body--dual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  column-gap: 0.5rem;
+}
+
+#admin-scope .topbar-metric-card__dual-col {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.2rem;
+  padding: 0 0.15rem;
+}
+
+#admin-scope .topbar-metric-card__dual-col + .topbar-metric-card__dual-col {
+  border-left: 1px solid rgba(200, 232, 196, 0.14);
+}
+
+#admin-scope .topbar-metric-card__dual-label {
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  color: rgba(200, 232, 196, 0.78);
+  text-transform: none;
+}
+
+@media (min-width: 768px) {
+  #admin-scope .topbar-metric-card__dual-label {
+    font-size: 0.7rem;
+  }
+}
+
+/* 금일 지표 변화 시 상단 메트릭 테두리 — 황금색 반짝임 */
+@keyframes admin-topbar-gold-pulse {
+  0%,
+  100% {
+    border-color: rgba(234, 179, 8, 0.55) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(250, 204, 21, 0.28),
+      0 0 14px rgba(250, 204, 21, 0.2),
+      0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    border-color: rgba(253, 224, 71, 0.95) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(254, 249, 195, 0.55),
+      0 0 26px rgba(250, 204, 21, 0.48),
+      0 12px 40px rgba(0, 0, 0, 0.45);
+  }
+}
+
+#admin-scope .topbar-metric--gold-delta {
+  animation: admin-topbar-gold-pulse 2.2s ease-in-out infinite;
+}
+
+/*
+ * 관리자·로그인 전역 타이포 — Gugi.
+ *
+ *   ⚠️ Chrome/Edge 일관성 핵심: fallback 으로 *명시적 글꼴 체인* 을 사용합니다.
+ *      `sans-serif` 만 두면 브라우저 기본 매핑이 달라져 (Chrome=Arial,
+ *      Edge=Segoe UI Variable) Gugi 가 로드되기 전에 *글자 폭·높이가 다르게*
+ *      보여 "엣지가 크게 보인다" 는 차이가 발생합니다.
+ */
+#admin-scope,
+#admin-scope *,
+#admin-login-scope,
+#admin-login-scope * {
+  font-family:
+    'Gugi',
+    'Segoe UI',
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    'Noto Sans KR',
+    ui-sans-serif,
+    system-ui,
+    sans-serif !important;
+}
+
+.admin-scope-body-portal,
+.admin-scope-body-portal * {
+  font-family:
+    'Gugi',
+    'Segoe UI',
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    'Noto Sans KR',
+    ui-sans-serif,
+    system-ui,
+    sans-serif !important;
+}
+
+#admin-scope .leaflet-container,
+#admin-scope .leaflet-popup-content,
+#admin-scope .leaflet-tooltip {
+  font-family:
+    'Gugi',
+    'Segoe UI',
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    'Noto Sans KR',
+    ui-sans-serif,
+    system-ui,
+    sans-serif !important;
+}
+
+#admin-scope .recharts-cartesian-axis-tick text,
+#admin-scope .recharts-text,
+#admin-scope .recharts-legend-item-text {
+  font-family:
+    'Gugi',
+    'Segoe UI',
+    'Apple SD Gothic Neo',
+    'Malgun Gothic',
+    'Noto Sans KR',
+    ui-sans-serif,
+    system-ui,
+    sans-serif !important;
+}
+
+/* ── 실시간매칭 프로필 — 비율 유지·왜곡 없음 ── */
+#admin-scope .live-match-avatar {
+  position: relative;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.625rem;
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+#admin-scope .live-match-avatar__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  image-rendering: auto;
+}
+
+#admin-scope .live-match-avatar__placeholder {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(145deg, rgba(40, 48, 58, 0.95), rgba(18, 22, 28, 0.98));
+}
+
+/* ── 광고관리메인 · 배너광고 — 풀폭 레이아웃 ── */
+#admin-scope .admin-env_settings,
+#admin-scope .admin-env_page_ads {
+  width: 100%;
+  max-width: none;
+}
+
+#admin-scope .banner-admin-page-header,
+#admin-scope .banner-admin-stack,
+#admin-scope .banner-admin-card,
+#admin-scope .banner-admin-slot {
+  width: 100%;
+}
+
+/* 이전 좌우 분할 레이아웃 잔여 — 이중 출력 방지 */
+#admin-scope .banner-admin-card__body {
+  display: block !important;
+  grid-template-columns: unset !important;
+}
+
+#admin-scope .banner-admin-preview,
+#admin-scope .banner-admin-settings {
+  display: none !important;
+}
+
+/* 광고 카드 — 와이어프레임(상단: 1200×N 배너+출력 / 하단: 광고내용 풀폭) */
+#admin-scope .banner-admin-card__body--mixed {
+  padding: 0.65rem 0.85rem 0.85rem;
+}
+
+#admin-scope .banner-admin-mixed--wireframe {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.55), rgba(2, 6, 23, 0.82));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+#admin-scope .banner-admin-mixed__section-label,
+#admin-scope .banner-admin-mixed__aside-label,
+#admin-scope .banner-admin-mixed__bottom-label {
+  margin: 0 0 0.35rem;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(34, 211, 238, 0.75);
+}
+
+#admin-scope .banner-admin-mixed__mini-label {
+  display: block;
+  margin: 0 0 0.25rem;
+  font-size: 0.5rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* ── 공통: 좌 이미지 · 우 기본 내용 ── */
+#admin-scope .banner-admin-mixed__hero-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 36%) minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.55rem 0.6rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#admin-scope .banner-admin-mixed__preview-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  min-width: 0;
+}
+
+#admin-scope .banner-admin-mixed--variant-main .banner-admin-mixed__frame--main {
+  aspect-ratio: 1200 / 600;
+  width: 100%;
+  max-width: 100%;
+}
+
+#admin-scope .banner-admin-mixed--variant-page .banner-admin-mixed__frame--page {
+  aspect-ratio: 1200 / 250;
+  width: 100%;
+  max-width: 100%;
+}
+
+#admin-scope .banner-admin-mixed__basic-fields {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.35rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.22);
+  padding: 0.45rem 0.55rem;
+}
+
+#admin-scope .banner-admin-mixed__basic-fields .banner-admin-meta--headline {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  #admin-scope .banner-admin-mixed__hero-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#admin-scope .banner-admin-mixed__frame {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 0.45rem;
+  border: 2px solid rgba(34, 211, 238, 0.22);
+  background: rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+#admin-scope .banner-admin-mixed__aside {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  border-radius: 0.45rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.28);
+  padding: 0.4rem 0.5rem;
+}
+
+#admin-scope .banner-admin-mixed__aside-preview {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 0.35rem;
+  border: 1px dashed rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.35);
+}
+
+#admin-scope .banner-admin-mixed__aside-fields {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.65rem;
+}
+
+#admin-scope .banner-admin-mixed__bottom {
+  width: 100%;
+  min-width: 0;
+  padding: 0.45rem 0.55rem 0.55rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.26));
+}
+
+#admin-scope .banner-admin-mixed__bottom-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+#admin-scope .banner-admin-form-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.35rem 0 0.15rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+#admin-scope .banner-admin-form-section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+#admin-scope .banner-admin-form-section__title {
+  margin: 0;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+#admin-scope .banner-admin-form-section__hint {
+  margin: 0.15rem 0 0;
+  font-size: 0.625rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+#admin-scope .banner-admin-form-section__grid,
+#admin-scope .banner-admin-mixed__bottom-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.65rem;
+  width: 100%;
+}
+
+#admin-scope .banner-admin-meta--flex,
+#admin-scope .banner-admin-meta--details.banner-admin-meta--flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.65rem;
+  width: 100%;
+}
+
+#admin-scope .banner-admin-meta--details,
+#admin-scope .banner-admin-manager-block {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.65rem;
+  width: 100%;
+}
+
+#admin-scope .banner-admin-manager-block .banner-admin-manager-title {
+  flex: 0 0 100%;
+  width: 100%;
+}
+
+/* 배너광고 — 기간·개월·순서·링크·문의팝업 한 줄 (maxLength 기준 ch 폭) */
+#admin-scope .banner-admin-page-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.45rem 0.65rem;
+  width: 100%;
+}
+
+#admin-scope .banner-admin-page-top-cell {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#admin-scope .banner-admin-page-top-row .banner-admin-page-top-cell > div {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+#admin-scope .banner-admin-manager-title {
+  width: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0.2rem 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#admin-scope .banner-admin-field--full {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+}
+
+#admin-scope .banner-admin-field--sized {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+#admin-scope .banner-admin-field--span-1 {
+  grid-column: span 1;
+}
+#admin-scope .banner-admin-field--span-2 {
+  grid-column: span 2;
+}
+#admin-scope .banner-admin-field--span-3 {
+  grid-column: span 3;
+}
+#admin-scope .banner-admin-field--span-4 {
+  grid-column: span 4;
+}
+#admin-scope .banner-admin-field--span-5 {
+  grid-column: span 5;
+}
+#admin-scope .banner-admin-field--span-6 {
+  grid-column: 1 / -1;
+}
+
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-1,
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-2,
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-3,
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-4,
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-5,
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-6,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-1,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-2,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-3,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-4,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-5,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-6 {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+
+#admin-scope .banner-admin-form-section__grid .banner-admin-field__control,
+#admin-scope .banner-admin-meta--flex .banner-admin-field__control,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field__control,
+#admin-scope .banner-admin-mixed__bottom-stack .banner-admin-field__control,
+#admin-scope .banner-admin-page-top-row .banner-admin-field__control {
+  min-height: 2.125rem;
+  max-height: 2.125rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#admin-scope .banner-admin-form-section__grid input,
+#admin-scope .banner-admin-form-section__grid select,
+#admin-scope .banner-admin-meta--flex input,
+#admin-scope .banner-admin-meta--flex select,
+#admin-scope .banner-admin-mixed__bottom-grid input,
+#admin-scope .banner-admin-mixed__bottom-grid select {
+  min-height: 0 !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#admin-scope .banner-admin-form-section__grid label,
+#admin-scope .banner-admin-meta--flex label,
+#admin-scope .banner-admin-mixed__bottom-grid label {
+  font-size: 0.625rem !important;
+  margin-bottom: 0.15rem !important;
+}
+
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-1 > .banner-admin-field__control,
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-2 > .banner-admin-field__control,
+#admin-scope .banner-admin-form-section__grid .banner-admin-field--span-3 > .banner-admin-field__control,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-1 > .banner-admin-field__control,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-2 > .banner-admin-field__control,
+#admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-3 > .banner-admin-field__control {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+}
+
+/* 광고관리 — 제목별 컨테이너 박스 (공통 높이·강한 테두리) */
+#admin-scope .banner-admin-field__control {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 2.125rem;
+  max-height: 2.125rem;
+  padding: 0.2rem 0.45rem;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+#admin-scope .banner-admin-field__control > input,
+#admin-scope .banner-admin-field__control > select,
+#admin-scope .banner-admin-field__control > div,
+#admin-scope .banner-admin-field__control > label {
+  min-width: 0;
+  max-width: 100%;
+}
+
+#admin-scope .banner-admin-field__control > div {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+#admin-scope .banner-admin-field__control--period {
+  border-color: rgba(251, 191, 36, 0.78);
+  background: rgba(251, 191, 36, 0.1);
+  box-shadow:
+    inset 0 0 0 1px rgba(251, 191, 36, 0.16),
+    0 0 0 1px rgba(251, 191, 36, 0.08);
+}
+
+#admin-scope .banner-admin-field__control--cost {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(16, 185, 129, 0.08);
+}
+
+#admin-scope .banner-admin-field__control--order {
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(0, 0, 0, 0.24);
+}
+
+#admin-scope .banner-admin-period-row {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#admin-scope .banner-admin-month-row {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+#admin-scope .banner-admin-inquiry-toggle {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+#admin-scope .banner-admin-mixed__bottom-stack--plain {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+#admin-scope .banner-admin-form-section--plain {
+  padding-top: 0;
+  border-top: none;
+}
+
+#admin-scope .banner-admin-field {
+  overflow: hidden;
+}
+
+#admin-scope .banner-admin-field--sized .banner-admin-field__control {
+  width: 100%;
+}
+
+@media (max-width: 1100px) {
+  #admin-scope .banner-admin-form-section__grid,
+  #admin-scope .banner-admin-mixed__bottom-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #admin-scope .banner-admin-form-section__grid .banner-admin-field--span-4,
+  #admin-scope .banner-admin-form-section__grid .banner-admin-field--span-5,
+  #admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-4,
+  #admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-5 {
+    grid-column: span 3;
+  }
+  #admin-scope .banner-admin-form-section__grid .banner-admin-field--span-3,
+  #admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-3 {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 640px) {
+  #admin-scope .banner-admin-form-section__grid,
+  #admin-scope .banner-admin-mixed__bottom-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #admin-scope .banner-admin-form-section__grid [class*='banner-admin-field--span-'],
+  #admin-scope .banner-admin-mixed__bottom-grid [class*='banner-admin-field--span-'] {
+    grid-column: span 2;
+  }
+  #admin-scope .banner-admin-form-section__grid .banner-admin-field--span-1,
+  #admin-scope .banner-admin-mixed__bottom-grid .banner-admin-field--span-1 {
+    grid-column: span 1;
+  }
+}
+
+#admin-scope .banner-admin-meta__row--spread {
+  display: flex !important;
+  flex-wrap: wrap;
+  width: 100%;
+  align-items: flex-end;
+  gap: 0.35rem 0.55rem;
+}
+
+#admin-scope .banner-admin-mixed__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#admin-scope .banner-admin-mixed__empty {
+  display: flex;
+  min-height: 0;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+#admin-scope .banner-admin-mixed__frame--main .banner-admin-mixed__empty {
+  min-height: 3.75rem;
+}
+
+#admin-scope .banner-admin-mixed__frame--page .banner-admin-mixed__empty {
+  min-height: 1.75rem;
+}
+
+#admin-scope .banner-admin-mixed__size-badge {
+  position: absolute;
+  top: 0.4rem;
+  left: 0.45rem;
+  z-index: 3;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(0, 0, 0, 0.48);
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+#admin-scope .banner-admin-mixed__live-title {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.8vw, 1.15rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#admin-scope .banner-admin-mixed__live-sub {
+  margin: 0;
+  font-size: clamp(0.7rem, 1.3vw, 0.85rem);
+  font-weight: 600;
+  line-height: 1.25;
+  color: rgba(255, 255, 255, 0.82);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#admin-scope .banner-admin-mixed__upload {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 4;
+  display: inline-flex;
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(0, 0, 0, 0.55);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.18s ease, background 0.18s ease;
+  backdrop-filter: blur(4px);
+}
+
+#admin-scope .banner-admin-mixed__upload-hint {
+  font-size: 0.55rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+#admin-scope .banner-admin-mixed__frame:hover .banner-admin-mixed__upload,
+#admin-scope .banner-admin-mixed__upload:focus-within {
+  opacity: 1;
+}
+
+#admin-scope .banner-admin-mixed__busy {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(2px);
+}
+
+#admin-scope .banner-admin-mixed__bottom input,
+#admin-scope .banner-admin-mixed__bottom select,
+#admin-scope .banner-admin-mixed__aside input,
+#admin-scope .banner-admin-mixed__aside select {
+  min-height: 1.65rem !important;
+  padding-top: 0.2rem !important;
+  padding-bottom: 0.2rem !important;
+  font-size: 0.75rem !important;
+}
+
+#admin-scope .banner-admin-mixed__bottom .inline-flex.min-h-\[2\.125rem\],
+#admin-scope .banner-admin-mixed__aside .inline-flex.min-h-\[2\.125rem\] {
+  min-height: 1.65rem !important;
+}
+
+#admin-scope .banner-admin-mixed__bottom label,
+#admin-scope .banner-admin-mixed__aside label {
+  font-size: 0.625rem !important;
+  margin-bottom: 0.15rem !important;
+}
+
+#admin-scope .banner-admin-mixed__bottom .rounded-lg.border {
+  padding: 0.35rem 0.5rem !important;
+}
+
+#admin-scope .banner-admin-mixed__bottom p {
+  margin-top: 0 !important;
+}
+
+/* 광고관리 — 기간 date input 황금색 */
+#admin-scope .banner-admin-date-input {
+  color: #fcd34d !important;
+  caret-color: #fbbf24;
+  -webkit-text-fill-color: #fcd34d;
+}
+
+#admin-scope .banner-admin-date-input::-webkit-datetime-edit,
+#admin-scope .banner-admin-date-input::-webkit-datetime-edit-fields-wrapper,
+#admin-scope .banner-admin-date-input::-webkit-datetime-edit-text,
+#admin-scope .banner-admin-date-input::-webkit-datetime-edit-month-field,
+#admin-scope .banner-admin-date-input::-webkit-datetime-edit-day-field,
+#admin-scope .banner-admin-date-input::-webkit-datetime-edit-year-field {
+  color: #fcd34d !important;
+}
+
+#admin-scope .banner-admin-date-input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 1;
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-left: 0.1rem;
+  filter: invert(88%) sepia(72%) saturate(920%) hue-rotate(358deg) brightness(118%) contrast(104%);
+}
+
+#admin-scope .banner-admin-date-input:focus {
+  outline: none;
+}
+
+#admin-scope .banner-admin-meta .banner-admin-date-input,
+#admin-scope .banner-admin-mixed__bottom .banner-admin-date-input,
+#admin-scope .banner-admin-mixed__aside .banner-admin-date-input {
+  color-scheme: dark;
+}
+
+/* PC 관리자 사이드바 — 선택 메뉴 황금 테두리 반짝임 */
+@keyframes admin-sidebar-gold-border-blink {
+  0%,
+  100% {
+    border-color: rgba(251, 191, 36, 0.42);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 0 8px rgba(251, 191, 36, 0.12);
+  }
+  50% {
+    border-color: rgba(252, 211, 77, 0.95);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.1),
+      0 0 16px rgba(251, 191, 36, 0.42),
+      0 0 4px rgba(252, 211, 77, 0.28);
+  }
+}
+
+#admin-scope .admin-sidebar-menu-active {
+  animation: admin-sidebar-gold-border-blink 1.25s ease-in-out infinite;
+  will-change: border-color, box-shadow;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #admin-scope .admin-sidebar-menu-active {
+    animation: none;
+    border-color: rgba(252, 211, 77, 0.85);
+  }
+}

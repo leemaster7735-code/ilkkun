@@ -1,0 +1,24 @@
+# `page-notice-contract.yml` · `mobile-errand-rules-test.yml` · `verify-all-dispatch.yml` 에서 호출 — 모노레포 루트 `npm run verify:all`
+# (계약 스크립트 + 모바일 `node:test` 심부름 규칙, `npm ci` 불필요 — Node 버전은 루트 `.nvmrc`)
+name: reusable-verify-all
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-all:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node (.nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+      - name: verify:all (repo root)
+        working-directory: ${{ github.workspace }}
+        run: npm run verify:all

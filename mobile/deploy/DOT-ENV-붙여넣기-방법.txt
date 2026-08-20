@@ -1,0 +1,73 @@
+================================================================================
+  .env 붙여넣기 방법 (geocode 캐시용)
+  메모장으로 이 파일을 열어 두고 따라 하세요.
+================================================================================
+
+■ 1단계 — 완성본을 .env 로 복사
+--------------------------------------------------------------------------------
+
+  PowerShell:
+
+    cd C:\ilkkun\mobile
+    npm run apply:dot-env
+
+  → 메모장에 .env 가 열립니다.
+
+
+■ 2단계 — 맨 위 2줄만 고치기
+--------------------------------------------------------------------------------
+
+  (1) ILKKUN_DATABASE_URL
+  ~~~~~~~~~~~~~~~~~~~~~~~
+
+  ① 서버 접속
+       ssh root@175.126.82.222
+
+  ② 서버에서 실행
+       grep ILKKUN_DATABASE_URL /var/www/ilkkun-api/.env
+
+  ③ 결과 예시
+       ILKKUN_DATABASE_URL=postgresql://ilkkun_config:abc123xyz@127.0.0.1:5432/ilkkun
+
+  ④ .env 에 넣을 값 (= 뒤만)
+       postgresql://ilkkun_config:abc123xyz@127.0.0.1:5432/ilkkun
+
+  ⑤ PC에서 Node가 DB에 붙으려면 SSH 터널 + 포트 변경
+
+     [새 PowerShell 창 — 계속 켜 두기]
+       ssh -L 5433:127.0.0.1:5432 root@175.126.82.222
+
+     .env 의 URL 에서 5432 를 5433 으로 바꿈:
+       postgresql://ilkkun_config:abc123xyz@127.0.0.1:5433/ilkkun
+
+  ※ "여기에DB비밀번호" 는 서버 grep 에 나온 진짜 비밀번호로 바꿉니다.
+
+
+  (2) NAVER_MAP_NCP_CLIENT_SECRET
+  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+  ① https://console.ncloud.com 로그인
+  ② Services → AI·NAVER API → Application
+  ③ Client ID 가 b1vido22rz 인 앱 선택
+  ④ Client Secret 복사
+  ⑤ .env 에 붙여넣기 (여기에NCP_Client_Secret 자리)
+
+
+■ 3단계 — 저장 후 테스트
+--------------------------------------------------------------------------------
+
+    npm run migrate:geocode-cache
+    npm run server
+    npm run test:geocode-cache
+
+  성공: 1번 cached:false → 2번 cached:true
+
+
+■ ILKKUN_DATABASE_URL 한 줄 예 (비밀번호는 본인 것)
+--------------------------------------------------------------------------------
+
+  ILKKUN_DATABASE_URL=postgresql://ilkkun_config:****@127.0.0.1:5433/ilkkun
+
+  ↑ 이렇게 한 줄입니다. 다른 건 넣지 마세요.
+
+================================================================================

@@ -1,0 +1,13 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* 배경·전경색만 — 폰트 크기·렌더링·family 는 admin.base.css / admin.typography-clarity.css */
+body {
+  background: linear-gradient(168deg, #15171c 0%, #1b1f24 42%, #12141a 100%);
+  color: rgba(232, 236, 241, 0.92);
+}

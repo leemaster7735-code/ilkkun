@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>회원가입 검수 (PC)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 0 auto; padding: 16px; background: #0f172a; color: #e2e8f0; }
+    h1 { font-size: 1.25rem; }
+    p, li { font-size: 0.875rem; color: #94a3b8; line-height: 1.5; }
+    button { margin: 4px 8px 4px 0; padding: 8px 14px; border-radius: 8px; border: none; font-weight: 700; cursor: pointer; font-size: 12px; }
+    .ok { background: #22c55e; color: #052e16; }
+    .no { background: #ef4444; color: #fff; }
+    .reload { background: #334155; color: #e2e8f0; }
+    #msg { margin: 12px 0; font-size: 0.875rem; }
+    .okmsg { color: #4ade80; }
+    .err { color: #f87171; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
+    th, td { border: 1px solid #334155; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #1e293b; }
+    .pending { color: #fde047; }
+    .rejected { color: #fb923c; }
+    pre { white-space: pre-wrap; word-break: break-all; max-height: 200px; overflow: auto; background: #020617; padding: 8px; border-radius: 6px; font-size: 11px; }
+    code { background: #1e293b; padding: 2px 6px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <h1>개인·기업 회원가입 검수</h1>
+  <p>데이터: 서버 <code>server/data/registration-pending.json</code> · 승인 계정: <code>registration-accounts.json</code></p>
+  <p><strong>운영 시</strong> 이 페이지는 반드시 관리자 인증·IP 제한을 걸어 주세요.</p>
+  <p style="font-size:12px;color:#64748b">서버에 <code>ILKKUN_ADMIN_TOKEN</code> 이 있으면 401 시 토큰 입력 창이 뜹니다.</p>
+  <button type="button" class="reload" id="btnReload">목록 새로고침</button>
+  <div id="msg"></div>
+  <div id="list"></div>
+  <script>
+    const TOKEN_KEY = 'ilkkun_admin_api_token';
+    const api = '/api/admin/registrations';
+    const msg = document.getElementById('msg');
+    const list = document.getElementById('list');
+    function authHeaders(json) {
+      const t = localStorage.getItem(TOKEN_KEY) || '';
+      const h = {};
+      if (json) h['Content-Type'] = 'application/json';
+      if (t) {
+        h['Authorization'] = 'Bearer ' + t;
+        h['X-Ilkkun-Admin-Token'] = t;
+      }
+      return h;
+    }
+    async function adminFetch(url, opts = {}) {
+      let r = await fetch(url, { ...opts, headers: { ...authHeaders(!!opts.body), ...opts.headers } });
+      if (r.status === 401) {
+        const t = prompt('관리자 API 토큰(ILKKUN_ADMIN_TOKEN) 입력') || '';
+        if (t) localStorage.setItem(TOKEN_KEY, t);
+        r = await fetch(url, { ...opts, headers: { ...authHeaders(!!opts.body), ...opts.headers } });
+      }
+      return r;
+    }
+    function setMsg(text, ok) {
+      msg.textContent = text;
+      msg.className = ok ? 'okmsg' : 'err';
+    }
+    async function load() {
+      try {
+        const r = await adminFetch(api);
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.message || r.statusText);
+        const items = data.items || [];
+        if (items.length === 0) {
+          list.innerHTML = '<p style="color:#64748b">대기·반려 건이 없습니다.</p>';
+          setMsg('불러오기 완료', true);
+          return;
+        }
+        let html = '<table><thead><tr><th>아이디</th><th>상태</th><th>제출일</th><th>반려 사유</th><th>프로필 요약</th><th>처리</th></tr></thead><tbody>';
+        for (const it of items) {
+          const st = it.status === 'pending_review' ? '<span class="pending">검수대기</span>' : it.status === 'rejected' ? '<span class="rejected">반려</span>' : it.status;
+          const reason = (it.rejectReason || '').replace(/</g, '&lt;');
+          const prof = it.profile || {};
+          const summary = (prof.name || '') + ' / ' + (prof.role || '') + ' / ' + (prof.phone || '');
+          const pre = JSON.stringify(prof, null, 2).slice(0, 1200) + (JSON.stringify(prof).length > 1200 ? '…' : '');
+          const actions =
+            it.status === 'pending_review'
+              ? '<button type="button" class="ok" data-approve="' + it.requestId + '">승인</button>' +
+                '<button type="button" class="no" data-reject="' + it.requestId + '">거절</button>'
+              : it.status === 'rejected'
+                ? '<span style="color:#64748b">재제출 대기(회원 앱)</span>'
+                : '';
+          html += '<tr><td>' + (it.loginId || '') + '</td><td>' + st + '</td><td>' + (it.submittedAt || '').slice(0, 19) + '</td><td>' + reason + '</td><td><div>' + summary + '</div><pre>' + pre.replace(/</g, '&lt;') + '</pre></td><td>' + actions + '</td></tr>';
+        }
+        html += '</tbody></table>';
+        list.innerHTML = html;
+        setMsg('건수: ' + items.length, true);
+        list.querySelectorAll('[data-approve]').forEach((btn) => {
+          btn.onclick = () => approve(btn.getAttribute('data-approve'));
+        });
+        list.querySelectorAll('[data-reject]').forEach((btn) => {
+          btn.onclick = () => reject(btn.getAttribute('data-reject'));
+        });
+      } catch (e) {
+        setMsg('불러오기 실패: ' + (e && e.message ? e.message : e), false);
+        list.innerHTML = '';
+      }
+    }
+    async function approve(requestId) {
+      if (!requestId || !confirm('승인하면 해당 회원이 로그인할 수 있습니다. 진행할까요?')) return;
+      try {
+        const r = await adminFetch('/api/admin/registrations/' + encodeURIComponent(requestId) + '/approve', { method: 'POST' });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.message || r.statusText);
+        setMsg(data.message || '승인됨', true);
+        await load();
+      } catch (e) {
+        setMsg('승인 실패: ' + (e && e.message ? e.message : e), false);
+      }
+    }
+    async function reject(requestId) {
+      if (!requestId) return;
+      const reason = prompt('거절 사유를 입력하세요. (회원 앱 로그인 시 표시됩니다)', '서류 검수 미달: 증빙 재제출 요청');
+      if (reason === null) return;
+      try {
+        const r = await adminFetch('/api/admin/registrations/' + encodeURIComponent(requestId) + '/reject', {
+          method: 'POST',
+          body: JSON.stringify({ reason: reason || '서류 검수 미달' }),
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) throw new Error(data.message || r.statusText);
+        setMsg(data.message || '거절 처리됨', true);
+        await load();
+      } catch (e) {
+        setMsg('거절 실패: ' + (e && e.message ? e.message : e), false);
+      }
+    }
+    document.getElementById('btnReload').onclick = () => load();
+    load();
+  </script>
+</body>
+</html>

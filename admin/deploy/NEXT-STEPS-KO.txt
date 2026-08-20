@@ -1,0 +1,65 @@
+================================================================================
+다음 단계 — 신 서버 175.126.82.222 (구 서버 백업은 이미 PC에 있음)
+================================================================================
+
+[1] 이 스크립트를 신 서버로 보내고 실행 (PowerShell, PC에서)
+
+    scp C:\ilkkun\admin\deploy\run-on-new-server.sh root@175.126.82.222:/root/
+    ssh root@175.126.82.222 "chmod +x /root/run-on-new-server.sh && bash /root/run-on-new-server.sh"
+
+[2] Nginx 사이트 설정 올리기 (PC에서)
+
+    scp C:\ilkkun\admin\deploy\nginx-ilkkun-sites.conf root@175.126.82.222:/root/
+
+    ssh root@175.126.82.222
+    sudo cp /root/nginx-ilkkun-sites.conf /etc/nginx/sites-available/ilkkun
+    sudo ln -sf /etc/nginx/sites-available/ilkkun /etc/nginx/sites-enabled/ilkkun
+    sudo nginx -t && sudo systemctl reload nginx
+
+[3] (선택) 구 서버 export 전체를 신 서버에 두고 비교
+
+    scp -r C:\Users\KOR\Downloads\ilkkun-old-server-export root@175.126.82.222:/root/
+
+    → api.ilkkun.store / config.ilkkun.store 를 구 서버와 똑같이 쓰려면
+      /root/ilkkun-old-server-export/sites-available/ 파일을 참고해
+      신 서버에 추가 server 블록을 넣거나, 해당 파일을 복사한 뒤
+      ssl_certificate 경로만 certbot 실행 후 맞춤.
+
+[4] DNS 확인 (카페24)
+
+    ilkkun.store / www / admin / (필요 시 api, config) A 레코드 → 175.126.82.222
+
+[5] 모바일 Web 빌드·업로드 (PC)
+
+    cd C:\ilkkun\mobile
+    npm ci
+    npm run build
+    scp -r C:\ilkkun\mobile\dist\* root@175.126.82.222:/var/www/ilkkun-web/mobile/
+
+[6] PC 관리자 빌드·업로드 (PC)
+
+    cd C:\ilkkun\admin
+    npm ci
+    npm run build
+    scp -r C:\ilkkun\admin\dist\* root@175.126.82.222:/var/www/ilkkun-admin/
+
+[7] Node API (8888) — 구 서버와 동일하게
+
+    구 서버 백업의 ss-tlnp.txt·pm2·systemd 를 보고 동일 경로에 server 배포 후 기동.
+    (mobile/server 또는 구 서버에 있던 경로)
+
+[8] HTTPS
+
+    sudo apt install -y certbot python3-certbot-nginx
+    sudo certbot --nginx -d ilkkun.store -d www.ilkkun.store -d admin.ilkkun.store
+
+    (api.ilkkun.store / config.ilkkun.store 도 쓰면 -d 에 추가)
+
+[9] 브라우저 확인
+
+    http://ilkkun.store/mobile/  → certbot 후 https://
+    http://admin.ilkkun.store/   → certbot 후 https://
+
+================================================================================
+한 줄 요약: [1] run-on-new-server.sh → [2] nginx-ilkkun-sites.conf 적용 → [5][6] dist 업로드 → [7] API → [8] certbot
+================================================================================

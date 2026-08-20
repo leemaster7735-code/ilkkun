@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- WebView·모바일: 핀치로 문서 전체 확대 방지(지도 조작 시 페이지 줌 완화). minimum-scale=1 은 iOS/WKWebView에서 고정 강화 -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <!-- 배포 직후 구 HTML 캐시 완화(프록시·브라우저 힌트) -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <title>일꾼</title>
+
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <link rel="manifest" href="./manifest.json" />
+    <meta name="theme-color" content="#000000" />
+    <!-- 다음 우편번호 embed iframe — unload 정책 경고·주소 콜백 유실 완화 -->
+    <meta http-equiv="Permissions-Policy" content="unload=(self)" />
+
+    <!-- 한글 일관 폰트: Pretendard (가독성·크기 균일) -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <!-- Gugi 브랜드 폰트는 main.tsx에서 @fontsource/gugi 로 번들(앱 WebView·오프라인 대응) -->
+
+    <!--
+      Tailwind: Vite 빌드 (vite.config.ts 의 tailwindcss() 플러그인) 가
+      모든 utility 를 정적 CSS 로 처리합니다. CDN script 는 *제거* 됨.
+      이전 cdn.tailwindcss.com (runtime JIT) 은 Chrome/Edge 타이밍 차이의
+      잠재적 깜빡임 원인이라, admin 과 동일한 build-time 처리로 일치시킵니다.
+    -->
+
+    <!-- Daum Postcode -->
+    <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+
+    <!-- 지도: 네이버 클라우드 Maps — .env 의 VITE_NAVER_MAP_NCP_CLIENT_ID 가 dist/index.html 에 주입됨 (API Gateway Client ID = X-NCP-APIGW-API-KEY-ID). Client Secret 은 프론트에 넣지 마세요. -->
+    <!-- 수동 주입: head 안에 인라인 script 로 Client ID 변수 설정(빌드 주입과 동일 역할) -->
+    <link rel="stylesheet" href="/styles/mobile.base.css" />
+    <link rel="stylesheet" href="/styles/mobile.theme.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <!-- 레거시: id 중복 시 포털이 앱 밖(body)으로 가 fixed UI가 깨짐 — id 제거 -->
+    <div id="ilkkun-body-fallback" aria-hidden="true"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

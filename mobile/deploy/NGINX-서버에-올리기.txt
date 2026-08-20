@@ -1,0 +1,75 @@
+# (웹 파일 배포 표준: deploy/BUILD-AND-DEPLOY-WEB-KO.txt — npm run deploy:web)
+#
+# nginx-ilkkun-site.conf 가 서버에 없을 때 (cp: No such file)
+
+## 증상: nginx -T | grep mobile/assets 가 비어 있고, Host: ilkkun.store 로 HTTP 500
+
+→ /etc/nginx/sites-available/ilkkun 안에 레포 설정이 아직 없음(또는 include 안 됨).
+→ PC에서 아래 SSH tee 로 덮어쓴 뒤, 서버에서 deploy/diagnose-nginx-ilkkun.sh 실행해 확인.
+
+## 방법 A — SCP 대신 SSH로 내용 직접 쓰기 (Windows에서 가장 안정적)
+
+PC PowerShell (경로·IP·계정은 본인 것). OpenSSH 클라이언트 필요.
+
+  Get-Content -Raw C:\ilkkun\mobile\deploy\nginx-ilkkun-site.conf | ssh root@175.126.82.222 "sudo tee /etc/nginx/sites-available/ilkkun > /dev/null"
+
+서버 SSH:
+
+  sudo ln -sf /etc/nginx/sites-available/ilkkun /etc/nginx/sites-enabled/ilkkun
+  sudo nginx -t && sudo systemctl reload nginx
+  sudo nginx -T 2>/dev/null | grep mobile/assets
+
+## 방법 A2 — SCP (/tmp 파일이 반드시 생겼는지 확인)
+
+  scp C:\ilkkun\mobile\deploy\nginx-ilkkun-site.conf root@175.126.82.222:/tmp/nginx-ilkkun-site.conf
+  ssh root@175.126.82.222 "ls -la /tmp/nginx-ilkkun-site.conf"
+
+  sudo cp /tmp/nginx-ilkkun-site.conf /etc/nginx/sites-available/ilkkun
+  ...
+
+마지막 줄에 alias 가 보이면 적용됨.
+
+## default_server 중복 (server: _ / 500 순환)
+
+sites-available/default 와 ilkkun 에 둘 다 `listen 80 default_server` 가 있으면 안 됨.
+이 레포의 ilkkun 설정에는 default_server 가 없음(이름 기반 ilkkun.store 만).
+
+  ls -la /etc/nginx/sites-enabled/default
+  # 순환·IP 대역 스캔만 걱정이면 default 사이트 끄기:
+  sudo rm /etc/nginx/sites-enabled/default
+  sudo nginx -t && sudo systemctl reload nginx
+
+## 방법 B — 다음에 zip 배포할 때
+
+PC: npm run pack:server → 새 zip 풀면 deploy/nginx-ilkkun-site.conf 포함됨.
+
+  sudo cp /var/www/ilkkun-mobile/deploy/nginx-ilkkun-site.conf /etc/nginx/sites-available/ilkkun
+
+## SSL curl 확인
+
+인증서는 이미 /etc/letsencrypt/live/ilkkun.store/ 에 있음. 적용 후:
+
+  curl -sS -o /dev/null -w "%{http_code}\n" --resolve ilkkun.store:443:127.0.0.1 https://ilkkun.store/mobile/
+
+(-k 없이 200 이 나와야 정상. 이전 오류는 443 기본 서버가 다른 도메인 인증서를 준 경우.)
+
+## 증상: GET /api/guin · /api/guin/seekers · /api/jobs/matches 가 404 (Network 탭에 guin, seekers, matches)
+
+- nginx 에 `location ^~ /api/guin` · `/api/auction` · `/api/errand` 가 Node(8888) 로 가야 함. 없으면 `location /api/` 가 Spring 으로 가 404.
+- `matches` 는 클라이언트가 `GET /api/jobs/matches` 를 쓰면 `location ^~ /api/jobs` 로 Node 에 전달됨. Node 가 최신 index.mjs(별칭·fiveMenuApiAliases) 인지 확인 후 ilkkun-node 재시작.
+- conf 반영: deploy/nginx-ilkkun-site.conf → `sudo nginx -t && sudo systemctl reload nginx`
+
+## 증상: GET https://ilkkun.store/api/jobs 가 502 (trade-chat/sync 는 200)
+
+- `location /api/` 가 Spring(9090) 으로 프록시하는데 Spring 이 없으면 502.
+- 레포의 nginx-ilkkun-site.conf 에 `location ^~ /api/jobs` 가 Node(ilkkun_node_api) 로 가도록 되어 있어야 함. 반영 후 `sudo nginx -t && sudo systemctl reload nginx`.
+
+## 증상: /api/admin/listings/real-estate 또는 /api/admin/real-estate/listings 가 404 (member-directory 는 됨)
+
+- `location ^~ /api/jobs` 가 없으면 `/api/jobs/*` 가 Spring 으로 가 404 가 날 수 있음(부동산 전용 URI 포함).
+- 최신 deploy/nginx-ilkkun-site.conf 를 sites-available 에 반영 후 `sudo nginx -t && sudo systemctl reload nginx`.
+- `/api/admin/...` 만 404 이고 Node(8888) 최신 server/index.mjs 가 아니면: ilkkun-node 재시작.
+
+## 증상: nginx -t 가 unknown directive "﻿#" (파일 맨 앞이나 주석 줄)
+
+- UTF-8 BOM 이 들어간 경우. scp 로 conf 전송하거나, 서버에서 BOM 제거 후 다시 `nginx -t`.

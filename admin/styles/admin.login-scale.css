@@ -1,0 +1,90 @@
+/*
+ * 로그인 본문(카드·폼·푸터): ×0.77 (이전 0.7 대비 10% 확대).
+ * 로고만 별도 ×0.9 → admin-login-logo-scale-90
+ */
+
+#admin-login-scope .admin-login-scale-70 {
+  zoom: 0.77;
+}
+
+@supports not (zoom: 0.77) {
+  #admin-login-scope .admin-login-scale-70 {
+    transform: scale(0.77);
+    transform-origin: center center;
+  }
+}
+
+#admin-login-scope .admin-login-logo-scale-90 {
+  zoom: 0.9;
+}
+
+@supports not (zoom: 0.9) {
+  #admin-login-scope .admin-login-logo-scale-90 {
+    transform: scale(0.9);
+    transform-origin: center center;
+  }
+}
+
+/* 아이디·비밀번호 단계와 OTP 단계 — 동일 카드·폼 높이 */
+#admin-login-scope .admin-login-card {
+  box-sizing: border-box;
+  display: flex;
+  width: 100%;
+  min-height: 32rem;
+  flex-direction: column;
+}
+
+#admin-login-scope .admin-login-form {
+  display: flex;
+  min-height: 17.5rem;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+#admin-login-scope .admin-login-field-input {
+  box-sizing: border-box;
+  height: 3rem;
+  min-height: 3rem;
+  max-height: 3rem;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: rgb(0 0 0 / 0.4);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #fff;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+#admin-login-scope .admin-login-field-input:focus {
+  border-color: rgb(6 182 212 / 0.5);
+  box-shadow: 0 0 15px rgb(6 182 212 / 0.2);
+}
+
+#admin-login-scope .admin-login-field-input--icon {
+  padding-left: 2.75rem;
+  padding-right: 1rem;
+}
+
+#admin-login-scope .admin-login-field-input--otp {
+  padding-left: 1rem;
+  padding-right: 1rem;
+  text-align: center;
+  letter-spacing: 0.35em;
+}
+
+#admin-login-scope .admin-login-btn-primary {
+  box-sizing: border-box;
+  height: 3.5rem;
+  min-height: 3.5rem;
+  width: 100%;
+}
+
+#admin-login-scope .admin-login-btn-secondary {
+  box-sizing: border-box;
+  height: 3.5rem;
+  min-height: 3.5rem;
+  width: 100%;
+}

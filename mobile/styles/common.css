@@ -1,0 +1,202 @@
+
+      :root {
+        --color-cyan-glow: rgba(34, 211, 238, 0.6);
+        --color-purple-glow: rgba(168, 85, 247, 0.6);
+      }
+
+      body {
+        /* Pretendard를 최우선으로 적용하여 한글/영문 크기 부조화 해결 */
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', sans-serif;
+        background-color: #000000;
+        color: #ffffff;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      
+      /* 모든 입력 요소에도 폰트 상속 강제 */
+      button, input, textarea, select {
+        font-family: inherit;
+      }
+
+      /* --- [NEW] Global Image — 레이아웃만 (선명도·object-fit 은 #mobile-scope .ilk-sharp-media 규칙) --- */
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      
+      /* --- [모바일 전용] 스크롤바 완벽 제거 --- */
+      /* 유틸리티 클래스 정의 (명시적 사용 시) */
+      .scrollbar-hide {
+          -ms-overflow-style: none !important; /* IE and Edge */
+          scrollbar-width: none !important; /* Firefox */
+      }
+      .scrollbar-hide::-webkit-scrollbar {
+          display: none !important;
+          width: 0 !important;
+          height: 0 !important;
+          background: transparent !important;
+      }
+
+      /* #mobile-scope 내부 모든 요소에 대해 스크롤바 숨김 강제 */
+      #mobile-scope * {
+          -ms-overflow-style: none !important; /* IE and Edge */
+          scrollbar-width: none !important; /* Firefox */
+      }
+      
+      #mobile-scope *::-webkit-scrollbar {
+          display: none !important;
+          width: 0 !important;
+          height: 0 !important;
+          background: transparent !important;
+      }
+
+      /* Custom Scrollbar (PC Admin용) - 스크롤바 숨김 처리 */
+      #admin-scope .custom-scrollbar {
+          -ms-overflow-style: none; /* IE and Edge */
+          scrollbar-width: none; /* Firefox */
+      }
+      #admin-scope .custom-scrollbar::-webkit-scrollbar {
+          display: none; /* 크롬, 사파리 등 WebKit 브라우저 */
+          width: 0;
+          height: 0;
+      }
+
+      /* --- Radar & Logo Animations --- */
+      @keyframes radar-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+
+      @keyframes radar-scan {
+        0% { transform: translateY(-100%); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(100%); opacity: 0; }
+      }
+
+      /**
+       * 심부름 자동배차 라벨 칸 — 점멸 없음(ON 시 화면 깜빡임 방지).
+       */
+      .errand-ai-label-box {
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+      .errand-ai-label-box[data-live='1'] {
+        border-color: rgba(253, 224, 71, 0.55);
+      }
+      .errand-ai-digital-label {
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      }
+
+      @keyframes blip-flash {
+        0%, 100% { opacity: 0.2; transform: scale(1); }
+        50% { opacity: 1; transform: scale(1.5); }
+      }
+
+      @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes pulse-slow { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.7; transform: scale(1.05); } }
+      
+      @keyframes arrowFlash {
+          0% { opacity: 0.1; transform: scale(0.8) translateZ(0); }
+          50% { opacity: 1.0; transform: scale(1.1) translateZ(0); filter: brightness(1.5); }
+          100% { opacity: 0.1; transform: scale(0.8) translateZ(0); }
+      }
+
+      /* --- [NEW] Golden Light Flow Animation (Snake Border Effect) --- */
+      /* 오른쪽 라인: 위에서 아래로 (0도 -> 180도) */
+      @keyframes spin-flow-right {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(180deg); }
+      }
+      
+      /* 왼쪽 라인: 위에서 아래로 (0도 -> -180도) */
+      @keyframes spin-flow-left {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(-180deg); }
+      }
+
+      /* 대기중: 시안 컬러, 테두리와 그림자만 반짝임 */
+      @keyframes cyan-pulse-steady {
+          0%, 100% { border-color: rgba(6, 182, 212, 0.3); box-shadow: 0 0 5px rgba(6, 182, 212, 0.1); }
+          50% { border-color: rgba(6, 182, 212, 0.8); box-shadow: 0 0 15px rgba(6, 182, 212, 0.3); }
+      }
+
+      /* --- 메뉴 3탭(목록·매칭·채팅) 좌우 전환 슬라이드 --- */
+      @keyframes menuTabSlideInRight {
+        from { opacity: 0.001; transform: translate3d(22px, 0, 0); }
+        to   { opacity: 1;     transform: translate3d(0, 0, 0); }
+      }
+      @keyframes menuTabSlideInLeft {
+        from { opacity: 0.001; transform: translate3d(-22px, 0, 0); }
+        to   { opacity: 1;     transform: translate3d(0, 0, 0); }
+      }
+      @keyframes menuTabFadeIn {
+        from { opacity: 0.35; }
+        to   { opacity: 1; }
+      }
+      .menu-tab-slide-right { animation: menuTabSlideInRight 240ms cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform, opacity; }
+      .menu-tab-slide-left  { animation: menuTabSlideInLeft  240ms cubic-bezier(0.22, 0.61, 0.36, 1); will-change: transform, opacity; }
+      .menu-tab-fade        { animation: menuTabFadeIn 200ms ease-out; }
+      @media (prefers-reduced-motion: reduce) {
+        .menu-tab-slide-right, .menu-tab-slide-left, .menu-tab-fade { animation: none; }
+      }
+
+      /* --- 등록 모달 — 즉시 뜸·깜박 완화(오버레이만 페이드) --- */
+      @keyframes registerModalOverlayIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      .register-modal-overlay-enter {
+        animation: registerModalOverlayIn 220ms ease-out;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .register-modal-overlay-enter { animation: none; }
+      }
+
+      /* --- [Brand Logo Design] 일꾼 로고 그래픽 디자인 강화 (Clean Version) --- */
+      :where(#mobile-scope,#admin-scope) .font-brand { 
+        font-family: 'Black Han Sans', sans-serif !important; 
+        letter-spacing: -0.06em;
+        /* 기존의 그라디언트 및 그림자 제거 -> 솔리드 화이트로 변경하여 가독성 확보 */
+        color: #ffffff;
+        background: none;
+        -webkit-text-fill-color: #ffffff;
+        filter: none;
+        -webkit-text-stroke: 0;
+        position: relative;
+        z-index: 10;
+        font-size: 1.2em; 
+      }
+      
+      :where(#mobile-scope,#admin-scope) .font-mono-num { font-family: 'Orbitron', monospace; }
+      
+      :where(#mobile-scope,#admin-scope) .glass-panel {
+        background: rgba(15, 23, 42, 0.6);
+        backdrop-filter: blur(12px);
+        border: 2px solid rgba(255, 255, 255, 0.22);
+      }
+
+      /* 대기중·구인중·구직중 / 매칭중 — 글자만 색·굵기. filter·shadow·테두리 애니 없음 */
+      @keyframes listing-status-text-opacity {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.78; }
+      }
+      .listing-status-text-waiting {
+        display: inline-block;
+        font-weight: 800;
+        color: #a5f3fc;
+        animation: listing-status-text-opacity 3.2s ease-in-out infinite;
+      }
+      .listing-status-text-matching {
+        display: inline-block;
+        font-weight: 800;
+        color: #fde68a;
+        animation: listing-status-text-opacity 2.8s ease-in-out infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .listing-status-text-waiting,
+        .listing-status-text-matching {
+          animation: none;
+        }
+      }

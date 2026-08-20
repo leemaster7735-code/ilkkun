@@ -1,0 +1,71 @@
+================================================================================
+신 서버(175.126.82.222) — 모바일 /mobile + PC admin + API 구조 (구 서버와 동일)
+================================================================================
+
+[0] 구 서버에서 설정 백업 (SSH: root@114.202.247.191)
+    이 저장소의 deploy/export-old-server.sh 를 구 서버에 올리거나, 내용을 붙여넣어 실행:
+      bash export-old-server.sh
+    생성된 ~/ilkkun-old-server-export.tar.gz 를 PC로 받아 둠:
+      scp root@114.202.247.191:~/ilkkun-old-server-export.tar.gz .
+
+[1] 카페24 DNS
+    ilkkun.store / www / admin → A 레코드 175.126.82.222
+    반영 대기(수십 분~1시간 가능)
+
+[2] 신 서버(SSH root@175.126.82.222) — 패키지·디렉터리
+    sudo apt update && sudo apt install -y nginx ufw
+    sudo mkdir -p /var/www/ilkkun-web/mobile /var/www/ilkkun-admin
+    sudo chown -R root:root /var/www/ilkkun-web /var/www/ilkkun-admin
+
+[3] Nginx 설정
+    PC에서 admin/deploy/nginx-ilkkun-sites.conf 를 신 서버에 복사 후:
+    sudo cp nginx-ilkkun-sites.conf /etc/nginx/sites-available/ilkkun
+    sudo ln -sf /etc/nginx/sites-available/ilkkun /etc/nginx/sites-enabled/ilkkun
+    sudo rm -f /etc/nginx/sites-enabled/default
+    sudo nginx -t && sudo systemctl reload nginx
+
+[4] 방화벽
+    sudo ufw allow OpenSSH
+    sudo ufw allow 'Nginx HTTP'
+    sudo ufw allow 'Nginx HTTPS'
+    sudo ufw --force enable
+
+[5] PC에서 빌드·업로드 — 모바일 (https://ilkkun.store/mobile/)
+    cd C:\ilkkun\mobile
+    npm ci
+    npm run build
+    dist\ 안의 모든 파일 → 서버 /var/www/ilkkun-web/mobile/
+    예:
+      scp -r C:\ilkkun\mobile\dist\* root@175.126.82.222:/var/www/ilkkun-web/mobile/
+
+[6] PC에서 빌드·업로드 — PC 관리자 (https://admin.ilkkun.store/)
+    cd C:\ilkkun\admin
+    npm ci
+    npm run build
+      scp -r C:\ilkkun\admin\dist\* root@175.126.82.222:/var/www/ilkkun-admin/
+
+[7] Node API (구 서버와 동일하게 127.0.0.1:8888)
+    mobile/server (index.mjs) — 구 서버 export tarball 안의 경로·systemd·pm2 설정을 참고해
+    신 서버에 동일하게 복제. (MSSQL 연결 문자열은 카페24 DB 호스트/계정 그대로)
+    API 기동 후:
+      curl -sI http://127.0.0.1:8888/
+
+[8] HTTPS
+    sudo apt install -y certbot python3-certbot-nginx
+    sudo certbot --nginx -d ilkkun.store -d www.ilkkun.store -d admin.ilkkun.store
+
+[9] 확인
+    https://ilkkun.store/mobile/
+    https://admin.ilkkun.store/
+
+================================================================================
+경로 요약
+================================================================================
+  모바일 Web dist  → /var/www/ilkkun-web/mobile/
+  PC 관리자 dist   → /var/www/ilkkun-admin/
+  API              → 127.0.0.1:8888 (프록시 /api/)
+
+================================================================================
+mobile/scripts/push-dist-flat-to-server.ps1 사용 시
+  -RemotePath 를 "/var/www/ilkkun-web/mobile" 로 지정
+  예: .\scripts\push-dist-flat-to-server.ps1 -Target root@175.126.82.222 -RemotePath "/var/www/ilkkun-web/mobile"

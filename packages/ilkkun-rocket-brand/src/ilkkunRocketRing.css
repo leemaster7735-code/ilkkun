@@ -1,0 +1,175 @@
+/** PC 관리자·모바일 — 단일 SVG 로고 (회전은 CSS, React 훅 최소화) */
+@keyframes ilkkun-rocket-ring-flow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.ilkkun-rocket-logo {
+  position: relative;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: block;
+  line-height: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.ilkkun-rocket-logo--clickable {
+  cursor: pointer;
+}
+
+/* PC 관리자 사이드바 — 일꾼 글자 옆 (48×48) */
+.ilkkun-rocket-logo--admin-sidebar {
+  width: 3rem;
+  height: 3rem;
+  max-width: 3rem;
+  max-height: 3rem;
+}
+
+.ilkkun-rocket-logo--admin-login {
+  width: 9rem;
+  height: 9rem;
+  max-width: 9rem;
+  max-height: 9rem;
+}
+
+@media (min-width: 640px) {
+  .ilkkun-rocket-logo--admin-login {
+    width: 9.9rem;
+    height: 9.9rem;
+    max-width: 9.9rem;
+    max-height: 9.9rem;
+  }
+}
+
+.ilkkun-rocket-logo--mobile-topbar {
+  width: 2.75rem;
+  height: 2.75rem;
+  max-width: 2.75rem;
+  max-height: 2.75rem;
+}
+
+.ilkkun-rocket-logo--mobile-topbar .ilkkun-rocket-logo__ring-spin,
+.ilkkun-rocket-logo--mobile-hero .ilkkun-rocket-logo__ring-spin,
+html[data-low-power] .ilkkun-rocket-logo__ring-spin,
+.ilkkun-native-shell .ilkkun-rocket-logo__ring-spin {
+  animation: none !important;
+  transform: rotate(-135deg);
+  will-change: auto !important;
+}
+
+/* 로그인·역할선택 히어로 — 상단바와 동일(정지·빨강 12시) */
+.ilkkun-rocket-logo--ring-static-top .ilkkun-rocket-logo__ring-spin {
+  animation: none !important;
+  transform: rotate(-135deg);
+  will-change: auto;
+}
+
+.ilkkun-rocket-logo--mobile-hero {
+  width: 7rem;
+  height: 7rem;
+  max-width: 7rem;
+  max-height: 7rem;
+}
+
+.ilkkun-rocket-logo__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  shape-rendering: geometricPrecision;
+}
+
+/* 3장 레이어를 정확히 겹친다(베이스·회전 링·코어) */
+.ilkkun-rocket-logo__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/*
+ * 회전은 SVG <g> 가 아니라 HTML div 에 적용한다.
+ * will-change/translateZ 로 합성(GPU) 레이어로 승격되어, 클릭·내비게이션으로
+ * 메인 스레드가 잠시 바빠져도 회전이 멈추거나 끊기지 않고 일정하게 돈다.
+ */
+.ilkkun-rocket-logo__ring-spin {
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  animation: ilkkun-rocket-ring-flow 6s linear infinite;
+}
+
+.ilkkun-rocket-logo__hero-wrap {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ilkkun-rocket-logo__hero-slot {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.ilkkun-rocket-logo__hero-slot--admin-login {
+  width: 9rem;
+  height: 9rem;
+}
+
+@media (min-width: 640px) {
+  .ilkkun-rocket-logo__hero-slot--admin-login {
+    width: 9.9rem;
+    height: 9.9rem;
+  }
+}
+
+.ilkkun-rocket-logo__hero-slot--mobile {
+  width: 7rem;
+  height: 7rem;
+}
+
+.ilkkun-rocket-logo__hero-line {
+  margin-top: 0.5rem;
+  height: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, transparent, rgba(34, 211, 238, 0.75), transparent);
+}
+
+.ilkkun-rocket-logo__hero-line--admin {
+  width: 3.5rem;
+}
+
+.ilkkun-rocket-logo__hero-line--mobile {
+  width: 10rem;
+  max-width: 85vw;
+  background: linear-gradient(to right, transparent, rgba(34, 211, 238, 0.7), transparent);
+}
+
+.ilkkun-rocket-logo__sidebar-wrap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.ilkkun-rocket-logo__sidebar-row {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ilkkun-rocket-logo__ring-spin {
+    animation: none !important;
+  }
+}

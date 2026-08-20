@@ -1,0 +1,45 @@
+/** APK/WebView: Native Map slot — WebView 투명·터치 패스스루 */
+.ilkkun-native-shell .ilkkun-native-map-slot {
+  background: transparent !important;
+}
+.ilkkun-native-shell .ilkkun-native-map-host {
+  background: transparent !important;
+}
+/** Native Map underlay 해제 후 WebView·본문 배경 복구 */
+.ilkkun-native-shell,
+.ilkkun-native-shell body,
+.ilkkun-native-shell #root {
+  background-color: #020617 !important;
+}
+.ilkkun-native-shell .ilkkun-errand-page-shell {
+  background-color: #020617;
+}
+.ilkkun-native-shell .recruit-match-gold-border,
+.ilkkun-native-shell .recruit-detail-match-border-soft,
+.ilkkun-native-shell .ilkkun-auction-live-gear,
+.ilkkun-native-shell .ilkkun-map-host .match-route-flow-line {
+  animation: none !important;
+}
+/** 목록 카드 무한 반짝임 — APK WebView GPU 정지(duration 만 줄이면 합성이 계속됨) */
+.ilkkun-native-shell .match-border-blink,
+.ilkkun-native-shell .recruit-progress-accent-blink,
+.ilkkun-native-shell .recruit-progress-now-dot,
+.ilkkun-native-shell .recruit-progress-shimmer-bar,
+.ilkkun-native-shell .match-border-blink.recruit-match-action-blink {
+  animation: none !important;
+  animation-play-state: paused !important;
+}
+.ilkkun-native-shell .listing-status-text-waiting,
+.ilkkun-native-shell .listing-status-text-matching,
+.ilkkun-native-shell .guin-status-text-sparkle-idle,
+.ilkkun-native-shell .guin-status-text-sparkle-waiting,
+.ilkkun-native-shell .guin-status-text-sparkle-matching {
+  animation: none !important;
+}
+.ilkkun-native-shell [style*='infinite'] {
+  animation: none !important;
+  animation-play-state: paused !important;
+}
+.ilkkun-native-shell .match-route-flow-line {
+  animation: none !important;
+}

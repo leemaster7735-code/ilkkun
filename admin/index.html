@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <!-- ILKKUN_ADMIN_REACT_DIST: Vite 빌드 산출물. 모바일 repo의 admin.html(정적 도구)과 혼동 금지 — 배포 시 dist/ 전체를 ilkkun-admin 웹루트에만 올리세요. -->
+    <!-- 브라우저에 process 없음 → @google/genai 등 번들 ReferenceError 방지 -->
+    <script>
+      (function () {
+        if (typeof globalThis.process === 'undefined') {
+          globalThis.process = {
+            env: {},
+            versions: { node: '20.11.0' },
+            platform: 'browser',
+            arch: 'x64',
+            version: 'v20.11.0',
+          };
+        }
+      })();
+    </script>
+    <!--
+      ⚠️ Admin SW 킬-스위치 자동 트리거.
+         이전 admin 빌드들이 cache-first SW 로 index.html 과 *.js/*.css 를
+         캐시해 *새 배포가 즉시 반영되지 않는* 문제가 있었습니다.
+         (예: Edge 에서 폰트 / 레이아웃 변경이 안 보임)
+         관리자는 운영 도구이므로 *항상 최신* 이 안전 → SW·캐시를 *완전 제거* 합니다.
+         이 스크립트는 페이지가 *새로 로드될 때* 한 번 실행되어:
+           1) 이미 등록된 모든 SW 를 unregister
+           2) 모든 cache.* 항목 삭제
+         로 복구합니다. 이후부터는 일반 SPA 처럼 새로고침 즉시 반영.
+    -->
+    <script>
+      (function () {
+        try {
+          if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              regs.forEach(function (reg) {
+                try {
+                  reg.unregister();
+                } catch (_e) {
+                  /* ignore */
+                }
+              });
+            });
+          }
+          if (typeof caches !== 'undefined' && caches.keys) {
+            caches.keys().then(function (keys) {
+              keys.forEach(function (k) {
+                try {
+                  caches.delete(k);
+                } catch (_e) {
+                  /* ignore */
+                }
+              });
+            });
+          }
+        } catch (_e) {
+          /* ignore */
+        }
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 배포 직후 구 HTML 캐시 완화(브라우저 HTTP 캐시 / 프록시 힌트) — 모바일과 동일 정책 -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <!-- 운영: 빌드 VITE_* 가 비었을 때만 사용. content = 서버 ILKKUN_ADMIN_TOKEN 과 동일(HTML에 노출 — URL 접근 제한 권장). 비우면 무시. -->
+    <meta name="ilkkun-admin-api-bearer" content="" />
+    <script>
+      (function () {
+        try {
+          var el = document.querySelector('meta[name="ilkkun-admin-api-bearer"]');
+          var t = el && String(el.getAttribute('content') || '').trim();
+          if (t) sessionStorage.setItem('ilkkun_admin_api_bearer', t);
+        } catch (_e) {
+          /* ignore */
+        }
+      })();
+    </script>
+    <title>ilkkun - admin</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+    </style>
+
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#1b1e23" />
+
+    <!--
+      Tailwind: Vite 빌드 (vite.config.ts 의 tailwindcss() 플러그인) 가
+      모든 utility 를 정적 CSS 로 처리합니다. CDN script 는 *제거* 됨.
+      이전 cdn.tailwindcss.com (runtime JIT) 은 Chrome/Edge 타이밍 차이의
+      잠재적 깜빡임 원인이라, 모바일과 동일한 build-time 처리로 일치시킵니다.
+    -->
+
+    <!-- Gugi: Vite `index.css` → @fontsource/gugi (빌드에 woff2 포함). Google CDN 제거 — fonts.gstatic 404 방지 -->
+    <!-- CSS는 main.tsx → index.css 단일 진입만 사용 (link 중복 시 로켓 링·테마 이중 적용) -->
+    <!-- Vite transformIndexHtml: NCP Client ID 있으면 아래에 maps.js + window 주입 -->
+    <!--__VITE_INJECT_NAVER_MAPS__-->
+  </head>
+  <body>
+    <script>
+      (function () {
+        var shown = false;
+        function showBootWarning() {
+          if (shown) return;
+          var root = document.getElementById('root');
+          if (!root || (root.innerHTML && root.innerHTML.trim() !== '')) return;
+          shown = true;
+          root.innerHTML =
+            '<div style="min-height:100vh;background:linear-gradient(165deg,#1a1d24 0%,#0f1116 100%);color:#c8d0dc;padding:16px;font:14px/1.4 monospace;white-space:pre-wrap">' +
+            'BOOT WARNING ⚠️\n\n' +
+            '엔트리 JS 번들이 늦게 오거나(느린망), /assets/*.js 404·캐시 불일치일 때 이 메시지가 뜰 수 있습니다.\n\n' +
+            '1) F12 → Network → index-*.js 가 200 인지 확인\n' +
+            '2) F12 → Console 에러 확인\n' +
+            '3) 캐시 강력 새로고침(Ctrl+Shift+R) 또는 시크릿 창\n' +
+            '4) 서버에 dist 전체 동기화(rsync --delete) 후 nginx reload\n\n' +
+            '현재 URL: ' +
+            location.href +
+            '</div>';
+        }
+        /* 첫 페인트 전 번들만 받는 동안은 root가 비어 있음 → 너무 짧은 타임아웃은 오탐 */
+        window.addEventListener('load', function () {
+          setTimeout(showBootWarning, 4000);
+        });
+        setTimeout(showBootWarning, 12000);
+      })();
+    </script>
+
+    <script type="module">
+      window.addEventListener('error', (e) => {
+        const msg = (e && (e.error?.stack || e.error?.message || e.message)) || String(e);
+        const root = document.getElementById('root');
+        if (root && (!root.innerHTML || root.innerHTML.trim() === '')) {
+          root.innerHTML = `<div style="min-height:100vh;background:linear-gradient(165deg,#1a1d24 0%,#0f1116 100%);color:#c8d0dc;padding:16px;font:14px/1.4 monospace;white-space:pre-wrap">MODULE ERROR ❌\n\n${msg}</div>`;
+        }
+      });
+      window.addEventListener('unhandledrejection', (e) => {
+        const msg = (e && (e.reason?.stack || e.reason?.message || e.reason)) || String(e);
+        const root = document.getElementById('root');
+        if (root && (!root.innerHTML || root.innerHTML.trim() === '')) {
+          root.innerHTML = `<div style="min-height:100vh;background:linear-gradient(165deg,#1a1d24 0%,#0f1116 100%);color:#c8d0dc;padding:16px;font:14px/1.4 monospace;white-space:pre-wrap">UNHANDLED REJECTION ❌\n\n${msg}</div>`;
+        }
+      });
+    </script>
+
+    <div id="root" style="min-height:100vh"></div>
+    <script type="module" src="/main.tsx"></script>
+  </body>
+</html>

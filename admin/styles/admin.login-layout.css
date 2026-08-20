@@ -1,0 +1,118 @@
+/*
+ * 로그인 화면 레이아웃 — px 고정 (Chrome·Edge 동일 박스 크기).
+ * Tailwind rem 유틸(max-w-md, p-6, h-12…)은 html/rem 기준이 브라우저·OS 설정에 따라 달라질 수 있음.
+ */
+
+#admin-login-scope,
+#admin-login-scope * {
+  box-sizing: border-box;
+}
+
+#admin-login-scope .admin-login-shell {
+  width: 448px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 32px 24px;
+}
+
+@media (min-width: 640px) {
+  #admin-login-scope .admin-login-shell {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+}
+
+#admin-login-scope .admin-login-card {
+  padding: 24px;
+  border-radius: 16px;
+}
+
+@media (min-width: 640px) {
+  #admin-login-scope .admin-login-card {
+    padding: 32px;
+  }
+}
+
+#admin-login-scope .admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+#admin-login-scope .admin-login-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+#admin-login-scope .admin-login-input {
+  height: 48px !important;
+  min-height: 48px !important;
+  max-height: 48px !important;
+  line-height: 48px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+#admin-login-scope input.admin-login-input,
+#admin-login-scope textarea.admin-login-input,
+#admin-login-scope select.admin-login-input {
+  line-height: 48px !important;
+}
+
+#admin-login-scope .admin-login-input--icon {
+  padding-left: 44px !important;
+}
+
+#admin-login-scope .admin-login-btn-primary {
+  height: 56px !important;
+  min-height: 56px !important;
+  max-height: 56px !important;
+  line-height: 56px !important;
+}
+
+#admin-login-scope .admin-login-btn-secondary {
+  height: 40px !important;
+  min-height: 40px !important;
+  line-height: 40px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+#admin-login-scope button.admin-login-btn-primary {
+  line-height: 56px !important;
+}
+
+#admin-login-scope button.admin-login-btn-secondary {
+  line-height: 40px !important;
+}
+
+#admin-login-scope .admin-login-hero-wrap {
+  width: 160px;
+  height: 160px;
+  max-width: 160px;
+  max-height: 160px;
+  flex-shrink: 0;
+}
+
+#admin-login-scope .admin-login-hero-ring {
+  width: 160px !important;
+  height: 160px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
+  min-width: 160px !important;
+  min-height: 160px !important;
+}
+
+#admin-login-scope .admin-login-divider {
+  margin-top: 10px;
+  width: min(100%, 224px);
+  height: 1px;
+}
+
+#admin-login-scope .admin-login-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}

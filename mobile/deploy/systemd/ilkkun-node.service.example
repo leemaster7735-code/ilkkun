@@ -1,0 +1,21 @@
+# /etc/systemd/system/ilkkun-node.service
+# sudo cp ilkkun-node.service.example /etc/systemd/system/ilkkun-node.service
+# 경로·User·EnvironmentFile 을 서버에 맞게 수정 후:
+# sudo systemctl daemon-reload && sudo systemctl enable --now ilkkun-node
+
+[Unit]
+Description=Ilkkun Node API (Express)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/ilkkun-mobile
+EnvironmentFile=/var/www/ilkkun-mobile/.env
+ExecStart=/usr/bin/node server/index.mjs
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

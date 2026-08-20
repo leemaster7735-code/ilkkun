@@ -1,0 +1,20 @@
+# /etc/systemd/system/ilkkun-api.service
+# sudo cp ilkkun-api.service.example /etc/systemd/system/ilkkun-api.service
+# JAR 경로·User·JAVA 옵션 수정 후:
+# sudo systemctl daemon-reload && sudo systemctl enable --now ilkkun-api
+
+[Unit]
+Description=Ilkkun Spring API
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/ilkkun-api
+ExecStart=/usr/bin/java -jar /var/www/ilkkun-api/ilkkun-api-0.0.1-SNAPSHOT.jar
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

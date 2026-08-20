@@ -1,0 +1,1208 @@
+/**
+ * 일꾼 고객지원 센터 — Nexus 베셀 (고급·미래지향 메시지 컨테이너)
+ */
+
+@keyframes ilk-nexus-chrome-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+@keyframes ilk-nexus-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+@keyframes ilk-nexus-scan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.06;
+  }
+  80% {
+    opacity: 0.06;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+/* —— 외벽 베셀 —— */
+.ilk-nexus-vessel {
+  position: relative;
+  isolation: isolate;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  /* 부모에서 bg-transparent 등이 오면에도 본체 톤 유지 */
+  background-color: #050a12 !important;
+  background-image: radial-gradient(ellipse 110% 70% at 50% -25%, rgba(34, 211, 238, 0.14), transparent 55%),
+    radial-gradient(ellipse 55% 45% at 95% 15%, rgba(99, 102, 241, 0.12), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 5% 85%, rgba(59, 130, 246, 0.08), transparent 45%),
+    linear-gradient(172deg, #03060c 0%, #0a1220 38%, #060a12 100%);
+  border-left: 3px solid rgba(34, 211, 238, 0.45);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(34, 211, 238, 0.18),
+    0 0 60px rgba(34, 211, 238, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 16px rgba(0, 0, 0, 0.45);
+}
+
+.ilk-nexus-vessel--purple {
+  border-left-color: rgba(196, 181, 253, 0.55);
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.58),
+    0 0 0 1px rgba(168, 85, 247, 0.22),
+    0 0 60px rgba(168, 85, 247, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 -2px 16px rgba(0, 0, 0, 0.45);
+}
+
+/* 모서리 코너 브래킷 */
+.ilk-nexus-vessel::before,
+.ilk-nexus-vessel::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  pointer-events: none;
+  z-index: 6;
+  border-radius: 2px;
+}
+.ilk-nexus-vessel::before {
+  left: 10px;
+  top: 10px;
+  border-right: none;
+  border-bottom: none;
+}
+.ilk-nexus-vessel::after {
+  right: 10px;
+  bottom: 10px;
+  border-left: none;
+  border-top: none;
+}
+
+.ilk-nexus-vessel--purple::before,
+.ilk-nexus-vessel--purple::after {
+  border-color: rgba(192, 132, 252, 0.35);
+}
+
+.ilk-nexus-lights {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: linear-gradient(rgba(34, 211, 238, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.28;
+  mask-image: linear-gradient(180deg, black 0%, black 65%, transparent 100%);
+}
+
+.ilk-nexus-lights::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(34, 211, 238, 0.03) 50%, transparent 100%);
+  animation: ilk-nexus-scan 9s ease-in-out infinite;
+}
+
+.ilk-nexus-chrome {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* —— 헤더 HUD —— */
+.ilk-nexus-head {
+  flex-shrink: 0;
+  position: relative;
+  padding: 14px 14px 12px;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.1);
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(8, 12, 22, 0.45) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.ilk-nexus-head::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(34, 211, 238, 0.5),
+    rgba(99, 102, 241, 0.45),
+    rgba(34, 211, 238, 0.35),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: ilk-nexus-chrome-flow 8s linear infinite;
+  opacity: 0.75;
+}
+
+.ilk-nexus-hud {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding: 4px 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.ilk-nexus-hud span {
+  display: block;
+  width: 3px;
+  border-radius: 1px;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.9), rgba(99, 102, 241, 0.5));
+  animation: ilk-nexus-pulse-soft 1.6s ease-in-out infinite;
+}
+.ilk-nexus-hud span:nth-child(1) {
+  height: 8px;
+  animation-delay: 0s;
+}
+.ilk-nexus-hud span:nth-child(2) {
+  height: 12px;
+  animation-delay: 0.15s;
+}
+.ilk-nexus-hud span:nth-child(3) {
+  height: 16px;
+  animation-delay: 0.3s;
+}
+
+/* —— 피드 패널 —— */
+.ilk-nexus-feed-wrap {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  margin: 0 10px;
+  margin-top: 10px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(6, 10, 18, 0.55) 0%, rgba(3, 6, 12, 0.75) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 -8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.ilk-nexus-feed {
+  position: relative;
+  height: 100%;
+  min-height: 280px;
+  overflow-y: auto;
+  padding: 18px 16px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+}
+.ilk-nexus-feed::-webkit-scrollbar {
+  width: 5px;
+}
+.ilk-nexus-feed::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.22);
+  border-radius: 4px;
+}
+
+.ilk-nexus-spine {
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(34, 211, 238, 0.35) 12%,
+    rgba(99, 102, 241, 0.25) 50%,
+    rgba(34, 211, 238, 0.2) 88%,
+    transparent
+  );
+  opacity: 0.55;
+  pointer-events: none;
+}
+@media (max-width: 639px) {
+  .ilk-nexus-spine {
+    display: none;
+  }
+}
+
+.ilk-nexus-stack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding-left: 0;
+}
+@media (min-width: 640px) {
+  .ilk-nexus-stack {
+    padding-left: 1.25rem;
+  }
+}
+
+.ilk-nexus-empty {
+  text-align: center;
+  padding: 2.5rem 1rem;
+  border-radius: 14px;
+  border: 1px dashed rgba(34, 211, 238, 0.15);
+  background: rgba(0, 0, 0, 0.2);
+}
+.ilk-nexus-empty p:first-child {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.88);
+}
+.ilk-nexus-empty p:last-child {
+  margin: 0.5rem 0 0;
+  font-size: 0.7rem;
+  color: rgba(148, 163, 184, 0.65);
+}
+
+/* —— 말풍선 카드 —— */
+.ilk-nexus-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.625rem;
+}
+.ilk-nexus-meta--end {
+  justify-content: flex-end;
+}
+
+.ilk-nexus-bubble {
+  max-width: 88%;
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  word-break: break-word;
+  white-space: pre-wrap;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+@media (min-width: 640px) {
+  .ilk-nexus-bubble {
+    max-width: 90%;
+  }
+}
+.ilk-nexus-bubble:hover {
+  transform: translateY(-1px);
+}
+
+.ilk-nexus-bubble--me {
+  background: linear-gradient(148deg, rgba(8, 145, 178, 0.95) 0%, rgba(6, 95, 130, 0.98) 100%);
+  color: #fff;
+  border: 1px solid rgba(103, 232, 249, 0.28);
+  box-shadow: 0 6px 28px rgba(6, 182, 212, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-bottom-right-radius: 6px;
+}
+
+.ilk-nexus-bubble--peer {
+  background: linear-gradient(165deg, rgba(30, 41, 59, 0.75) 0%, rgba(15, 23, 42, 0.9) 100%);
+  color: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-bottom-left-radius: 6px;
+}
+
+.ilk-nexus-bubble-ai-wrap {
+  max-width: 88%;
+  padding: 1px;
+  border-radius: 17px;
+  background: linear-gradient(
+    125deg,
+    rgba(34, 211, 238, 0.55),
+    rgba(168, 85, 247, 0.45),
+    rgba(59, 130, 246, 0.5),
+    rgba(34, 211, 238, 0.55)
+  );
+  background-size: 260% 260%;
+  animation: ilk-nexus-chrome-flow 10s ease infinite;
+  box-shadow: 0 0 32px rgba(34, 211, 238, 0.12);
+}
+@media (min-width: 640px) {
+  .ilk-nexus-bubble-ai-wrap {
+    max-width: 82%;
+  }
+}
+
+.ilk-nexus-bubble--ai {
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  word-break: break-word;
+  white-space: pre-wrap;
+  background: rgba(10, 14, 24, 0.94);
+  color: rgba(236, 254, 255, 0.95);
+  border-bottom-left-radius: 6px;
+}
+
+/* 이미지가 있을 때 말풍선을 넓혀 작은 썸네일에 묶이지 않게 */
+.ilk-nexus-bubble.ilk-nexus-bubble--has-gallery {
+  max-width: min(96vw, 540px);
+}
+@media (min-width: 640px) {
+  .ilk-nexus-bubble.ilk-nexus-bubble--has-gallery {
+    max-width: min(94%, 600px);
+  }
+}
+
+.ilk-nexus-bubble-ai-wrap.ilk-nexus-bubble-ai-wrap--has-gallery {
+  max-width: min(96vw, 540px);
+}
+@media (min-width: 640px) {
+  .ilk-nexus-bubble-ai-wrap.ilk-nexus-bubble-ai-wrap--has-gallery {
+    max-width: min(94%, 600px);
+  }
+}
+
+.ilk-nexus-ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(103, 232, 249, 0.95);
+}
+
+.ilk-nexus-img-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.4rem;
+  overflow-x: auto;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+  padding-bottom: 0.15rem;
+  scrollbar-width: thin;
+}
+.ilk-nexus-img-row img {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* —— 입력 독 —— */
+.ilk-nexus-dock {
+  flex-shrink: 0;
+  padding: 6px 10px 12px;
+  position: relative;
+}
+
+.ilk-nexus-dock::before {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 8px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(34, 211, 238, 0.2), transparent 72%);
+  filter: blur(16px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ilk-nexus-compose-label {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.75);
+}
+.ilk-nexus-compose-hint {
+  font-size: 0.62rem;
+  color: rgba(100, 116, 139, 0.9);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+/* 「메시지」 오른쪽에 사진·이모티콘 인라인 */
+.ilk-nexus-slab-head-left {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.ilk-nexus-compose-inline-tools {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+}
+
+.ilk-nexus-compose-inline-tools .ilk-nexus-tool {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+/*
+ * 파일 첨부: label 이 input 을 직접 감쌈(for/id 불필요). opacity:0 은 일부 환경에서 히트/change 가 누락될 수 있음.
+ */
+.ilk-chat-file-in-label {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0.02;
+  cursor: pointer;
+  font-size: 16px;
+  pointer-events: auto;
+}
+
+.ilk-chat-file-in-label:disabled {
+  cursor: not-allowed;
+}
+
+.ilk-nexus-compose-inline-tools label.ilk-nexus-tool--file {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  overflow: visible;
+}
+
+.ilk-nexus-compose-shell {
+  position: relative;
+  z-index: 2;
+  border-radius: 16px;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.45),
+    rgba(99, 102, 241, 0.25),
+    rgba(34, 211, 238, 0.2)
+  );
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35), 0 0 36px rgba(34, 211, 238, 0.06);
+}
+
+.ilk-nexus-vessel--purple .ilk-nexus-compose-shell {
+  background: linear-gradient(
+    135deg,
+    rgba(192, 132, 252, 0.45),
+    rgba(99, 102, 241, 0.28),
+    rgba(244, 114, 182, 0.22)
+  );
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 0 48px rgba(168, 85, 247, 0.08);
+}
+
+.ilk-nexus-slab {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  border-radius: 18px;
+  background: linear-gradient(
+    172deg,
+    rgba(56, 73, 99, 0.42) 0%,
+    rgba(30, 41, 59, 0.82) 22%,
+    rgba(12, 18, 30, 0.96) 100%
+  );
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.1) inset,
+    0 -4px 14px rgba(0, 0, 0, 0.38) inset,
+    0 14px 36px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(34, 211, 238, 0.22),
+    0 0 36px rgba(34, 211, 238, 0.08);
+  transition: box-shadow 0.35s cubic-bezier(0.4, 0, 0.2, 1), transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.ilk-nexus-slab--v2 {
+  border-radius: 19px;
+  background: linear-gradient(
+    168deg,
+    rgba(22, 32, 48, 0.92) 0%,
+    rgba(12, 18, 30, 0.98) 45%,
+    rgba(6, 10, 18, 0.99) 100%
+  );
+}
+
+.ilk-nexus-slab-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding: 6px 12px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+.ilk-nexus-slab-head::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.ilk-nexus-slab-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 14px 16px 16px;
+}
+
+.ilk-nexus-slab-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.ilk-nexus-tool {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.35);
+  color: rgba(165, 243, 252, 0.88);
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ilk-nexus-tool:hover:not(:disabled) {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.12);
+  color: #ecfeff;
+  box-shadow: 0 0 20px rgba(34, 211, 238, 0.15);
+}
+
+.ilk-nexus-tool:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ilk-nexus-tool--on {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.18);
+  color: #f0fdfa;
+}
+
+.ilk-nexus-vessel--purple .ilk-nexus-tool {
+  color: rgba(233, 213, 255, 0.9);
+}
+
+.ilk-nexus-vessel--purple .ilk-nexus-tool:hover:not(:disabled) {
+  border-color: rgba(192, 132, 252, 0.5);
+  background: rgba(168, 85, 247, 0.15);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.12);
+}
+
+.ilk-nexus-vessel--purple .ilk-nexus-tool--on {
+  border-color: rgba(192, 132, 252, 0.55);
+  background: rgba(168, 85, 247, 0.2);
+}
+
+.ilk-nexus-attach-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* 입력 웰 안: 문장 입력란(흰 textarea) 바로 위에 썸네일 표시 */
+.ilk-nexus-attach-strip--in-well {
+  padding: 6px 4px 2px;
+  margin: 0;
+  border-bottom: none;
+  border-radius: 10px;
+  background: rgba(255, 251, 235, 0.45);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.ilk-nexus-vessel--purple .ilk-nexus-attach-strip--in-well {
+  background: rgba(15, 23, 42, 0.55);
+  border-color: rgba(167, 139, 250, 0.35);
+}
+
+.ilk-nexus-attach-chip {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(34, 211, 238, 0.2);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.ilk-nexus-attach-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ilk-nexus-attach-remove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #fff;
+  background: rgba(15, 23, 42, 0.82);
+  transition: background 0.15s ease;
+}
+
+.ilk-nexus-attach-remove:hover {
+  background: rgba(225, 29, 72, 0.95);
+}
+
+.ilk-nexus-input-well {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  margin: 12px 12px 14px;
+  padding: 12px 14px 14px;
+  border-radius: 16px;
+  background: radial-gradient(ellipse 80% 120% at 50% 0%, rgba(34, 211, 238, 0.06), transparent 55%),
+    linear-gradient(165deg, rgba(15, 23, 42, 0.55) 0%, rgba(2, 6, 14, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -12px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* 바깥: 슬랩과 맞춤(필요 시 거의 투명) */
+/* 메시지 입력 흰 박스(2줄·패딩·테두리 border-box)와 전송 버튼 동일 높이 — 전송은 이 px로 고정 */
+.ilk-nexus-input-well--paper {
+  --ilk-msg-field-outer: calc(2 * 1.45 * 0.875rem + 16px + 2px);
+  --ilk-compose-min-h: var(--ilk-msg-field-outer);
+  --ilk-launch-size: var(--ilk-msg-field-outer);
+  align-items: flex-end;
+  margin: 6px 10px 10px;
+  padding: 7px 9px;
+  gap: 9px;
+  background: transparent;
+  border: 1px solid rgba(51, 65, 85, 0.55);
+  box-shadow: none;
+}
+
+/* 텍스트 영역 + 첨부 미리보기를 한 덩어리로 */
+.ilk-nexus-compose-editor {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ilk-nexus-input-well--paper:focus-within {
+  border-color: rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.15);
+}
+
+.ilk-nexus-field-pad {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--ilk-compose-min-h, 52px);
+  border-radius: 14px;
+  /* 흰 래퍼 제거: 실제 흰 입력면은 textarea만 */
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  box-shadow: none;
+  padding: 2px 0;
+  display: flex;
+  align-items: stretch;
+  align-self: stretch;
+}
+
+.ilk-nexus-slab:focus-within {
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.12) inset,
+    0 -4px 14px rgba(0, 0, 0, 0.38) inset,
+    0 16px 44px rgba(0, 0, 0, 0.48),
+    0 0 0 1px rgba(34, 211, 238, 0.45),
+    0 0 48px rgba(34, 211, 238, 0.16);
+  transform: translateY(-1px);
+}
+
+.ilk-nexus-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.5rem;
+  resize: none;
+  margin: 0;
+  padding: 0;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: rgba(248, 250, 252, 0.97);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  caret-color: #22d3ee;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color 0.2s ease;
+}
+
+.ilk-nexus-field-pad .ilk-nexus-field {
+  display: block;
+  width: 100%;
+  min-height: var(--ilk-msg-field-outer, 58px);
+  height: var(--ilk-msg-field-outer, 58px);
+  max-height: 6.5rem;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  color: #0a0a0a;
+  caret-color: #0369a1;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(212, 175, 55, 0.72) !important;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px rgba(146, 110, 30, 0.18),
+    inset 0 0 0 1px rgba(255, 248, 220, 0.35) !important;
+}
+
+.ilk-nexus-field::placeholder {
+  color: rgba(148, 163, 184, 0.48);
+  transition: opacity 0.2s ease;
+}
+
+.ilk-nexus-field-pad .ilk-nexus-field::placeholder {
+  color: rgba(51, 65, 85, 0.72);
+}
+
+.ilk-nexus-slab:focus-within .ilk-nexus-field::placeholder {
+  opacity: 0.65;
+}
+
+.ilk-nexus-field:disabled {
+  opacity: 0.55;
+}
+
+.ilk-nexus-launch {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--ilk-launch-size, 58px);
+  min-width: var(--ilk-launch-size, 58px);
+  max-width: var(--ilk-launch-size, 58px);
+  height: var(--ilk-launch-size, 58px);
+  min-height: var(--ilk-launch-size, 58px);
+  max-height: var(--ilk-launch-size, 58px);
+  align-self: flex-end;
+  padding: 0;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: #fff;
+  background: linear-gradient(152deg, #22d3ee 0%, #0d9488 45%, #4f46e5 100%);
+  box-shadow:
+    0 2px 0 rgba(255, 255, 255, 0.24) inset,
+    0 -4px 10px rgba(0, 0, 0, 0.38) inset,
+    0 10px 24px rgba(34, 211, 238, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease, opacity 0.2s ease;
+}
+
+.ilk-nexus-input-well--paper .ilk-nexus-launch {
+  align-self: flex-end;
+  width: var(--ilk-launch-size, 58px);
+  min-width: var(--ilk-launch-size, 58px);
+  max-width: var(--ilk-launch-size, 58px);
+  height: var(--ilk-launch-size, 58px);
+  min-height: var(--ilk-launch-size, 58px);
+  max-height: var(--ilk-launch-size, 58px);
+  border-radius: 12px;
+}
+
+.ilk-nexus-launch:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.08);
+}
+
+.ilk-nexus-launch:active:not(:disabled) {
+  transform: translateY(0) scale(1);
+  filter: brightness(0.98);
+}
+
+.ilk-nexus-launch:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  filter: grayscale(0.45);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+/* 이모티콘 팝오버 */
+.ilk-nexus-emoji-pop {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: calc(100% - 4px);
+  z-index: 30;
+  max-height: min(52vh, 320px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.98) 0%, rgba(8, 12, 22, 0.99) 100%);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 0 40px rgba(34, 211, 238, 0.1);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.ilk-nexus-emoji-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 8px 6px;
+  overflow-x: auto;
+  flex-shrink: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  scrollbar-width: thin;
+}
+
+.ilk-nexus-emoji-tab {
+  flex-shrink: 0;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(148, 163, 184, 0.95);
+  background: rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.ilk-nexus-emoji-tab:hover {
+  border-color: rgba(34, 211, 238, 0.25);
+  color: #e2e8f0;
+}
+
+.ilk-nexus-emoji-tab--on {
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(34, 211, 238, 0.12);
+  color: #ecfeff;
+}
+
+.ilk-nexus-emoji-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  padding: 8px 10px 10px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34, 211, 238, 0.35) transparent;
+}
+
+@media (min-width: 640px) {
+  .ilk-nexus-emoji-grid {
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+  }
+}
+
+.ilk-nexus-emoji-cell {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.35rem;
+  line-height: 1;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.ilk-nexus-emoji-cell:hover {
+  background: rgba(34, 211, 238, 0.12);
+  transform: scale(1.08);
+}
+
+/* 말풍선 — 이미지는 텍스트와 세로 분리, 크게 표시 */
+.ilk-msg-single-emoji-wrap {
+  width: 100%;
+}
+
+.ilk-msg-bubble-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.ilk-msg-bubble-text {
+  width: 100%;
+  min-width: 0;
+}
+
+.ilk-msg-gallery {
+  width: 100%;
+}
+
+/* 한 장: 가로폭 활용, 세로는 화면 일부까지 확대 (잘리지 않게 contain) */
+.ilk-msg-gallery--solo .ilk-msg-gallery-tile {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  line-height: 0;
+  background: rgba(0, 0, 0, 0.32);
+}
+
+.ilk-msg-gallery--solo .ilk-msg-gallery-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(58vh, 520px);
+  object-fit: contain;
+  object-position: center;
+}
+
+.ilk-nexus-bubble--me .ilk-msg-gallery--solo .ilk-msg-gallery-tile {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 여러 장: 그리드로 크게 나란히 */
+.ilk-msg-gallery--multi {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 168px), 1fr));
+  gap: 0.5rem;
+  width: 100%;
+}
+
+@media (min-width: 480px) {
+  .ilk-msg-gallery--multi {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+}
+
+.ilk-msg-gallery--multi .ilk-msg-gallery-tile {
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  line-height: 0;
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.ilk-msg-gallery--multi .ilk-msg-gallery-tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 168px;
+  max-height: 280px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ilk-nexus-bubble--me .ilk-msg-gallery--multi .ilk-msg-gallery-tile {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* 전역 img 규칙이 갤러리 크기를 덮는 경우 */
+#admin-scope .ilk-nexus-vessel .ilk-msg-gallery-tile img {
+  max-width: none !important;
+}
+
+.ilk-msg-emoji-inline-lg {
+  font-size: 1.75rem;
+  line-height: 1.15;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.2));
+}
+
+/* 말풍선 본문 — (레거시 세로 스택, 다른 화면에서 사용 시 유지) */
+.ilk-msg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.ilk-msg-emoji-outside-line {
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.ilk-msg-emoji-outside-line--solo {
+  display: flex;
+  justify-content: center;
+}
+
+.ilk-msg-emoji-outside-line--end {
+  justify-content: flex-end;
+}
+
+.ilk-msg-emoji-one-big {
+  font-size: clamp(2.75rem, 8vw, 4rem);
+  line-height: 1;
+  filter: drop-shadow(0 2px 14px rgba(0, 0, 0, 0.28));
+}
+
+/* 상담 종료 접미사 — 말풍선 밖 마지막 줄 */
+.ilk-msg-session-end-row {
+  display: flex;
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+.ilk-msg-session-end-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  color: rgba(254, 242, 242, 0.98);
+  border: 1px solid rgba(251, 113, 133, 0.55);
+  background: linear-gradient(135deg, rgba(190, 18, 60, 0.55) 0%, rgba(127, 29, 29, 0.75) 100%);
+  box-shadow:
+    0 0 20px rgba(244, 63, 94, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ilk-msg-text-inner {
+  margin-top: 1px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ilk-nexus-bubble--me .ilk-msg-text-inner {
+  border-top-color: rgba(255, 255, 255, 0.2);
+}
+
+.ilk-nexus-bubble--peer .ilk-msg-text-inner {
+  border-top-color: rgba(255, 255, 255, 0.08);
+}
+
+.ilk-nexus-bubble--ai .ilk-msg-text-inner {
+  border-top-color: rgba(34, 211, 238, 0.14);
+}
+
+.ilk-msg-emoji-inline {
+  font-size: 1em;
+  line-height: 1.55;
+  letter-spacing: 0.03em;
+}
+
+/**
+ * admin.theme.css 의 #admin-scope textarea !important 가 Nexus 입력을 덮어씀.
+ * 고객지원 입력만 순백 배경 + 어두운 글자로 복구.
+ */
+#admin-scope .ilk-nexus-vessel textarea.ilk-nexus-field {
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(212, 175, 55, 0.72) !important;
+  border-radius: 12px !important;
+  color: #0a0a0a !important;
+  box-shadow:
+    0 0 0 1px rgba(146, 110, 30, 0.18),
+    inset 0 0 0 1px rgba(255, 248, 220, 0.35) !important;
+}
+
+#admin-scope .ilk-nexus-vessel textarea.ilk-nexus-field::placeholder {
+  color: rgba(51, 65, 85, 0.72) !important;
+}
+
+#admin-scope .ilk-nexus-vessel textarea.ilk-nexus-field:focus {
+  border-color: rgba(218, 165, 32, 0.95) !important;
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.28) !important;
+  outline: none !important;
+}
+
+#admin-scope .ilk-nexus-vessel .ilk-nexus-field-pad {
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+#admin-scope .ilk-nexus-vessel .ilk-nexus-input-well--paper {
+  background: transparent !important;
+}
+
+#admin-scope .ilk-nexus-vessel .ilk-nexus-attach-strip--in-well {
+  background: rgba(255, 248, 220, 0.55) !important;
+  border-color: rgba(212, 175, 55, 0.42) !important;
+}
+
+#admin-scope .ilk-nexus-vessel .ilk-nexus-attach-thumb {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover;
+}

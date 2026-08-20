@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+ilkkun-server-upload.zip
+dist-ssr
+*.local
+*.zip
+*.tar.gz
+.tmp-*
+*.tmp
+test-db*.mjs
+test10.mjs
+
+# Secrets — never commit real credentials (use .env.example only)
+.env
+.env.*
+!.env.example
+ENV_COPY_PASTE.env
+**/dot-env-complete.env
+
+# FCM — Firebase 클라이언트 설정(시크릿)
+secrets/google-services.json
+android/app/google-services.json
+!secrets/README-FCM.md
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Android (로컬 SDK 경로)
+android/local.properties
+android/**/local.properties
+android/.gradle
+android/app/build
+android/build
+android/captures
+
+# 로컬 APK 릴리스 사본 (`npm run android:apk` 후 scripts가 복사 가능)
+releases/

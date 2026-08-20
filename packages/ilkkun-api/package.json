@@ -1,0 +1,32 @@
+{
+  "name": "@ilkkun/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "모바일·PC 관리자 공용 REST·계약(`contract/`). Java Maven `ilkkun-api/` 와 별개. 계약·심부름 정렬은 모노레포 루트 `npm run verify:contracts`(선행 `verify:nvmrc`) 또는 `verify:all`(본 패키지 `scripts` 가 `../..` 로 위임; `verify:nvmrc` 단독도 동일 위임).",
+  "exports": {
+    ".": "./src/index.ts",
+    "./endpoints": "./src/endpoints.ts",
+    "./contract/pageNotices": "./src/contract/pageNotices.ts",
+    "./contract/operatorChatCanonical": "./src/contract/operatorChatCanonical.ts",
+    "./contract/errandCanonical": "./src/contract/errandCanonical.ts",
+    "./contract/listingAndMonthlyPass": "./src/contract/listingAndMonthlyPass.ts",
+    "./contract/matchFeeAndCharges": "./src/contract/matchFeeAndCharges.ts",
+    "./contract/errandAiDispatch": "./src/contract/errandAiDispatch.ts",
+    "./contract/recruitUiCanonical": "./src/contract/recruitUiCanonical.ts",
+    "./features/pageNotices": "./src/features/pageNotices/index.ts",
+    "./jobs/listSigV1": "./src/jobs/listSigV1.ts",
+    "./jobs/jobsListCacheKeys": "./src/jobs/jobsListCacheKeys.ts"
+  },
+  "types": "./src/index.ts",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "verify:nvmrc": "npm run verify:nvmrc --prefix ../..",
+    "verify:contracts": "npm run verify:contracts --prefix ../..",
+    "build:all:verify": "npm run build:all:verify --prefix ../..",
+    "verify:all": "npm run verify:all --prefix ../.."
+  }
+}

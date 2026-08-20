@@ -1,0 +1,18 @@
+/* 심부룸·내 글 카드: 흰색 테두리 반짝임 */
+@keyframes errand-mine-border-shimmer {
+  0%,
+  100% {
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+  50% {
+    border-color: rgba(255, 255, 255, 0.92);
+  }
+}
+.errand-mine-border-shimmer {
+  border-width: 2px;
+  animation: errand-mine-border-shimmer 2.2s ease-in-out infinite;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.20),
+    0 0 14px rgba(255, 255, 255, 0.16);
+  will-change: border-color;
+}
