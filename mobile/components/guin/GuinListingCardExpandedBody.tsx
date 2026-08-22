@@ -22,7 +22,7 @@ import {
   normalizeRecruitPayType,
   renderCategoryWithDot,
   type RecruitPageAccent,
-} from './ui/GuinListingCardChipStyles';
+} from './ui/guinListingCardChipStyles';
 import { GUIN_PAGE_TITLE, GUIN_STATUS } from '../../services/guin/guinUiCanonical';
 import './guinListingStatusSparkle.css';
 
