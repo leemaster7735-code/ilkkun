@@ -33,6 +33,10 @@ import { confirmGuinMatchInTransaction } from './guinMatchConfirmPg.mjs';
 import { cancelGuinMatchInTransaction } from './guinMatchCancelPg.mjs';
 import { finalizeGuinMatchInTransaction } from './guinMatchFinalizePg.mjs';
 import { getGuinJobById, getGuinMatchById } from './guinDbOps.mjs';
+import {
+  notifyGuinMatchCancelledAsync,
+  notifyGuinMatchRequestedAsync,
+} from './guinMatchPush.mjs';
 
 export function createGuinMatchHttp(deps) {
   const menuSpec = GUIN_MENU_SPEC;
@@ -402,6 +406,18 @@ export function createGuinMatchHttp(deps) {
         ...(ownerPublic ? { ownerMatchHistory: ownerPublic } : {}),
         origin: originPublic,
         reason: `${menuSpec.id}.match-confirm`,
+      });
+      notifyGuinMatchRequestedAsync({
+        ownerLoginId:
+          originOwnerLogin ||
+          mhPublic.matchOriginAuthorUserId ||
+          pickOriginOwnerLoginIdForMhStamp(originPublic),
+        applicantLoginId:
+          mhPublic.matchRequesterLoginId ||
+          mhPublic.matchRequesterUserId ||
+          applicantUid,
+        originId,
+        matchHistoryId: mhPublic?.id || result.matchHistory?.id,
       });
       if (typeof ensureMatchTradeChat === 'function') {
         const reqId = String(mhPublic.matchRequesterUserId || mhRaw.matchRequesterUserId || loginId || '').trim();
@@ -844,6 +860,26 @@ export function createGuinMatchHttp(deps) {
         cancelled: true,
         matchHistoryIdsToRemove: uniqueRemoveIds,
         reason: `${menuSpec.id}.match-cancel`,
+      });
+      notifyGuinMatchCancelledAsync({
+        cancelledByLoginId: cancelUid,
+        ownerLoginId:
+          mhProbe.matchOriginAuthorUserId ||
+          pickOriginOwnerLoginIdForMhStamp(originRow) ||
+          pickOriginOwnerLoginIdForMhStamp(originPublic),
+        ownerLoginIds: [
+          mhProbe.matchOriginAuthorUserId,
+          ...(originRow ? jobOwnerCandidates(originRow) : []),
+          pickOriginOwnerLoginIdForMhStamp(originPublic),
+        ],
+        applicantLoginId:
+          mhProbe.matchRequesterLoginId || mhProbe.matchRequesterUserId,
+        applicantLoginIds: [
+          mhProbe.matchRequesterLoginId,
+          mhProbe.matchRequesterUserId,
+        ],
+        originId,
+        matchHistoryId: result.matchHistoryId || resolvedMhId,
       });
       if (typeof closeMatchTradeChat === 'function') {
         const reqId = String(

@@ -23,6 +23,10 @@ import {
 import {
   teardownLocalNotificationTapRouter,
 } from './localNotificationTapRouter';
+import {
+  isGuinMatchPushData,
+  openGuinMatchFromPushData,
+} from './guinMatchPushTarget';
 import { showErrandAiDebugToast } from '../errand/errandAiRuntimeDebug';
 
 const FCM_TOKEN_KEY = 'ilkkun_fcm_token';
@@ -298,6 +302,27 @@ async function handleErrandAiPushData(
   return dispatchErrandAiFcmWake(data, source);
 }
 
+function showGuinMatchForegroundNotification(
+  notification: { title?: string; body?: string },
+  data: Record<string, unknown>,
+): boolean {
+  if (!isGuinMatchPushData(data)) return false;
+  const kind = String(data.kind || data.type || '').trim();
+  pushService.showLocalNotification({
+    title:
+      String(notification.title || '').trim() ||
+      (kind === 'guin_match_cancelled' ? '구인매칭 취소' : '구인매칭 신청'),
+    emoji: kind === 'guin_match_cancelled' ? '⚠️' : '🤝',
+    body:
+      String(notification.body || '').trim() ||
+      (kind === 'guin_match_cancelled'
+        ? '상대방이 구인매칭을 취소했습니다.'
+        : '새로운 구인매칭 신청이 도착했습니다.'),
+    target: 'guinMatch',
+  });
+  return true;
+}
+
 async function attachListenersOnce(): Promise<void> {
   if (listenersAttached) return;
   listenersAttached = true;
@@ -339,7 +364,8 @@ async function attachListenersOnce(): Promise<void> {
       await PushNotifications.addListener('pushNotificationReceived', async (notification) => {
       try {
         const data = (notification?.data || {}) as Record<string, unknown>;
-        await handleErrandAiPushData(data, 'fcm_foreground');
+        if (await handleErrandAiPushData(data, 'fcm_foreground')) return;
+        showGuinMatchForegroundNotification(notification, data);
       } catch (e) {
         console.warn('[fcm] pushNotificationReceived', e);
       }
@@ -351,6 +377,7 @@ async function attachListenersOnce(): Promise<void> {
       try {
         const data = (action?.notification?.data || {}) as Record<string, unknown>;
         if (await handleErrandAiPushData(data, 'fcm_tap')) return;
+        if (openGuinMatchFromPushData(data)) return;
         openTradeChatFromPushData(data);
       } catch (e) {
         console.warn('[fcm] actionPerformed', e);

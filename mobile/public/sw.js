@@ -161,13 +161,20 @@ self.addEventListener("notificationclick", (event) => {
           u.searchParams.set("openTradeChat", "1");
           if (roomKey) u.searchParams.set("openTradeChatRoomKey", roomKey);
           if (channel) u.searchParams.set("openTradeChatChannel", channel);
+        } else if (target === "guinMatch") {
+          u.searchParams.set("openGuinMatch", "1");
         } else {
           u.searchParams.set("openNotice", "1");
         }
         const q = u.searchParams.toString();
         return self.clients.openWindow(`${u.origin}${u.pathname}${q ? `?${q}` : ""}`);
       } catch {
-        let q = target === "tradeChat" ? "openTradeChat=1" : "openNotice=1";
+        let q =
+          target === "tradeChat"
+            ? "openTradeChat=1"
+            : target === "guinMatch"
+              ? "openGuinMatch=1"
+              : "openNotice=1";
         if (target === "tradeChat" && roomKey) {
           q += `&openTradeChatRoomKey=${encodeURIComponent(roomKey)}`;
         }

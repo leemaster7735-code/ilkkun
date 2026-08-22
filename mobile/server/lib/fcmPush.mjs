@@ -240,6 +240,10 @@ export async function sendFcmToTokens(tokens, payload = {}) {
   if (!data.target) data.target = 'tradeChat';
 
   const icon = chatIconUrl();
+  const webLink =
+    data.target === 'guinMatch'
+      ? `${publicBaseUrl()}/?openGuinMatch=1`
+      : `${publicBaseUrl()}/?openTradeChat=1`;
   const message = {
     tokens: list,
     notification: {
@@ -275,7 +279,7 @@ export async function sendFcmToTokens(tokens, payload = {}) {
         data,
       },
       fcmOptions: {
-        link: `${publicBaseUrl()}/?openTradeChat=1`,
+        link: webLink,
       },
     },
   };

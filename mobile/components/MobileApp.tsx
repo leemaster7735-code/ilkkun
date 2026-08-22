@@ -920,7 +920,17 @@ const MobileApp: React.FC<MobileAppProps> = (props) => {
     };
   }, [auth.logout, handleSystemLogout, handleSetView]);
 
-  /** 푸시 탭·SW 메시지·콜드스타트 `?openNotice=1` / `?openTradeChat=1` */
+  const handleGuinMatchNotificationOpen = useCallback(() => {
+    try {
+      sessionStorage.setItem('ilkkun_guin_pending_match_tab', '1');
+    } catch {
+      /* ignore */
+    }
+    dispatch({ type: 'SET_SUBPAGE', title: '구인', view: AppView.MOBILE_JOB_POSTING });
+    handleSetView(AppView.MOBILE_JOB_POSTING);
+  }, [dispatch, handleSetView]);
+
+  /** 푸시 탭·SW 메시지·콜드스타트 대상 화면 이동 */
   const handleChatNotificationOpen = useCallback(
     (detail: ChatNotificationOpenDetail) => {
       openChatViewFromNotification(detail, {
@@ -947,17 +957,21 @@ const MobileApp: React.FC<MobileAppProps> = (props) => {
         const sp = new URLSearchParams(window.location.search);
         const openNotice = sp.get("openNotice") === "1";
         const openTradeChat = sp.get("openTradeChat") === "1";
+        const openGuinMatch = sp.get("openGuinMatch") === "1";
         const roomKey = sp.get("openTradeChatRoomKey") || "";
         const channel = sp.get("openTradeChatChannel") || "";
-        if (!openNotice && !openTradeChat) return;
+        if (!openNotice && !openTradeChat && !openGuinMatch) return;
         sp.delete("openNotice");
         sp.delete("openTradeChat");
+        sp.delete("openGuinMatch");
         sp.delete("openTradeChatRoomKey");
         sp.delete("openTradeChatChannel");
         const qs = sp.toString();
         const path = window.location.pathname;
         window.history.replaceState({}, "", `${path}${qs ? `?${qs}` : ""}${window.location.hash}`);
-        if (openNotice) {
+        if (openGuinMatch) {
+          handleGuinMatchNotificationOpen();
+        } else if (openNotice) {
           handleChatNotificationOpen({ view: "notice" });
         } else {
           handleChatNotificationOpen({
@@ -977,6 +991,10 @@ const MobileApp: React.FC<MobileAppProps> = (props) => {
     document.addEventListener("visibilitychange", onVis);
     const onSw = (e: MessageEvent) => {
       if (e.data?.type !== "ILKKUN_OPEN_VIEW") return;
+      if (e.data?.view === "guinMatch") {
+        handleGuinMatchNotificationOpen();
+        return;
+      }
       handleChatNotificationOpen({
         view: e.data?.view === "notice" ? "notice" : "tradeChat",
         roomKey: e.data?.roomKey,
@@ -994,7 +1012,7 @@ const MobileApp: React.FC<MobileAppProps> = (props) => {
       navigator.serviceWorker?.removeEventListener?.("message", onSw as EventListener);
       window.removeEventListener("ilkkun-open-view", onCustom as EventListener);
     };
-  }, [handleChatNotificationOpen]);
+  }, [handleChatNotificationOpen, handleGuinMatchNotificationOpen]);
 
   // 화면 전환은 부모 currentView 기준 (로그인 후 이동 등 정상 동작)
   const currentView = props.currentView;
@@ -1244,13 +1262,10 @@ const MobileApp: React.FC<MobileAppProps> = (props) => {
   }, [handleSetView]);
 
   useEffect(() => {
-    const onOpenGuinMatch = () => {
-      dispatch({ type: 'SET_SUBPAGE', title: '구인', view: AppView.MOBILE_JOB_POSTING });
-      handleSetView(AppView.MOBILE_JOB_POSTING);
-    };
+    const onOpenGuinMatch = () => handleGuinMatchNotificationOpen();
     window.addEventListener('ilkkun-open-guin-match', onOpenGuinMatch);
     return () => window.removeEventListener('ilkkun-open-guin-match', onOpenGuinMatch);
-  }, [handleSetView]);
+  }, [handleGuinMatchNotificationOpen]);
 
   const handleMenuClick = (title: string) => {
     if (isLegacyIntegratedMatchHistoryRoute(title)) {
