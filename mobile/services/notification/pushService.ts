@@ -122,8 +122,8 @@ export type PushLocalOptions = {
   title?: string;
   emoji?: string;
   body: string;
-  /** SW notificationclick → ILKKUN_OPEN_VIEW 대상 (기본 notice, 채팅은 tradeChat) */
-  target?: 'notice' | 'tradeChat';
+  /** 알림 탭 시 이동 대상 */
+  target?: 'notice' | 'tradeChat' | 'guinMatch';
   /** 회원 1:1 방 키 — 탭 시 해당 메뉴 채팅방으로 라우팅 */
   roomKey?: string | null;
   /** member=메뉴 1:1, admin=운영관리자 상담 */
@@ -172,7 +172,7 @@ async function ensureNativeChatChannel(): Promise<void> {
 async function showNativeLocalNotification(
   title: string,
   body: string,
-  target: 'notice' | 'tradeChat',
+  target: 'notice' | 'tradeChat' | 'guinMatch',
   opts?: { roomKey?: string | null; channel?: ChatNotificationChannel },
 ): Promise<void> {
   try {
@@ -288,7 +288,7 @@ export const pushService = {
   showLocalNotification: (titleOrOpts: string | PushLocalOptions, body?: string) => {
     let title = DEFAULT_TITLE;
     let displayBody: string;
-    let target: 'notice' | 'tradeChat' = 'notice';
+    let target: 'notice' | 'tradeChat' | 'guinMatch' = 'notice';
     let roomKey: string | null = null;
     let channel: ChatNotificationChannel = 'admin';
 
@@ -298,6 +298,7 @@ export const pushService = {
       const line = String(titleOrOpts.body || '').trim() || '새 알림이 있습니다.';
       displayBody = `${BRAND_TAG} ${em} ${line}`.replace(/\s+/g, ' ').trim();
       if (titleOrOpts.target === 'tradeChat') target = 'tradeChat';
+      if (titleOrOpts.target === 'guinMatch') target = 'guinMatch';
       roomKey = String(titleOrOpts.roomKey || '').trim() || null;
       channel = resolvePushChatChannel(roomKey, title, titleOrOpts.channel);
     } else {

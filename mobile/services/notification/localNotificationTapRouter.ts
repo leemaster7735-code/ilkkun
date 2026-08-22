@@ -3,6 +3,7 @@
  */
 import type { PluginListenerHandle } from '@capacitor/core';
 import { openErrandAiProposalFromPush } from '../errand/errandAiProposalPush';
+import { openGuinMatchFromPushData } from './guinMatchPushTarget';
 
 let listenerHandle: PluginListenerHandle | null = null;
 let attachInFlight: Promise<void> | null = null;
@@ -20,6 +21,7 @@ export async function ensureLocalNotificationTapRouter(): Promise<void> {
           try {
             const extra = (action?.notification?.extra || {}) as Record<string, unknown>;
             if (await openErrandAiProposalFromPush(extra)) return;
+            if (openGuinMatchFromPushData(extra)) return;
 
             const target = String(extra?.target || 'notice');
             window.dispatchEvent(
